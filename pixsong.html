@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Song Ads</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00;--ai:#6b4fd8}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e;--ai:#a993ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.r-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}.r-a{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:400;display:grid;gap:6px;cursor:pointer;font:inherit;font-size:15px}.r-a,.r-a:hover,.r-a:focus,.r-a.on{background:var(--card)!important;color:var(--ink)!important;transform:none}.r-a.on{border-color:#5b8cff!important;box-shadow:0 0 0 2px #5b8cff!important}.r-a .q{font-style:italic;color:var(--mute)}.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+td textarea,td input,td select{min-height:0;padding:5px;font-size:15px}th{font-size:14px;color:var(--mute);font-weight:500}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cast img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0002}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000}
+.pill{font-size:13px;padding:1px 7px;border-radius:99px;background:var(--line)}.pill.done{background:var(--acc);color:#fff}.pill.failed{background:var(--bad);color:#fff}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){td:nth-child(4),th:nth-child(4),td:nth-child(5),th:nth-child(5){display:none}}
+.beat{border-top:1px solid var(--line);padding:10px 0}.beat .lbl{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.beat .tx{white-space:pre-wrap}.beat textarea{min-height:60px;font-size:15px;line-height:1.55;overflow:hidden;resize:none}.dx td:first-child{width:170px;font-weight:600;font-size:15px}.dx textarea{min-height:44px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.imgs .ic{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+.imgs img{width:100%;border-radius:8px;background:var(--line);aspect-ratio:4/5;object-fit:cover}.ic textarea{min-height:110px;font-size:14px}
+.copy{white-space:pre-wrap;min-height:420px;font-size:15px;line-height:1.55}
+#fixbox{position:fixed;z-index:50;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 40px #0003;display:grid;gap:8px}
+#fixbox.hidden,#fixpin.hidden{display:none}#fixdrag{cursor:move;user-select:none}.own{display:grid;gap:6px;margin-top:12px}.own textarea{min-height:70px}.idea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;font-size:15px}.idea textarea{min-height:90px;font-size:14px}.fixopt{text-align:left;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:400;font-size:15px;line-height:1.45;white-space:pre-wrap;cursor:pointer}.fixopt:hover{border-color:#5b8cff}.fixopt .n{display:block;color:var(--mute);font-size:13px;margin-top:4px}#fixpin{position:fixed;z-index:51;width:34px;height:34px;padding:0;border-radius:99px;background:#5b8cff;color:#fff;box-shadow:0 4px 14px #0003;display:grid;place-items:center;font-size:17px}#fixbox textarea{min-height:64px;font-size:14px}#fixbox .sel{font-size:14px;color:var(--mute);max-height:64px;overflow:auto;border-left:3px solid #5b8cff;padding-left:8px}
+#scenes .ic{min-width:0;overflow:hidden}#scenes .ic>div:not(.bar){width:100%}
+
+.hlwrap{position:relative}.hlwrap textarea.mention{position:relative;z-index:1;background:transparent!important}
+.hlbd{position:absolute;inset:0;z-index:0;overflow:hidden;color:transparent;pointer-events:none;border-radius:inherit;background:var(--bg)}
+.hlbd mark{color:transparent;border-radius:4px}.hlbd mark.hs{background:color-mix(in srgb,#7b93f5 45%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,#7b93f5 45%,transparent)}
+.hlbd mark.hm{background:color-mix(in srgb,#7b93f5 16%,transparent)}
+.hlhint{font-size:13px;color:#7b93f5;margin-top:4px}
+.fixbox{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;display:grid;gap:4px}
+.fixh{font-weight:600;font-size:14px}.fixbox .chip{font-size:12.5px;padding:3px 9px}.fixres{font-size:13px;margin-top:6px;line-height:1.45}
+.fixres details{margin-top:4px}.fixres summary{cursor:pointer;color:#7b93f5}
+.frbox{margin-top:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.frs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.frs img{height:170px;border-radius:8px;cursor:pointer;border:3px solid transparent;flex:none}
+.frs img.on{border-color:#7b93f5}.frs img:hover{opacity:.9}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+.lyr{display:grid;gap:4px}.lyr .sec{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-top:12px;display:flex;gap:8px;align-items:center}
+.lyr .ln{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center}.lyr .ln input{padding:6px 8px}.lyr .n{font-size:13px;color:var(--mute);text-align:right}
+.lyr .ln audio{height:28px;width:190px}
+.sty{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.sty .s{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;cursor:pointer;display:grid;gap:4px}
+.sty .s.on{outline:2px solid var(--acc)}
+.beatrow{display:grid;grid-template-columns:minmax(160px,1fr) minmax(280px,2fr) minmax(200px,1.1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0;align-items:start}
+.beatrow .lyric{font-size:16px;font-weight:600;line-height:1.35}.beatrow textarea{min-height:76px}.beatrow .refined{min-height:150px;font-size:15px}
+.beatrow video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}.ph9{width:100%;aspect-ratio:9/16;border-radius:10px;background:var(--line);display:grid;place-items:center;text-align:center;padding:10px;font-size:15px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;user-select:none;background:var(--card);color:var(--ink)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border-radius:0;background:transparent;color:var(--ink);padding:5px 10px;font-size:15px}.seg button.on{background:var(--ink);color:var(--bg)}
+.vers{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vers button{padding:2px 8px;font-size:14px}
+.done-beat{opacity:.92}.sticky{position:sticky;top:78px}
+@media(max-width:860px){.beatrow{grid-template-columns:1fr}}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:0 auto 10px;animation:sp 0.9s linear infinite}
+.spin.sm{display:inline-block;width:12px;height:12px;border-width:2px;margin:0 4px -2px 0}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<style>
+.ref-panel{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.ref-panel>summary{padding:8px 12px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500}
+.ref-panel>summary::-webkit-details-marker{display:none}
+.ref-panel[open]>summary{border-bottom:1px solid var(--line)}
+.ref-body{padding:12px;font-size:15px}
+.drama-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:8px}
+.drama-cat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.drama-cat b{display:block;margin-bottom:4px}
+.drama-cat span{color:var(--mute);line-height:1.6;display:block}
+.desire-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px}
+.desire-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:3px}
+.desire-row .dlbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-bottom:2px}
+.desire-row .want{color:var(--ink);font-size:14px}
+.desire-row .fear{color:var(--warn,#e57373);font-size:14px}
+.desire-row .drama{color:var(--mute);font-size:14px}
+.drama-cat,.desire-row{cursor:pointer;transition:border-color .15s,background .15s}
+.drama-cat:hover,.desire-row:hover{border-color:var(--acc)}
+.drama-cat.on,.desire-row.on{outline:2px solid var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ref-panel>summary .picked{margin-left:auto;font-size:13px;font-weight:600;color:var(--acc)}
+.prechips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.prechips button.on{outline:2px solid var(--acc)}
+#mpop{position:fixed;z-index:9999;min-width:220px;max-width:320px;max-height:260px;overflow:auto;background:var(--card,#1b2230);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:4px}
+#mpop div{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+#mpop div.on,#mpop div:hover{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+#mpop img{width:26px;height:26px;border-radius:6px;object-fit:cover}#mpop .k{margin-left:auto;font-size:12px;opacity:.6}
+.seg button,html[data-theme=dark] .seg button{background:transparent!important;color:var(--ink)!important;opacity:.6;border:0;box-shadow:none;font-weight:500}
+.seg button:hover:not(.on){opacity:1}
+.seg button.on,html[data-theme=dark] .seg button.on{background:var(--ink)!important;color:var(--bg)!important;opacity:1}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Song ads</p><h1>Her story, <span class="grad">sung and animated.</span></h1><p class="sub">Concept, lyrics line by line, the song, the cast, then a storyboard you direct one beat at a time on Seedance 2, stitched over the song. No lip-sync: the song is separate from the animation.</p></section>
+<main>
+<section class="card" id="c1">
+  <h2>1. Ad concept</h2>
+  <div class="bar"><select id="pick" style="width:auto;min-width:260px"><option value="">Start a new song ad…</option></select><span class="mute" id="pickmsg"></span></div>
+  <label>The concept (who she is, the problem, the drama and deadline, the messenger, the payoff)</label>
+  <textarea id="concept" style="min-height:150px" placeholder="New puppy owner, Thanksgiving is coming. The puppy pees every time someone pets her..."></textarea>
+  <details class="ref-panel" open>
+    <summary><i class="ph ph-lightning"></i> Drama Words: pick 1 <span class="picked" id="dramaPicked"></span></summary>
+    <div class="ref-body">
+      <p class="mute" style="margin:0 0 8px">Drama must come from the problem or the result. Random drama gets views, not sales.</p>
+      <div class="drama-grid">
+        <div class="drama-cat"><b>Betrayal</b><span>He cheated on me. She lied for years. Behind my back. My best friend stole it.</span></div>
+        <div class="drama-cat"><b>Rejection + family</b><span>My family turned on me. They stopped calling. Kicked me out. Not invited.</span></div>
+        <div class="drama-cat"><b>Money + scams</b><span>I got scammed. Lost everything. Drained my savings. I was ripped off.</span></div>
+        <div class="drama-cat"><b>Safety + health scares</b><span>The doctor warned me. Rushed to the ER. Nobody told me. It was in my food.</span></div>
+        <div class="drama-cat"><b>Humiliation + status</b><span>They laughed at me. In front of everyone. The room went quiet. I was the joke.</span></div>
+        <div class="drama-cat"><b>Loss + scarcity</b><span>Lost my job. Running out of time. Last chance. Almost too late.</span></div>
+      </div>
+    </div>
+  </details>
+  <details class="ref-panel" style="margin-top:8px" open>
+    <summary><i class="ph ph-users-three"></i> Desire Map: pick 1 avatar <span class="picked" id="avPicked"></span></summary>
+    <div class="ref-body">
+      <div class="desire-grid">
+        <div class="desire-row"><div class="dlbl">Women 18–29</div><div class="want">Want: Belonging, looking good, being chosen, confidence on camera</div><div class="fear">Fear: Being left out, judged, compared</div><div class="drama">Drama: Friend group, the boyfriend, the prettier friend or sister</div></div>
+        <div class="desire-row"><div class="dlbl">Women 30–44</div><div class="want">Want: Feeling like herself again, energy, being seen by partner and family</div><div class="fear">Fear: Losing herself, partner drifting, being the big one</div><div class="drama">Drama: Husband, mother-in-law, family roles, sister comparison</div></div>
+        <div class="desire-row"><div class="dlbl">Women 45–59</div><div class="want">Want: Body and confidence back, health, respect</div><div class="fear">Fear: Being invisible, aging, a health scare</div><div class="drama">Drama: Husband leaving or cheating, doctor visit, empty nest</div></div>
+        <div class="desire-row"><div class="dlbl">Women 60+</div><div class="want">Want: Health, independence, closeness with family</div><div class="fear">Fear: Being a burden, getting scammed</div><div class="drama">Drama: Grandkids, health scare, scam story</div></div>
+        <div class="desire-row"><div class="dlbl">Men 18–29</div><div class="want">Want: Status, money, attraction, respect from friends and girls</div><div class="fear">Fear: Being a loser, rejected, broke</div><div class="drama">Drama: Girl left him, friends laughed, got scammed, dating issues</div></div>
+        <div class="desire-row"><div class="dlbl">Men 30–44</div><div class="want">Want: Providing, financial security, performance (body, bed, career)</div><div class="fear">Fear: Failing his family, losing respect</div><div class="drama">Drama: Wife lost respect, laid off, debt, cheating</div></div>
+        <div class="desire-row"><div class="dlbl">Men 45–59</div><div class="want">Want: Staying strong and relevant, health, money for retirement</div><div class="fear">Fear: Decline, heart attack, being replaced</div><div class="drama">Drama: Doctor warning, younger guy took his job</div></div>
+        <div class="desire-row"><div class="dlbl">Men 60+</div><div class="want">Want: Health, independence, protecting savings, family</div><div class="fear">Fear: Losing control, hospital, scams</div><div class="drama">Drama: A fall, got scammed, kids stopped calling</div></div>
+      </div>
+    </div>
+  </details>
+  <label style="margin-top:12px">Song style (pick one or write your own; the lyrics are written to fit it and it carries to step 3)</label>
+  <div class="prechips" id="prechips"></div>
+  <textarea id="stylepref" style="min-height:60px" placeholder="Leave empty to let the writer suggest styles"></textarea>
+  <div class="row"><div><label>Length</label><select id="len"><option value="a 2 to 3 minute song ad sung: 280 to 360 words, 36 to 48 lines (fast styles sit at the top of that line range)" selected>2 to 3 minutes (36 to 48 lines)</option><option value="">Medium, 3 to 4 minutes (40 to 55 lines)</option><option value="a SHORT song ad, about 90 seconds sung: 130 to 170 words, 18 to 26 lines">Short, about 90 seconds (18 to 26 lines)</option><option value="a LONG song ad, 5 to 6 minutes sung: 480 to 560 words, 65 to 80 lines">Long, 5 to 6 minutes</option></select></div></div>
+  <div class="bar" style="margin-top:10px"><button id="b-new" onclick="newSong()"><i class="ph ph-pencil-line"></i> Write the lyrics</button><span class="mute" id="newmsg"></span></div>
+</section>
+
+<section class="card hidden" id="c2">
+  <h2>2. Lyrics <span class="mute" id="lyrmeta"></span></h2>
+  <p class="mute">One line = one beat of the storyboard. Edit any line, add or remove lines. Saves automatically.</p>
+  <div class="lyr" id="lyr"></div>
+  <label>Rewrite with notes</label>
+  <div class="bar"><input id="notes" placeholder="e.g. make the chorus about the 2 steps, more about Thanksgiving" style="flex:1;min-width:240px"><button class="ghost" onclick="rewrite()"><i class="ph ph-arrows-clockwise"></i> Rewrite</button><span class="mute" id="lyrmsg"></span></div>
+</section>
+
+<section class="card hidden" id="c3">
+  <h2>3. The song</h2>
+  <p class="mute">Made first, so every clip is generated at the exact length its line is sung.</p>
+  <label>Music style (click one, or write your own)</label><div class="sty" id="sty"></div>
+  <textarea id="style" style="margin-top:8px;min-height:70px" placeholder="Suno style prompt"></textarea>
+  <div class="row"><div><label>Singer</label><select id="vocal"><option value="f">Female voice</option><option value="m">Male voice</option></select></div></div>
+  <label class="bar" style="margin-top:10px;color:var(--ink);font-size:14px"><input type="checkbox" id="intro" style="width:auto"> Cut the music intro (the ad starts on the first sung word and ends 3s after the last)</label>
+  <div class="bar" style="margin-top:10px"><button id="b-song" onclick="makeSong()"><i class="ph ph-music-notes"></i> Make the song (2 takes, ≈$0.06)</button><span class="mute" id="songmsg"></span></div>
+  <div id="takes" style="margin-top:10px"></div>
+</section>
+
+<section class="card hidden" id="c4">
+  <h2>4. Characters and sets</h2>
+  <p class="mute">Model sheets keep every face (and the Odor Gun) the same in every clip; set plates keep the rooms the same. The gun's sheet is drawn from your Shopify product photos. Upload your own reference if you have one.</p>
+  <div class="cast" id="cast"></div>
+  <div class="bar" style="margin-top:10px"><button class="ghost small" onclick="addCast('char')"><i class="ph ph-user-plus"></i> Add character</button><button class="ghost small" onclick="addCast('set')"><i class="ph ph-house-line"></i> Add set</button><span class="mute" id="castmsg"></span></div>
+</section>
+
+<section class="card hidden" id="c5">
+  <h2>5. Storyboard <span class="mute" id="sbmeta"></span></h2>
+  <div class="bar"><span class="mute">Model</span><div class="seg" id="eng"><button data-v="mini">Seedance 2 Mini</button><button data-v="fast">Fast</button><button data-v="std">Standard</button><button data-v="s25up">Seedance 2.5</button></div>
+  <span class="mute" style="margin-left:8px">Quality: 480p, upscaled 2x with Topaz</span><div class="seg hidden" id="res" style="display:none"><button data-v="480p">480p</button><button data-v="720p">720p</button><button data-v="1080p">1080p</button></div><span class="mute" id="resmsg"></span></div>
+  <div class="bar" id="pall" style="margin-top:4px"></div>
+  <div id="beats"></div>
+</section>
+
+<section class="card hidden" id="c6">
+  <h2>6. Finalize</h2>
+  <div class="bar"><label class="bar" style="margin:0;color:var(--ink);font-size:14px"><input type="checkbox" id="caps" style="width:auto" checked> Karaoke lyric captions</label>
+    <button id="b-render" onclick="render()"><i class="ph ph-film-reel"></i> Stitch the clips and add the song</button><span class="mute" id="rmsg"></span></div>
+  <div id="final" style="margin-top:12px"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Try again in a few seconds.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+let S=null,META=null,POLL=null,ST={},EDIT=0;
+function typing(sel){const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))}
+const ago=t=>{const s=Math.max(0,Math.round(Date.now()/1000-t));return s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s'};
+const F=n=>`/api/songad/${S.id}/file/${n}`;
+const live=()=>(S.lines||[]).filter(l=>l.text.trim());
+const take=()=>((S.song||{}).takes||[]).find(t=>t.n==(S.song||{}).pick);
+const fmt=s=>s==null?'':`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+async function boot(){META=await api('/api/ps/meta');const L=await api('/api/ps');
+  $('pick').innerHTML='<option value="">Start a new song ad…</option>'+L.map(x=>`<option value="${x.id}">${esc(x.title)} · ${x.beats}/${x.lines} beats${x.rendered?' · rendered':''}</option>`).join('');
+  $('pick').onchange=()=>{if($('pick').value){location.hash=$('pick').value;open_($('pick').value)}else{location.hash='';S=null;draw()}};
+  const h=location.hash.slice(1);if(h){$('pick').value=h;open_(h)}
+  $('res').querySelectorAll('button').forEach(b=>b.onclick=()=>{save({res:b.dataset.v});S.res=b.dataset.v;draw()});
+  $('eng').querySelectorAll('button').forEach(b=>b.onclick=()=>{save({engine:b.dataset.v});S.engine=b.dataset.v;draw()});}
+function engOf(b){return (b&&b.engine)||S.engine||'std'}
+function rateOf(eng){const e=META.engines[eng]||META.engines.mini,res=S.res||'720p';return e.rates[res]??e.rates['720p']??Object.values(e.rates)[0]}
+async function open_(id){S=await api('/api/ps/'+id);draw();poll()}
+function poll(){clearTimeout(POLL);if(!S)return;const busy=(S.lyrics_job||{}).state=='running'||(S.song_job||{}).state=='running'||(S.cast||[]).some(c=>c.state=='running')||
+  Object.values(S.beats||{}).some(b=>b.refine_state=='running'||b.refine_state=='queued'||b.clip_state=='running'||(b.fix||{}).state=='running'||b.frame_state=='running')||(S.prompts_all||{}).state=='running'||(S.render||{}).state=='rendering';
+  if(busy)POLL=setTimeout(async()=>{const e=EDIT;const d=await api('/api/ps/'+S.id);if(e!==EDIT)return poll();S=d;draw();poll()},4000)}
+function save(b){return api(`/api/ps/${S.id}/save`,b).then(d=>{S=d;return d})}
+function soon(key,fn,ms=700){EDIT++;clearTimeout(ST[key]);ST[key]=setTimeout(fn,ms)}
+
+
+/* 1 picks: 1 drama, 1 avatar, song style */
+const PRESETS=[
+ ['80s dance-pop diva','fast upbeat 1980s dance-pop, 128 BPM, LinnDrum beat, gated reverb snare, funky synth bass, bright synth stabs, powerful female diva vocal, soaring belted chorus, key change final chorus, glossy 80s radio production, no intro, no instrumental breaks'],
+ ['80s power ballad','1980s power ballad, 76 BPM, piano and warm synth pads, slow build, big drums enter on chorus 2, powerful emotional female vocal, gospel belting, key change final chorus, no intro, no instrumental breaks'],
+ ['Modern country','upbeat modern country pop, 116 BPM, acoustic guitar, banjo accents, steel guitar, stomp clap, warm storytelling female vocal, big singalong chorus, no intro, no instrumental breaks'],
+ ['Broadway musical','fast Broadway musical theater, 140 BPM, bright piano and brass, playful pizzicato strings, theatrical female lead, comedic spoken asides, ensemble shouts, animated movie musical energy, no intro, no instrumental breaks'],
+ ['Motown soul','upbeat 1960s Motown soul, 120 BPM, tambourine, walking bass, horn stabs, girl-group backing vocals, joyful female lead, no intro, no instrumental breaks']];
+const PK={drama:'',avatar:''};
+function cardText(el){return [...el.children].map(c=>c.textContent.trim()).join(' | ')}
+function cardName(el){return (el.querySelector('b,.dlbl')||el).textContent.trim()}
+function paintPicks(){
+  document.querySelectorAll('.drama-cat').forEach(e=>e.classList.toggle('on',PK.drama&&PK.drama.startsWith(cardName(e)+' |')));
+  document.querySelectorAll('.desire-row').forEach(e=>e.classList.toggle('on',PK.avatar&&PK.avatar.startsWith(cardName(e)+' |')));
+  $('dramaPicked').textContent=PK.drama?PK.drama.split(' |')[0]:'';$('avPicked').textContent=PK.avatar?PK.avatar.split(' |')[0]:'';
+  const v=$('stylepref').value.trim();document.querySelectorAll('#prechips button').forEach((b,i)=>b.classList.toggle('on',v===PRESETS[i][1]))}
+function pickCard(kind,el){const t=cardText(el);PK[kind]=PK[kind]===t?'':t;paintPicks();if(S)save({[kind]:PK[kind]})}
+function initPicks(){
+  document.querySelectorAll('.drama-cat').forEach(e=>e.onclick=()=>pickCard('drama',e));
+  document.querySelectorAll('.desire-row').forEach(e=>e.onclick=()=>pickCard('avatar',e));
+  $('prechips').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="ghost small" data-i="${i}">${esc(p[0])}</button>`).join('');
+  $('prechips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=PRESETS[b.dataset.i][1];$('stylepref').value=$('stylepref').value.trim()===v?'':v;paintPicks();if(S)save({style_pref:$('stylepref').value.trim()})});
+  $('stylepref').oninput=()=>{paintPicks();if(S)soon('stylepref',()=>save({style_pref:$('stylepref').value.trim()}))}}
+function loadPicks(){PK.drama=S?S.drama||'':'';PK.avatar=S?S.avatar||'':'';if(document.activeElement!==$('stylepref'))$('stylepref').value=S?S.style_pref||'':'';paintPicks()}
+initPicks();
+
+/* 1 */
+async function newSong(){const c=$('concept').value.trim();if(c.length<20){$('newmsg').textContent='Write the concept first.';return}
+  if(S&&(S.lines||[]).length&&!confirm('Write brand new lyrics from the concept box as a new song ad? This one stays in the dropdown.'))return;
+  $('b-new').disabled=true;$('newmsg').textContent='Writing the lyrics (1 to 3 minutes)…';
+  try{S=await api('/api/ps/new',{concept:c,length_hint:$('len').value,drama:PK.drama,avatar:PK.avatar,style_pref:$('stylepref').value.trim()});location.hash=S.id;draw();poll()}catch(e){$('newmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}$('b-new').disabled=false}
+
+function draw(){
+  const has=!!S;['c2','c3','c4','c5','c6'].forEach(i=>$(i).classList.add('hidden'));
+  if(!has){$('concept').value='';$('newmsg').textContent='';$('b-new').innerHTML='<i class="ph ph-pencil-line"></i> Write the lyrics';$('b-new').classList.remove('ghost');loadPicks();return}
+  if(document.activeElement!==$('concept'))$('concept').value=S.concept||'';
+  loadPicks();
+  $('concept').oninput=()=>soon('concept',()=>save({concept:$('concept').value}));
+  const lj=S.lyrics_job||{};const hasL=!!(S.lines||[]).length;
+  $('b-new').innerHTML=hasL?'<i class="ph ph-arrow-counter-clockwise"></i> Start over (new song ad from this concept)':'<i class="ph ph-pencil-line"></i> Write the lyrics';
+  $('b-new').classList.toggle('ghost',hasL);
+  $('newmsg').innerHTML=lj.state=='running'?'Writing the lyrics…':lj.state=='failed'?'<span class=bad>'+esc(lj.error)+'</span>':'';
+  if(!(S.lines||[]).length)return;
+  $('c2').classList.remove('hidden');drawLyrics();
+  $('c3').classList.remove('hidden');drawSong();
+  if(take()){$('c4').classList.remove('hidden');drawCast();$('c5').classList.remove('hidden');drawBeats();$('c6').classList.remove('hidden');drawFinal()}
+  if(take()&&!S.prompts_all&&live().length&&!live().some(l=>(beat(l.id).refined||'').trim()||(beat(l.id).versions||[]).length)&&(S.cast||[]).some(c=>c.file))promptsAll();   // first visit: preload every prompt
+}
+
+/* 2 lyrics */
+function drawLyrics(){if(typing('#lyr'))return;
+  const t=take(),words=live().reduce((a,l)=>a+l.text.split(/\s+/).length,0);
+  $('lyrmeta').textContent=`${live().length} lines · ${words} words · ≈${Math.round(words/1.6/60*10)/10} min sung`;
+  let html='',sec=null,n=0;
+  (S.lines||[]).forEach((l,i)=>{if(l.sec!==sec){sec=l.sec;html+=`<div class="sec"><input value="${esc(l.sec)}" style="width:180px;padding:3px 6px;font-size:14px" onchange="secName('${esc(sec)}',this.value)"></div>`}
+    if(l.text.trim())n++;
+    const au=t&&l.s!=null?`<audio controls preload="none" src="${F(t.file)}#t=${l.s},${(l.e+0.3).toFixed(2)}"></audio>`:'';
+    html+=`<div class="ln"><span class="n">${l.text.trim()?n:''}</span><input value="${esc(l.text)}" data-i="${i}" oninput="lineEd(${i},this.value)"><span class="bar" style="gap:4px">${au}${l.s!=null?`<span class="mute" style="font-size:13px">${fmt(l.s)}</span>`:''}<button class="ghost small" title="Add a line below" onclick="lineAdd(${i})">+</button><button class="ghost small" title="Delete line" onclick="lineDel(${i})">✕</button></span></div>`});
+  $('lyr').innerHTML=html;
+  const lj=S.lyrics_job||{};$('lyrmsg').innerHTML=lj.state=='running'?'Rewriting…':lj.state=='failed'?'<span class=bad>'+esc(lj.error)+'</span>':'';
+  if(t&&S.song.lyrics&&S.song.lyrics!==lyricsNow())$('lyrmsg').innerHTML='<span class=warn>Lyrics changed since the song was made. Make the song again so the timings match.</span>'}
+function lyricsNow(){let o=[],sec=null;(S.lines||[]).forEach(l=>{if(!l.text.trim())return;if(l.sec&&l.sec!==sec){sec=l.sec;o.push('\n['+sec+']')}o.push(l.text.trim())});return o.join('\n').trim()}
+function pushLines(){soon('lines',()=>save({lines:S.lines.map(l=>({id:l.id,sec:l.sec,text:l.text}))}))}
+function lineEd(i,v){S.lines[i].text=v;pushLines()}
+function lineAdd(i){S.lines.splice(i+1,0,{id:Math.random().toString(16).slice(2,10),sec:S.lines[i].sec,text:''});pushLines();EDIT++;document.activeElement.blur();drawLyrics()}
+function lineDel(i){S.lines.splice(i,1);pushLines();document.activeElement.blur();drawLyrics()}
+function secName(old,v){S.lines.forEach(l=>{if(l.sec===old)l.sec=v});pushLines()}
+async function rewrite(){const notes=$('notes').value.trim();if(!notes){$('lyrmsg').textContent='Write what to change.';return}
+  try{S=await api(`/api/ps/${S.id}/lyrics`,{notes});draw();poll()}catch(e){if(String(e).includes('already exists')&&confirm(e+' Rewrite anyway?')){S=await api(`/api/ps/${S.id}/lyrics`,{notes,confirm:true});draw();poll()}else $('lyrmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+
+/* 3 song */
+function drawSong(){const sj=S.song_job||{};
+  $('sty').innerHTML=(S.styles||[]).map((s,i)=>`<div class="s ${S.style==s.prompt?'on':''}" onclick="pickStyle(${i})"><b>${esc(s.name)}</b><span class="mute">${esc(s.why||'')}</span></div>`).join('');
+  if(document.activeElement!==$('style'))$('style').value=S.style||'';$('style').oninput=()=>soon('style',()=>save({style:$('style').value}));
+  $('vocal').value=S.vocal||'f';$('vocal').onchange=()=>save({vocal:$('vocal').value});
+  $('intro').checked=!S.keep_intro;$('intro').onchange=async()=>{await save({keep_intro:!$('intro').checked});draw()};
+  $('b-song').disabled=sj.state=='running';$('b-song').innerHTML=take()?'<i class="ph ph-arrows-clockwise"></i> Make the song again (≈$0.06)':'<i class="ph ph-music-notes"></i> Make the song (2 takes, ≈$0.06)';
+  $('songmsg').innerHTML=sj.state=='running'?'Suno is singing it, then timing every word (2 to 5 minutes)…':sj.state=='failed'?'<span class=bad>'+esc(sj.error)+'</span>':'';
+  const ts=(S.song||{}).takes||[];
+  $('takes').innerHTML=ts.map(t=>`<div class="bar" style="padding:6px 0;border-top:1px solid var(--line)"><b>Take ${t.n}</b><audio controls preload="none" src="${F(t.file)}${tStart(t)}"></audio>
+    <span class="mute">${t.clarity!=null?`clarity ${t.clarity}%`:''}${t.timing_src?` · timing: ${esc(t.timing_src)}`:''}</span>
+    ${t.n==S.song.pick?'<span class="pill done">using this take</span>':`<button class="ghost small" onclick="pickTake(${t.n})">Use this take</button>`}
+    ${(t.gaps||[]).length?`<span class="warn" style="font-size:14px">${t.gaps.length} instrumental gap${t.gaps.length>1?'s':''} (${t.gaps.map(g=>g.secs+'s at '+fmt(g.at)).join(', ')}): make the song again</span>`:''}
+    ${(t.unclear_lines||[]).length?`<span class="warn" style="font-size:14px">hard to hear: ${esc(t.unclear_lines.slice(0,3).join(' / '))}</span>`:''}</div>`).join('')}
+function tStart(t){if(S.keep_intro)return '';const w=(t.words||[]).find(x=>x.s!=null);return w?`#t=${Math.max(0,w.s-0.15).toFixed(2)}`:''}
+function pickStyle(i){S.style=S.styles[i].prompt;save({style:S.style});drawSong()}
+async function makeSong(){try{S=await api(`/api/ps/${S.id}/song`,{style:$('style').value,vocal:$('vocal').value});draw();poll()}catch(e){$('songmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function pickTake(n){S=await api(`/api/ps/${S.id}/pick`,{n});draw()}
+
+/* 4 cast */
+function drawCast(){if(typing('#cast'))return;
+  $('cast').innerHTML=(S.cast||[]).map(c=>`<div class="ic" style="border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px">
+    <div class="bar"><span class="pill">${c.kind=='set'?'set':c.kind=='product'?'product':'character'}</span><input value="${esc(c.name)}" style="flex:1;padding:4px 6px" oninput="castEd('${c.id}','name',this.value)">${c.kind=='product'?'':`<button class="ghost small" title="Remove" onclick="castDel('${c.id}')">✕</button>`}</div>
+    ${c.file?`<a href="${F(c.file)}" target="_blank"><img src="${F(c.file)}"></a>`:`<div class="ph9" style="aspect-ratio:9/16">${c.state=='running'?'Drawing…':c.state=='failed'?'<span class=bad>'+esc(c.error)+'</span>':'Not drawn yet'}</div>`}
+    <textarea style="min-height:90px;font-size:14px" oninput="castEd('${c.id}','desc',this.value)">${esc(c.desc)}</textarea>
+    <div class="bar"><button class="small" ${c.state=='running'?'disabled':''} onclick="castMake('${c.id}')">${c.file?'Redraw':'Draw'} (≈$${META.img.toFixed(2)})</button>
+    <label class="ghost small" style="margin:0;cursor:pointer;color:var(--acc);font-size:14px">${c.ref_name?'Ref ✓ (replace)':'Upload ref'}<input type="file" accept="image/*" class="hidden" onchange="castRef('${c.id}',this.files[0])"></label></div></div>`).join('')}
+function castEd(id,k,v){const c=S.cast.find(x=>x.id==id);c[k]=v;soon('cast',()=>save({cast:S.cast.map(c=>({id:c.id,name:c.name,desc:c.desc}))}))}
+async function addCast(kind){S=await api(`/api/ps/${S.id}/cast`,{kind});drawCast();drawBeats()}
+async function castDel(id){if(!confirm('Remove this from the cast?'))return;S=await api(`/api/ps/${S.id}/cast/${id}/delete`,{});drawCast();drawBeats()}
+async function castMake(id){await save({cast:S.cast.map(c=>({id:c.id,name:c.name,desc:c.desc}))});S=await api(`/api/ps/${S.id}/cast/${id}/make`,{});drawCast();poll()}
+async function castRef(id,f){if(!f)return;$('castmsg').textContent='Uploading…';const r=await fetch(`/api/ps/${S.id}/cast/${id}/ref?name=${encodeURIComponent(f.name)}`,{method:'POST',body:f});S=await r.json();$('castmsg').textContent='Reference added. Click Draw to use it.';drawCast()}
+
+/* 5 storyboard */
+function beat(id){return (S.beats||{})[id]||{}}
+function vpick(b){const v=b.versions||[];return v.length?v[b.pick??v.length-1]:null}
+function drawPall(){const L=live(),pa=S.prompts_all||{},left=L.filter(l=>{const b=beat(l.id);return !(b.refined||'').trim()&&!(b.versions||[]).length&&!b.real}).length;
+  $('pall').innerHTML=pa.state=='running'?`<span class="mute"><i class="ph ph-spinner"></i> Writing prompts: ${pa.done||0} of ${pa.total} beats. You can review and generate the ones that are done.</span>`
+   :left?`<button class="ghost small" onclick="promptsAll()"><i class="ph ph-magic-wand"></i> Write all ${left} prompts</button><span class="mute">fills every empty beat in story order and picks who is in it; no clips are made</span>`
+   :`<span class="mute">Every beat has a prompt. Check each one, press Generate, then "Use this, next beat".</span>`}
+async function promptsAll(){try{S=await api(`/api/ps/${S.id}/prompts_all`,{});drawBeats();poll()}catch(e){alert(e)}}
+function drawBeats(){drawPall();const L=live(),res=S.res||'720p',rate=META.rates[res];
+  $('res').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==res));
+  $('eng').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==(S.engine||'std')));
+  $('resmsg').textContent=`≈$${rate.toFixed(3)}/s `;
+  const ok=L.filter(l=>beat(l.id).approved||(beat(l.id).real)).length;
+  let upto=0;while(upto<L.length&&(beat(L[upto].id).approved||beat(L[upto].id).real))upto++;
+  const spent=Object.values(S.beats||{}).reduce((a,b)=>a+(b.versions||[]).reduce((x,v)=>x+(v.usd||0),0),0);
+  $('sbmeta').textContent=`${ok} of ${L.length} beats done · $${spent.toFixed(2)} spent`;
+  if(typing('#beats'))return;
+  const chars=(S.cast||[]).filter(c=>c.kind=='char'||c.kind=='product'),sets=(S.cast||[]).filter(c=>c.kind=='set');
+  $('beats').innerHTML=L.map((l,i)=>{   // 11-19 Benson: show every beat box at once, not one at a time
+    const b=beat(l.id),v=vpick(b),cur=i==upto,usd=(l.secs||5)*rateOf(engOf(b));
+    const ch=b.chars||[],ids=(S.lines||[]).map(x=>x.id),ri=S.reveal_idx||0,hid=ids.indexOf(l.id)<ri,isRev=ids.indexOf(l.id)===ri&&ri>0;
+    const revN=L.findIndex(x=>ids.indexOf(x.id)>=ri)+1,nxt=(S.lines||[])[ids.indexOf(l.id)+1];
+    const lock=hid?`<p class="mute" style="font-size:14px;margin:6px 0 0"><i class="ph ph-lock-simple"></i> Product hidden until beat ${revN||'?'}. <a href="#" onclick="event.preventDefault();save({reveal_line:'${l.id}'}).then(draw)">Reveal it here instead</a></p>`
+      :isRev?`<p style="font-size:14px;margin:6px 0 0;color:var(--acc)"><i class="ph ph-sparkle"></i> Product reveal beat.${nxt?` <a href="#" onclick="event.preventDefault();save({reveal_line:'${nxt.id}'}).then(draw)">Hide it 1 more beat</a>`:''}</p>`:'';
+    const open=!b.approved&&!b.real;
+    return `<div class="beatrow ${open?'':'done-beat'}${cur?' cur-beat':''}" id="b_${l.id}">
+    <div><div class="mute" style="font-size:13px">BEAT ${i+1} · ${l.sec?esc(l.sec)+' · ':''}${fmt(l.bs-((S.song||{}).start||0))} in the ad · sung ${l.e!=null?(l.e-l.s).toFixed(1):'?'}s${l.be!=null&&(l.be-l.bs)-(l.e-l.s)>1.2?` (+${((l.be-l.bs)-(l.e-l.s)).toFixed(1)}s music before the next line)`:''} → ${l.secs||'?'}s clip</div>
+      <div class="lyric">${esc(l.text)}</div>${lock}${take()&&l.s!=null?`<audio controls preload="none" style="width:100%;height:30px;margin-top:6px" src="${F(take().file)}#t=${l.s},${(l.e+0.3).toFixed(2)}"></audio>`:''}
+      <div class="bar" style="margin-top:8px"><div class="seg"><button class="${b.seamless?'':'on'}" onclick="bSet('${l.id}',{seamless:false})">Hard cut</button><button class="${b.seamless?'on':''}" ${i==0?'disabled title="first beat"':''} onclick="bSet('${l.id}',{seamless:true})">Seamless</button></div></div>
+</div>
+    <div>${b.real?'<p class="mute">This beat uses real product footage from the Clip Library in the final stitch. No AI clip needed.</p>':`
+      <label style="margin-top:0">Rough direction</label><textarea class="mention" data-lid="${l.id}" data-k="rough" data-hid="${hid?1:0}" oninput="bTxt('${l.id}','rough',this.value)" placeholder="e.g. @Marlene in @Marlene's living room looks at @Pepper and sighs (type @ for characters and sets)">${esc(b.rough||'')}</textarea>
+      <label>In the shot</label><div class="chips">${chars.map(c=>c.kind=='product'&&hid?`<span class="chip" style="opacity:.45;cursor:not-allowed" title="Hidden until the reveal beat"><i class="ph ph-lock-simple"></i> ${esc(c.name)}</span>`:`<span class="chip ${ch.includes(c.id)?'on':''}" onclick="bChar('${l.id}','${c.id}')">${c.kind=='product'?'<i class="ph ph-spray-bottle"></i> ':''}${esc(c.name)}</span>`).join('')}</div>
+      <div class="chips" style="margin-top:6px">${sets.map(c=>`<span class="chip ${b.set==c.id||b.set2==c.id?'on':''}" onclick="pickSet('${l.id}','${c.id}')"><i class="ph ph-house-line"></i> ${b.set2?(b.set==c.id?'Shot 1: ':b.set2==c.id?'Shot 2: ':''):''}${esc(c.name)}</span>`).join('')}</div>
+      <p class="mute" style="font-size:13px;margin:4px 0 0">${b.set?(b.set2?'2 shots in this clip.':'Tap a second set to make this clip 2 shots.'):'Pick a set. Tap a second one for 2 shots in one clip.'}</p>
+      ${b.set2?`<div class="bar" style="margin-top:6px"><span class="mute" style="font-size:14px">Between the 2 shots</span><div class="seg"><button class="${b.between=='move'?'':'on'}" onclick="bSet('${l.id}',{between:'cut'})">Hard cut</button><button class="${b.between=='move'?'on':''}" onclick="bSet('${l.id}',{between:'move'})">Camera move</button></div></div>`:''}
+      <div class="bar" style="margin-top:8px"><button class="ghost small" ${b.refine_state=='running'||b.refine_state=='queued'?'disabled':''} onclick="refine('${l.id}')"><i class="ph ph-magic-wand"></i> ${(b.rough||'').trim()?(b.refined?'Refine again':'Refine'):(b.refined?'Write prompt again':'Write prompt')}</button>${b.refine_state=='running'?'<span class="mute"><span class="spin sm"></span> Writing the prompt…</span>':b.refine_state=='queued'?'<span class="mute">In line: the prompts are written in story order</span>':'<span class="mute" style="font-size:14px">writes the prompt only, no clip is made</span>'}</div>
+      ${b.refined||b.refine_state=='done'?`<label>Final prompt (edit freely, this is what goes to Seedance 2)</label><textarea class="refined mention" data-lid="${l.id}" data-k="refined" data-hid="${hid?1:0}" oninput="bTxt('${l.id}','refined',this.value)">${esc(b.refined||'')}</textarea>`:''}
+      ${b.refined?frameBox(l,b):''}
+      ${missingSheets(b).length?`<p class="warn" style="font-size:14px">Not drawn yet in step 4: ${missingSheets(b).map(esc).join(', ')}. Draw them first so the clip keeps their look.</p>`:''}
+      <div class="bar" style="margin-top:8px"><select style="width:auto;padding:4px 6px;font-size:14px" onchange="bSet('${l.id}',{engine:this.value||null})"><option value="">Model: ${esc((META.engines[S.engine||'mini']||{}).label||'')} (default)</option>${Object.entries(META.engines).map(([k,e])=>`<option value="${k}" ${b.engine==k?'selected':''}>${esc(e.label)} for this beat</option>`).join('')}</select>
+      <button ${b.clip_state=='running'?'disabled':''} onclick="gen('${l.id}',${usd.toFixed(2)})">${b.clip_state=='running'?'<i class="ph ph-spinner"></i> Generating…':`<i class="ph ph-video-camera"></i> ${v?'Generate again':'Generate clip'} (${l.secs}s, ≈$${usd.toFixed(2)})`}</button>
+      <span class="mute" style="font-size:14px">${(b.refined||'').trim()?'uses the final prompt':'refines your rough direction first, then animates it'}</span></div>
+      ${b.error?`<p class="bad" style="font-size:15px">${esc(b.error)}</p>`:''}`}</div>
+    <div>${b.real?'<div class="ph9">Real footage</div>':v?`<video src="${F(v.file)}" controls loop playsinline preload="metadata"></video>${v.upscaled?`<div class="mute" style="font-size:12px;margin-top:4px">${esc(/failed/.test(v.upscaled)?v.upscaled:'480p, upscaled to '+v.upscaled)}</div>`:''}
+      ${(b.versions||[]).length>1?`<div class="vers">${b.versions.map((x,k)=>`<button class="${k==(b.pick??b.versions.length-1)?'':'ghost '}small" title="${esc((META.engines[x.engine||'std']||{}).label||'')} ${x.res||''} $${(x.usd||0).toFixed(2)}" onclick="bSet('${l.id}',{pick:${k}})">v${k+1}${x.engine?' '+x.engine:''}</button>`).join('')}</div>`:''}
+      <div class="bar" style="margin-top:8px">${open?`<button onclick="approve('${l.id}')"><i class="ph ph-check"></i> Use this, next beat</button>`:'<span class="pill done">approved</span>'}${b.approved?`<button class="ghost small" onclick="bSet('${l.id}',{approved:false})">Reopen</button>`:''}</div>${fixBox(l,b)}`
+      :`<div class="ph9">${b.clip_state=='running'?`<div><div class="spin"></div><b>Animating…</b><br>${b.clip_t?ago(b.clip_t)+' so far · ':''}usually 1 to 4 minutes</div>`:'The clip shows here'}</div>`}
+      ${v&&b.clip_state=='running'?`<p class="mute" style="font-size:14px;margin-top:6px"><span class="spin sm"></span> Making a new version… ${b.clip_t?ago(b.clip_t):''}</p>`:''}
+      ${b.real&&!b.approved?`<div class="bar" style="margin-top:8px"><button onclick="approve('${l.id}')"><i class="ph ph-check"></i> Next beat</button></div>`:''}</div></div>`}).join('')
+    +(upto>=L.length&&L.length?'<p class="mute" style="padding-top:10px">Every beat is done. Finalize below.</p>':'')}
+
+/* @mentions in the beat prompt boxes: pick a character or set; it is added to the shot */
+const MP={el:null,ta:null,items:[],i:0,start:0};
+function mClose(){if(MP.el)MP.el.remove();MP.el=null;MP.ta=null}
+function mCands(ta){return (S.cast||[]).filter(c=>c.kind=='char'||c.kind=='set'||(c.kind=='product'&&ta.dataset.hid!='1'))}
+function mCheck(ta){const pos=ta.selectionStart,before=ta.value.slice(0,pos),m=before.match(/@([^@\n]{0,30})$/);
+  if(!m){mClose();return}
+  const q=m[1].toLowerCase(),items=mCands(ta).filter(c=>c.name.toLowerCase().startsWith(q)||(q.length>1&&c.name.toLowerCase().includes(q)));
+  if(!items.length){mClose();return}
+  MP.ta=ta;MP.items=items.slice(0,8);MP.i=0;MP.start=pos-m[0].length;
+  if(!MP.el){MP.el=document.createElement('div');MP.el.id='mpop';document.body.appendChild(MP.el)}
+  const r=ta.getBoundingClientRect();MP.el.style.left=r.left+'px';MP.el.style.top=Math.min(r.bottom+4,innerHeight-270)+'px';mDraw()}
+function mDraw(){MP.el.innerHTML=MP.items.map((c,k)=>`<div class="${k==MP.i?'on':''}" onmousedown="event.preventDefault();mPick(${k})">${c.file?`<img src="${F(c.file)}">`:''}<span>${esc(c.name)}</span><span class="k">${c.kind=='set'?'set':c.kind=='product'?'product':'character'}</span></div>`).join('')}
+function mPick(k){const c=MP.items[k],ta=MP.ta;if(!c||!ta)return;const lid=ta.dataset.lid,key=ta.dataset.k,pos=ta.selectionStart;
+  const ins='@'+c.name+' ';ta.value=ta.value.slice(0,MP.start)+ins+ta.value.slice(pos);const caret=MP.start+ins.length;mClose();
+  bTxt(lid,key,ta.value);const b=beat(lid),p={};
+  if(c.kind=='set'){if(!b.set)p.set=c.id;else if(b.set!=c.id&&!b.set2)p.set2=c.id}
+  else if(!(b.chars||[]).includes(c.id))p.chars=[...(b.chars||[]),c.id];
+  if(Object.keys(p).length){S.beats[lid]=Object.assign(S.beats[lid]||{},p);save({beat:Object.assign({lid},p)});drawBeats();
+    const t=document.querySelector(`textarea.mention[data-lid="${lid}"][data-k="${key}"]`);if(t){t.focus();t.setSelectionRange(caret,caret)}}
+  else{ta.focus();ta.setSelectionRange(caret,caret)}}
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('textarea.mention'))mCheck(e.target)});
+/* 11-19 Benson: highlight "Shot 1:" / "Shot 2:" (and @names) as he types, and say how many shots the clip will have */
+function hlHTML(v){return esc(v).replace(/(^|\n|\.\s*)(shot\s*\d+\s*:)/gi,'$1<mark class="hs">$2</mark>').replace(/(@[A-Za-z0-9][\w'’-]*(?: [A-Z][\w'’-]*)*)/g,'<mark class="hm">$1</mark>')+'\n'}
+function hlSync(t){const bd=t._hl;if(!bd)return;bd.innerHTML=hlHTML(t.value);bd.scrollTop=t.scrollTop;
+  if(t.dataset.k==='rough'){const n=(t.value.match(/(^|\n|\.)\s*shot\s*\d+\s*:/gi)||[]).length,h=t._hint;if(h){h.textContent=n>=2?`${n} shots in this clip, in the order you wrote them`:'';h.style.display=n>=2?'':'none'}}}
+function hlInit(t){if(t._hl)return hlSync(t);const bg=getComputedStyle(t).backgroundColor;const w=document.createElement('div');w.className='hlwrap';t.parentNode.insertBefore(w,t);const bd=document.createElement('div');bd.className='hlbd';w.appendChild(bd);w.appendChild(t);
+  const cs=getComputedStyle(t);['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderLeftWidth','borderRightWidth','borderBottomWidth','boxSizing','whiteSpace','wordBreak','overflowWrap','textAlign'].forEach(k=>bd.style[k]=cs[k]);
+  bd.style.borderStyle='solid';bd.style.borderColor='transparent';bd.style.background=bg;t._hl=bd;
+  if(t.dataset.k==='rough'){const h=document.createElement('div');h.className='hlhint';w.after(h);t._hint=h}
+  t.addEventListener('input',()=>hlSync(t));t.addEventListener('scroll',()=>{bd.scrollTop=t.scrollTop});new ResizeObserver(()=>{bd.style.height=t.offsetHeight+'px'}).observe(t);hlSync(t)}
+new MutationObserver(()=>document.querySelectorAll('textarea.mention').forEach(t=>{if(!t._hl)hlInit(t)})).observe(document.body,{childList:true,subtree:true});   // new boxes only, or the highlighter feeds itself
+document.querySelectorAll('textarea.mention').forEach(hlInit);
+document.addEventListener('keydown',e=>{if(!MP.el||e.target!==MP.ta)return;
+  if(e.key=='ArrowDown'){e.preventDefault();MP.i=(MP.i+1)%MP.items.length;mDraw()}
+  else if(e.key=='ArrowUp'){e.preventDefault();MP.i=(MP.i-1+MP.items.length)%MP.items.length;mDraw()}
+  else if(e.key=='Enter'||e.key=='Tab'){e.preventDefault();mPick(MP.i)}else if(e.key=='Escape'){mClose()}},true);
+document.addEventListener('focusout',e=>{if(e.target===MP.ta)setTimeout(mClose,150)});
+
+function bTxt(id,k,v){S.beats=S.beats||{};S.beats[id]=Object.assign(S.beats[id]||{},{[k]:v});soon('b'+id+k,()=>save({beat:{lid:id,[k]:v}}))}
+async function bSet(id,p){S.beats=S.beats||{};S.beats[id]=Object.assign(S.beats[id]||{},p);await save({beat:Object.assign({lid:id},p)});drawBeats();if('approved' in p)drawFinal()}
+function pickSet(id,cid){const b=beat(id);if(b.set==cid)return bSet(id,{set:b.set2||'',set2:''});if(b.set2==cid)return bSet(id,{set2:''});if(!b.set)return bSet(id,{set:cid});bSet(id,{set2:cid})}
+function bChar(id,cid){const b=beat(id),a=(b.chars||[]).slice(),k=a.indexOf(cid);k<0?a.push(cid):a.splice(k,1);bSet(id,{chars:a})}
+async function refine(id){const b=beat(id);
+  document.activeElement&&document.activeElement.blur();S.beats[id]=Object.assign(S.beats[id]||{},{refine_state:'running'});drawBeats();
+  try{S=await api(`/api/ps/${S.id}/beat/${id}/refine`,{rough:b.rough,seamless:!!b.seamless,chars:b.chars||[],set:b.set||''});drawBeats();poll()}catch(e){S.beats[id].refine_state='';drawBeats();alert(e)}}
+function missingSheets(b){const cs={};(S.cast||[]).forEach(c=>cs[c.id]=c);return [...(b.chars||[]),...(b.set?[b.set]:[])].filter(i=>cs[i]&&!cs[i].file).map(i=>cs[i].name)}
+async function gen(id,usd){const b=beat(id);document.activeElement&&document.activeElement.blur();if(!(b.refined||'').trim()&&!(b.rough||'').trim()){alert('Write a rough direction first.');return}
+  S.beats[id]=Object.assign(S.beats[id]||{},{clip_state:'running',clip_t:Date.now()/1000,error:''});drawBeats();
+  try{S=await api(`/api/ps/${S.id}/beat/${id}/generate`,{refined:b.refined||'',rough:b.rough||'',seamless:!!b.seamless,chars:b.chars||[],set:b.set||'',approved_usd:usd>3?usd:undefined});drawBeats();poll()}catch(e){S.beats[id].clip_state='';drawBeats();alert(e)}}
+/* 11-19 Benson: "Fix this take": say what went wrong, the AI watches the clip and rewrites the prompt; lessons carry to every beat */
+const FIXT=[['face','Face hidden / wrong angle'],['cut','Added a cut'],['place','Wrong location'],['much','Too much happening'],['model','Off-model character'],['motion','Weird motion'],['light','Wrong time of day'],['boring','Action is flat'],['product','Product showed up'],['text','Text or logos']];
+const FIXSEL={};
+function fixBox(l,b){const f=b.fix||{},sel=FIXSEL[l.id]||(FIXSEL[l.id]=new Set()),open=FIXSEL['o_'+l.id]||f.state=='running'||f.state=='done'||f.state=='failed';
+  if(!open)return `<button class="ghost small" style="margin-top:8px" onclick="FIXSEL['o_${l.id}']=1;drawBeats()"><i class="ph ph-wrench"></i> Fix this take</button>`;
+  const res=f.state=='running'?`<p class="mute" style="font-size:13px"><span class="spin sm"></span> Watching the clip and rewriting the prompt… about a minute</p>`
+    :f.state=='failed'?`<p class="bad" style="font-size:13px">${esc(f.error||'Failed')}</p>`
+    :f.state=='done'?`<div class="fixres"><b>Prompt rewritten.</b> ${esc(f.changed||'')}${f.review?`<details><summary>What the AI saw in the clip</summary><div style="white-space:pre-wrap">${esc(f.review)}</div></details>`:''}${(f.lessons||[]).length?`<details><summary>Lessons saved for every future prompt</summary>${f.lessons.map(x=>'• '+esc(x)).join('<br>')}</details>`:''}<div class="bar" style="margin-top:6px"><span class="mute" style="font-size:13px">Check the final prompt, then Generate again.</span><button class="ghost small" onclick="fixUndo('${l.id}')">Undo the rewrite</button></div></div>`
+    :f.state=='undone'?`<p class="mute" style="font-size:13px">Rewrite undone; the old prompt is back.</p>`:'';
+  return `<div class="fixbox"><div class="fixh"><i class="ph ph-wrench"></i> Fix this take <span class="mute" style="font-weight:400">what went wrong?</span></div>
+    <div class="chips">${FIXT.map(([k,t])=>`<span class="chip ${sel.has(k)?'on':''}" onclick="fixTag('${l.id}','${k}')">${t}</span>`).join('')}</div>
+    <input id="fixn_${l.id}" placeholder="In your words (optional): e.g. the car exit is boring" value="${esc(FIXSEL['n_'+l.id]||'')}" oninput="FIXSEL['n_${l.id}']=this.value" style="margin-top:6px">
+    <div class="bar" style="margin-top:6px"><button class="small" ${f.state=='running'?'disabled':''} onclick="fixGo('${l.id}')"><i class="ph ph-magic-wand"></i> Fix the prompt</button><span class="mute" style="font-size:12.5px">the AI watches this take, then rewrites the prompt · about 2¢ · no clip is made</span></div>${res}</div>`}
+function fixTag(id,k){const s=FIXSEL[id]||(FIXSEL[id]=new Set());s.has(k)?s.delete(k):s.add(k);drawBeats()}
+async function fixGo(id){try{S=await api(`/api/ps/${S.id}/beat/${id}/fix`,{tags:[...(FIXSEL[id]||[])],note:FIXSEL['n_'+id]||''});FIXSEL[id]=new Set();FIXSEL['n_'+id]='';drawBeats();poll()}catch(e){alert(e)}}
+async function fixUndo(id){try{S=await api(`/api/ps/${S.id}/beat/${id}/fix_undo`,{});drawBeats()}catch(e){alert(e)}}
+/* 11-19 Benson "do frame first": lock the opening frame (camera + framing) before animating */
+function frameBox(l,b){const fr=b.frames||[],run=b.frame_state=='running';
+  const pick=b.frame&&fr.some(f=>f.file==b.frame);
+  return `<div class="frbox"><div class="bar" style="gap:8px"><b style="font-size:14px"><i class="ph ph-frame-corners"></i> First frame</b>
+    ${pick?`<span class="pill done">locked: the clip starts from this picture</span><button class="ghost small" onclick="bSet('${l.id}',{frame:null})">Unlock</button>`:`<span class="mute" style="font-size:12.5px">optional: lock the camera angle and who is where before animating</span>`}
+    <button class="ghost small" ${run?'disabled':''} onclick="frames('${l.id}')">${run?'<span class="spin sm"></span> Drawing…':fr.length?'<i class="ph ph-plus"></i> 3 more':'<i class="ph ph-image"></i> Draw 3 options (≈$0.10)'}</button>${b.seamless?'<span class="mute" style="font-size:12.5px">(Seamless beats start from the last frame instead)</span>':''}</div>
+    ${fr.length?`<div class="frs">${fr.map(f=>`<img src="${F(f.file)}" class="${b.frame==f.file?'on':''}" title="Use this as the first frame" onclick="bSet('${l.id}',{frame:'${f.file}'})">`).join('')}</div>`:''}
+    ${b.frame_error?`<p class="bad" style="font-size:13px">${esc(b.frame_error)}</p>`:''}</div>`}
+async function frames(id){try{S=await api(`/api/ps/${S.id}/beat/${id}/frames`,{n:3});drawBeats();poll()}catch(e){alert(e)}}
+async function approve(id){await bSet(id,{approved:true});const L=live(),i=L.findIndex(l=>l.id===id),nx=L.slice(i+1).find(l=>!beat(l.id).approved&&!beat(l.id).real);
+  const el=nx&&document.getElementById('b_'+nx.id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* 6 */
+function drawFinal(){const r=S.render||{},L=live(),miss=L.filter(l=>!(vpick(beat(l.id))||beat(l.id).real)).length;
+  $('caps').checked=S.captions!==false;
+  $('b-render').disabled=r.state=='rendering';
+  $('rmsg').innerHTML=r.state=='rendering'?`Rendering: ${esc(r.step||'')}${r.of?` ${r.done||0}/${r.of}`:''}…`:r.state=='failed'?'<span class=bad>'+esc(r.error)+'</span>':miss?`<span class=warn>${miss} beat${miss>1?'s':''} still without a clip (they render black)</span>`:'';
+  $('final').innerHTML=r.state=='done'?`<video src="${F(r.file)}?t=${r.t||0}" controls playsinline style="width:min(360px,100%);aspect-ratio:9/16;border-radius:12px;background:#000"></video>
+    <div class="bar" style="margin-top:8px"><a href="${F(r.file)}?dl=1"><button class="ghost"><i class="ph ph-download-simple"></i> Download the ad</button></a><a href="${F(r.zip)}?dl=1"><button class="ghost"><i class="ph ph-file-zip"></i> Clips + song (.zip)</button></a>
+    <button id="b-cc" onclick="capcut()"><i class="ph ph-scissors"></i> Send to CapCut</button><span class="mute" id="ccmsg"></span></div>`:''}
+async function render(){const L=live(),miss=L.filter(l=>!(vpick(beat(l.id))||beat(l.id).real)).length;
+  if(miss&&!confirm(`${miss} beats have no clip yet and will render black. Render anyway?`))return;
+  try{S=await api(`/api/ps/${S.id}/render`,{captions:$('caps').checked,allow_gaps:!!miss});drawFinal();poll()}catch(e){$('rmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function capcut(){const b=$('b-cc');b.disabled=true;$('ccmsg').textContent='Building the CapCut project…';
+  try{await api(`/api/ps/${S.id}/capcut`,{});$('ccmsg').textContent='Sent. It opens in CapCut within a minute (the Mac helper imports it).'}catch(e){$('ccmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';b.disabled=false}}
+boot();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/concept.js?v=3"></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body></html>

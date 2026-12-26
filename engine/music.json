@@ -1,0 +1,8 @@
+{
+ "hinoki": {"label": "Hinoki Wood (calm, used on CNA + cat pee)", "path": "Brands/Celani/Creative/Music Beds/hinoki.m4a", "ss": 27},
+ "thislove": {"label": "This Love (upbeat)", "path": "Brands/Celani/Creative/Music Beds/thislove.m4a", "ss": 46},
+ "nokia": {"label": "NOKIA instrumental (punchy)", "path": "Brands/Celani/Creative/Music Beds/nokia.m4a", "ss": 0},
+ "yamore": {"label": "Yamore remix (promo energy)", "path": "Brands/Celani/Creative/Music Beds/yamore.m4a", "ss": 24},
+ "safe": {"label": "Our own bed (no copyright risk)", "path": "Brands/Celani/Creative/Blind Sniff Test 2026-10-13/audio/bed.mp3", "ss": 0},
+ "none": {"label": "No music (voice only)", "path": "Brands/Celani/Creative/Music Beds/none.wav", "ss": 0}
+}

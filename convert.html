@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Convert</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button:disabled{opacity:.5}
+.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+.dx td:first-child{width:170px;font-weight:600;font-size:15px}.copy{min-height:420px;font-size:15px;line-height:1.55}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+</style>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<link rel="stylesheet" href="/static/ui.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/convert"><i class="ph ph-arrows-left-right"></i>Convert</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Convert</p><h1>Their winner. <span class="grad">Our story.</span></h1><p class="sub">Paste a competitor's winning native ad. It keeps the structure, hook and emotional arc that made it win, swaps in Celani's product, mechanism and buyer words, then turns it into a Song ad or a Drama, K-drama or Pixar ad.</p></section>
+<main>
+<section class="card">
+  <h2>1. The competitor's winning native</h2>
+  <p class="mute">Use ads that have run 30+ days or been relaunched. Paste the full post text (the advertorial or Facebook story), not the headline.</p>
+  <div class="row">
+    <div><label>Competitor / brand</label><input id="brand" placeholder="e.g. Uvola, Misu, Resilia"></div>
+    <div><label>Link (optional, for your records)</label><input id="url" placeholder="Ad Library or page URL"></div>
+    <div><label>Closest Celani avatar (research)</label><select id="avatar"><option value="">Loading…</option></select></div>
+    <div><label>Length</label><select id="words"><option value="900">~900 words</option><option value="1400" selected>~1,400 words</option><option value="2000">~2,000 words</option></select></div>
+  </div>
+  <label>The ad text</label><textarea id="text" style="min-height:260px" placeholder="Paste the whole native ad here"></textarea>
+  <label>Notes (optional)</label><input id="notes" placeholder="e.g. make it a cat pee story, set it before Thanksgiving">
+  <div class="bar" style="margin-top:12px"><button id="b-conv" onclick="conv()">Convert for Celani</button><span id="cmsg" class="mute"></span></div>
+</section>
+
+<section class="card hidden" id="c-res">
+  <h2>2. Why theirs wins, and the Celani version <span class="mute" id="model"></span></h2>
+  <table class="dx" id="ana"></table>
+  <h2 style="margin-top:14px">What was swapped</h2><table id="swaps"></table>
+  <h2 style="margin-top:14px">Celani native <span class="mute" id="wc"></span></h2>
+  <textarea class="copy" id="copy"></textarea>
+  <div class="bar" style="margin-top:8px"><button class="ghost" onclick="saveCopy()">Save edits</button><a id="opennative" href="#">Open in the Native tab (images, revisions, export)</a><span id="smsg" class="mute"></span></div>
+  <h2 style="margin-top:14px">Claims check</h2><ul id="claims" class="mute"></ul>
+</section>
+
+<section class="card hidden" id="c-make">
+  <h2>3. Make the video from it</h2>
+  <p class="mute">Each button writes the script only (no Kie or ElevenLabs spend). Costs are quoted in the Song, Drama and Animation tabs before anything is generated.</p>
+  <div class="row">
+    <div><label>Video type</label><select id="kind"><option value="drama">Drama (characters talk, live action)</option><option value="kdrama">K-drama (characters talk, K-drama style)</option><option value="pixar_talk">Pixar, talking characters</option><option value="pixar_narr">Pixar, narrator story</option></select></div>
+    <div><label>Drama avatar</label><select id="davatar"></select></div>
+    <div><label>Length</label><select id="seconds"><option value="60">~60s</option><option value="90" selected>~90s</option><option value="150">~2.5 min</option></select></div>
+  </div>
+  <div class="bar" style="margin-top:12px"><button id="b-drama" onclick="makeDrama()">Write the video script</button><button id="b-song" class="ghost" onclick="makeSong()">Make a Song ad from it</button><span id="mmsg" class="mute"></span></div>
+  <div id="made" class="list" style="margin-top:10px"></div>
+</section>
+
+<section class="card"><h2>Past conversions</h2><div id="past" class="list mute">Loading…</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Try again in a few seconds.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+let S=null,T=null;
+async function boot(){
+  try{const m=await api('/api/sg/meta');$('avatar').innerHTML='<option value="">Pick one</option>'+m.avatars.map(a=>`<option value="${a.id}">${esc(a.name)} · ${a.lines} lines</option>`).join('')}catch(e){$('avatar').innerHTML='<option value="">Could not load: '+esc(e)+'</option>'}
+  try{const c=await api('/api/convert/meta');$('davatar').innerHTML=c.drama_avatars.map(a=>`<option>${esc(a)}</option>`).join('')}catch(e){}
+  past();if(location.hash.length>1)open_(location.hash.slice(1))}
+async function past(){try{const l=await api('/api/convert');$('past').innerHTML=l.length?l.map(x=>`<a href="#${x.id}" onclick="open_('${x.id}');return false">${esc(x.brand||'?')} → ${esc(x.title||'(converting…)')} <span class="mute">${new Date(x.created*1000).toLocaleString()}</span></a>`).join(''):'None yet.'}catch(e){$('past').textContent=String(e)}}
+async function conv(){$('b-conv').disabled=true;$('cmsg').textContent='Reading their ad, then writing the Celani version (1-3 minutes)…';
+  try{S=await api('/api/convert/new',{brand:$('brand').value,url:$('url').value,avatar:$('avatar').value,words:+$('words').value,text:$('text').value,notes:$('notes').value});location.hash=S.id;poll()}
+  catch(e){$('cmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-conv').disabled=false}}
+async function open_(id){S=await api('/api/native/'+id);location.hash=id;if(S.source_ad){$('brand').value=S.source_ad.brand||'';$('url').value=S.source_ad.url||'';$('text').value=S.source_ad.text||''}
+  if(S.job&&S.job.state=='running'){$('b-conv').disabled=true;$('cmsg').textContent='Converting…';poll()}else draw()}
+function poll(){clearTimeout(T);T=setTimeout(async()=>{try{S=await api('/api/native/'+S.id)}catch(e){}if(S.job&&S.job.state=='running')return poll();
+  $('b-conv').disabled=false;if(S.job&&S.job.state=='failed'){$('cmsg').innerHTML='<span class=bad>'+esc(S.job.error)+'</span>';return}$('cmsg').textContent='';draw();past()},4000)}
+function draw(){const a=S.ad;if(!a){return}$('c-res').classList.remove('hidden');$('c-make').classList.remove('hidden');
+  const c=a.converted||{},an=c.analysis||{};$('model').textContent=a.model?'· '+a.model:'';
+  const rows=[['hook_mechanic','Hook mechanic'],['beats','Their beats'],['villain','Villain'],['authority','Authority'],['mechanism_reveal','Mechanism reveal'],['proof_style','Proof style'],['emotional_arc','Emotional arc'],['cta','CTA'],['why_it_wins','Why it wins']];
+  $('ana').innerHTML=rows.map(([k,t])=>`<tr><td>${t}</td><td>${Array.isArray(an[k])?an[k].map((x,i)=>(i+1)+'. '+esc(x)).join('<br>'):esc(an[k]||'')}</td></tr>`).join('');
+  $('swaps').innerHTML=(c.swaps||[]).map(s=>`<tr><td>${esc(s.from)}</td><td>→ ${esc(s.to)}</td></tr>`).join('')||'<tr><td class=mute>none listed</td></tr>';
+  $('copy').value=a.copy||'';$('wc').textContent='· '+(a.words||0)+' words';$('opennative').href='/native#'+S.id;
+  $('claims').innerHTML=(c.claims_check||[]).map(x=>`<li class="${/NEEDS PROOF/i.test(x)?'warn':''}">${esc(x)}</li>`).join('');
+  $('made').innerHTML=(S.made||[]).map(m=>`<a href="${m.page}#${esc(m.id)}" target="_blank">${esc(m.kind)} → ${m.page}#${esc(m.id)}</a>`).join('')}
+async function saveCopy(){$('smsg').textContent='Saving…';try{await api('/api/native/'+S.id+'/save',{copy:$('copy').value});S=await api('/api/native/'+S.id);draw();$('smsg').textContent='Saved.'}catch(e){$('smsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function makeDrama(){$('b-drama').disabled=true;$('mmsg').textContent='Writing the script (30-90 seconds)…';
+  try{const r=await api('/api/convert/'+S.id+'/drama',{kind:$('kind').value,drama_avatar:$('davatar').value,seconds:+$('seconds').value});S=await api('/api/native/'+S.id);draw();
+    $('mmsg').innerHTML='Done: <a href="'+r.url+'" target="_blank">open it to review the script and get the quote</a>'}catch(e){$('mmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-drama').disabled=false}}
+async function makeSong(){$('b-song').disabled=true;$('mmsg').textContent='Starting the song (lyrics are written in the Song tab)…';
+  try{const r=await api('/api/songad/new',{native_id:S.id});await api('/api/convert/'+S.id+'/song',{id:r.id});S=await api('/api/native/'+S.id);draw();
+    $('mmsg').innerHTML='Done: <a href="/song#'+r.id+'" target="_blank">open the Song ad</a>'}catch(e){$('mmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-song').disabled=false}}
+boot();
+</script>
+<script src="/static/ui.js" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+</body>
+</html>

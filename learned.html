@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Learned Rules</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:13px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:13px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}
+.h{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;cursor:pointer;background:var(--card)}
+.h.on{border-color:#5b8cff;box-shadow:0 0 0 2px #5b8cff}.h b{font-size:16px;line-height:1.3}.h .sc{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:0 7px;justify-self:start}
+.sec{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}.sec .lbl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.sec textarea.tx{min-height:120px;overflow:hidden;resize:none;font-size:15px;line-height:1.55}.sec input.sh{font-weight:600}
+.slot{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start}.slot img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--line)}
+.slot textarea{min-height:52px;font-size:12px}.rev{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+.PASS{color:var(--acc)}.WEAK{color:var(--warn)}.FAIL{color:var(--bad)}
+iframe{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pw{display:grid;grid-template-columns:1fr 390px;gap:12px}@media(max-width:900px){.pw{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=6">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/advertorial"><i class="ph ph-article"></i>Advertorial</a><a href="/listicle"><i class="ph ph-list-numbers"></i>Listicle</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Edit learning</p><h1>Learned rules</h1><p class="sub">Every time you save an edit to an AI draft (Native, Advertorial, Listicle, Yapper, Podcast, Drama, Voiceover), the app compares it to what the AI wrote. Every few edits it learns what you keep changing and adds it here. Every copy prompt follows these rules. Edit or delete any rule; rules you write or change are locked and never overwritten.</p></section>
+<main>
+<section class="card">
+  <div class="bar"><h2 style="margin:0">How much you edit</h2><span style="flex:1"></span><span class="mute" id="pend"></span><button id="run">Learn from my edits now</button></div>
+  <p class="mute" id="summ"></p>
+  <table id="stats"><thead><tr><th>Tab</th><th>Drafts you saved</th><th>Edited</th><th>Avg % changed (last 20)</th></tr></thead><tbody></tbody></table>
+</section>
+<section class="card">
+  <div class="bar"><h2 style="margin:0">Rules</h2><span class="mute" id="rc"></span><span style="flex:1"></span><button class="ghost" id="add">Add a rule</button><button id="save">Save rules</button></div>
+  <div id="rules"></div>
+</section>
+<section class="card">
+  <h2>Recent edits</h2><p class="mute">Red = what you cut from the AI draft, green = what you wrote.</p>
+  <div id="recent"></div>
+</section>
+</main>
+<style>
+.rl{display:grid;grid-template-columns:1fr 130px 70px 34px;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line,#e5e5e5)}
+.rl textarea{min-height:44px}.rl .ev{grid-column:1/-1;font-size:12px;opacity:.65;margin-top:-4px}
+.df{font-size:13px;line-height:1.5;padding:10px 0;border-bottom:1px solid var(--line,#e5e5e5);white-space:pre-wrap}
+.df del{background:#ffd7d5;color:#8a1c12;text-decoration:line-through}.df ins{background:#d3f5db;color:#155d27;text-decoration:none}
+@media (prefers-color-scheme: dark){.df del{background:#5a1d18;color:#ffb4ab}.df ins{background:#163d22;color:#a6efb9}}
+</style>
+<script>
+const $=s=>document.querySelector(s);let S=null,T=null;
+async function j(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function diff(s){return esc(s).replace(/\[-(.*?)-\]/gs,'<del>$1</del>').replace(/\{\+(.*?)\+\}/gs,'<ins>$1</ins>')}
+function ago(t){if(!t)return'';const m=Math.round((Date.now()/1000-t)/60);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+function rule(r){const d=document.createElement('div');d.className='rl';
+  d.innerHTML=`<textarea class="tx"></textarea><select></select><label class="mute"><input type="checkbox"> locked</label><button class="ghost small" title="Delete">✕</button><div class="ev"></div>`;
+  d.querySelector('textarea').value=r.rule||'';const sel=d.querySelector('select');
+  for(const t of S.tabs){const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)}sel.value=r.scope||'all';
+  d.querySelector('input').checked=!!r.locked;d.querySelector('button').onclick=()=>d.remove();
+  d.querySelector('.ev').textContent=r.locked&&r.evidence==='written by Benson'?'Written by you':(r.evidence?'Seen in your edits: '+r.evidence+(r.count?' ('+r.count+'x)':''):'');
+  return d}
+async function load(keepRules){
+  try{S=await j('/api/learn')}catch(e){$('#summ').textContent=e.message;return}
+  const tb=$('#stats tbody');tb.innerHTML='';
+  const tabs=Object.keys(S.stats);if(!tabs.length)tb.innerHTML='<tr><td colspan="4" class="mute">No edits recorded yet. Edit and save a draft in any copy tab.</td></tr>';
+  for(const t of tabs){const s=S.stats[t];const tr=document.createElement('tr');tr.innerHTML=`<td>${t}</td><td>${s.n}</td><td>${s.edited}</td><td><b>${s.avg_change}%</b></td>`;tb.appendChild(tr)}
+  $('#pend').textContent=S.running?'Learning…':(S.pending?S.pending+' new edit'+(S.pending>1?'s':'')+' not learned yet (auto at '+S.every+')':'Up to date');
+  $('#summ').textContent=(S.meta&&S.meta.summary?'What you change most: '+S.meta.summary+' (learned '+ago(S.meta.at)+')':'')+(S.error?' · Last run failed: '+S.error:'');
+  if(!keepRules){const box=$('#rules');box.innerHTML='';S.rules.forEach(r=>box.appendChild(rule(r)));
+    if(!S.rules.length)box.innerHTML='<p class="mute" id="none">No rules yet. They appear after your first few edits, or add your own.</p>'}
+  $('#rc').textContent=S.rules.length+' rules';
+  const rc=$('#recent');rc.innerHTML='';
+  for(const p of S.recent){const d=document.createElement('div');d.className='df';
+    d.innerHTML=`<div class="mute">${p.tab} · ${ago(p.at)} · ${p.kept?'kept as written':p.change+'% changed'}</div>`+diff(p.diff);rc.appendChild(d)}
+  clearTimeout(T);if(S.running)T=setTimeout(()=>load(false),6000);
+}
+$('#add').onclick=()=>{const n=$('#none');if(n)n.remove();$('#rules').prepend(rule({rule:'',scope:'all',locked:true}))};
+$('#save').onclick=async()=>{const rs=[...document.querySelectorAll('.rl')].map(d=>({rule:d.querySelector('textarea').value.trim(),scope:d.querySelector('select').value,locked:d.querySelector('input').checked})).filter(r=>r.rule);
+  await j('/api/learn/rules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules:rs})});$('#rc').textContent='Saved';load(false)};
+$('#run').onclick=async()=>{await j('/api/learn/run',{method:'POST'});$('#pend').textContent='Learning… (about a minute)';setTimeout(()=>load(false),5000)};
+load(false);
+</script>
+<script src="/static/ui.js?v=6"></script>
+</body></html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani UGC</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00;--ai:#6b4fd8}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e;--ai:#a993ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.r-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}.r-a{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:400;display:grid;gap:6px;cursor:pointer;font:inherit;font-size:15px}.r-a,.r-a:hover,.r-a:focus,.r-a.on{background:var(--card)!important;color:var(--ink)!important;transform:none}.r-a.on{border-color:#5b8cff!important;box-shadow:0 0 0 2px #5b8cff!important}.r-a .q{font-style:italic;color:var(--mute)}.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+td textarea,td input,td select{min-height:0;padding:5px;font-size:15px}th{font-size:14px;color:var(--mute);font-weight:500}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cast img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0002}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000}
+.pill{font-size:13px;padding:1px 7px;border-radius:99px;background:var(--line)}.pill.done{background:var(--acc);color:#fff}.pill.failed{background:var(--bad);color:#fff}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){td:nth-child(4),th:nth-child(4),td:nth-child(5),th:nth-child(5){display:none}}
+.beat{border-top:1px solid var(--line);padding:10px 0}.beat .lbl{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.beat .tx{white-space:pre-wrap}.beat textarea{min-height:60px;font-size:15px;line-height:1.55;overflow:hidden;resize:none}.dx td:first-child{width:170px;font-weight:600;font-size:15px}.dx textarea{min-height:44px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.imgs .ic{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+.imgs img{width:100%;border-radius:8px;background:var(--line);aspect-ratio:4/5;object-fit:cover}.ic textarea{min-height:110px;font-size:14px}
+.copy{white-space:pre-wrap;min-height:420px;font-size:15px;line-height:1.55}
+#fixbox{position:fixed;z-index:50;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 40px #0003;display:grid;gap:8px}
+#fixbox.hidden,#fixpin.hidden{display:none}#fixdrag{cursor:move;user-select:none}.own{display:grid;gap:6px;margin-top:12px}.own textarea{min-height:70px}.idea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;font-size:15px}.idea textarea{min-height:90px;font-size:14px}.fixopt{text-align:left;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:400;font-size:15px;line-height:1.45;white-space:pre-wrap;cursor:pointer}.fixopt:hover{border-color:#5b8cff}.fixopt .n{display:block;color:var(--mute);font-size:13px;margin-top:4px}#fixpin{position:fixed;z-index:51;width:34px;height:34px;padding:0;border-radius:99px;background:#5b8cff;color:#fff;box-shadow:0 4px 14px #0003;display:grid;place-items:center;font-size:17px}#fixbox textarea{min-height:64px;font-size:14px}#fixbox .sel{font-size:14px;color:var(--mute);max-height:64px;overflow:auto;border-left:3px solid #5b8cff;padding-left:8px}
+#scenes .ic{min-width:0;overflow:hidden}#scenes .ic>div:not(.bar){width:100%}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+.lyr{display:grid;gap:4px}.lyr .sec{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-top:12px;display:flex;gap:8px;align-items:center}
+.lyr .ln{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center}.lyr .ln input{padding:6px 8px}.lyr .n{font-size:13px;color:var(--mute);text-align:right}
+.lyr .ln audio{height:28px;width:190px}
+.sty{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.sty .s{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;cursor:pointer;display:grid;gap:4px}
+.sty .s.on{outline:2px solid var(--acc)}
+.beatrow{display:grid;grid-template-columns:minmax(160px,1fr) minmax(280px,2fr) minmax(200px,1.1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0;align-items:start}
+.beatrow .lyric{font-size:16px;font-weight:600;line-height:1.35}.beatrow textarea{min-height:76px}.beatrow .refined{min-height:150px;font-size:15px}
+.beatrow video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}.ph9{width:100%;aspect-ratio:9/16;border-radius:10px;background:var(--line);display:grid;place-items:center;text-align:center;padding:10px;font-size:15px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;user-select:none;background:var(--card);color:var(--ink)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border-radius:0;background:transparent;color:var(--ink);padding:5px 10px;font-size:15px}.seg button.on{background:var(--ink);color:var(--bg)}
+.vers{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vers button{padding:2px 8px;font-size:14px}
+.done-beat{opacity:.92}.sticky{position:sticky;top:78px}
+@media(max-width:860px){.beatrow{grid-template-columns:1fr}}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:0 auto 10px;animation:sp 0.9s linear infinite}
+.spin.sm{display:inline-block;width:12px;height:12px;border-width:2px;margin:0 4px -2px 0}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<style>
+.lines{display:grid;gap:6px}.lines .ln{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center}.lines .n{font-size:13px;color:var(--mute);text-align:right}.lines .ln.dropto{box-shadow:0 -3px 0 #5b8cff}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.faces .f{border-radius:12px;padding:3px;cursor:pointer;outline:1px solid var(--line)}
+.faces .f.on{outline:3px solid var(--acc)}.faces img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:9px;display:block}
+.take{display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(180px,220px) minmax(200px,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0;align-items:start}
+.take video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}.take .tx{font-size:15px;line-height:1.45}
+.take .ph9{width:100%;aspect-ratio:9/16;border-radius:10px;background:var(--line);display:grid;place-items:center;text-align:center;padding:10px;font-size:15px;color:var(--mute)}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:0 auto 10px;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.vers{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vers button{padding:2px 8px;font-size:14px}.vers button.on{background:var(--ink);color:var(--bg)}
+.kv{font-size:15px;line-height:1.5}.kv b{font-weight:600}
+@media(max-width:860px){.take{grid-template-columns:1fr}}
+</style>
+<style>
+.step-block{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.step-block>summary{padding:10px 12px;cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500}
+.step-block>summary::-webkit-details-marker{display:none}
+.step-block[open]>summary{border-bottom:1px solid var(--line)}
+.step-num{background:var(--acc);color:#fff;border-radius:99px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.step-body{padding:12px}
+.prompt-block{white-space:pre-wrap;font:12px/1.5 'Geist Mono',monospace;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);margin:0;display:block;overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow" id="eyebrow">UGC ads</p><h1 id="h1">A real-looking person <span class="grad">says your script.</span></h1>
+<p class="sub" id="hsub">Concept card, script, one consistent person and background, Google Omni Flash speaks each take, every take is cleaned automatically (repeated words, stray words and dead air cut), then it is stitched and opened in the Voiceover storyboard so you can lay b-roll over any line and send it to CapCut.</p></section>
+<main>
+<section class="card">
+  <h2>1. Ad concept card</h2>
+  <div class="bar"><select id="pick" style="width:auto;min-width:260px"><option value="">Start a new one…</option></select><button type="button" class="ghost small" onclick="startOver()" title="Clear this card and start a new ad. The saved card stays in the list."><i class="ph ph-arrow-counter-clockwise"></i> Start over</button><span class="mute" id="pickmsg"></span></div>
+  <label>Concept (who is talking, the problem, the moment, the find, the payoff)</label>
+  <textarea id="concept" style="min-height:130px"></textarea>
+  <div class="row"><div><label>Research avatar (pulls real Reddit + buyer-survey lines into the script)</label><select id="ravatar"><option value="">Loading the research map…</option></select></div></div>
+  <label>Angle / direction (the one idea the whole script argues, e.g. "nose-blind: she can't smell it, her guests can")</label>
+  <textarea id="angle" style="min-height:60px" placeholder="e.g. Three dogs, one couch: she gave up on candles and sprays; the smell lives in the cushion, not the air"></textarea>
+  <div class="row"><div><label>Length</label><select id="secs"><option value="20">About 20 s</option><option value="30">About 30 s</option><option value="45" selected>About 45 s</option><option value="60">About 60 s</option></select></div></div>
+  <div class="bar" style="margin-top:10px"><button id="b-write" onclick="writeScript()"><i class="ph ph-pencil-line"></i> Write the script</button><span class="mute" id="wmsg"></span></div>
+</section>
+
+<section class="card hidden" id="c2">
+  <h2>2. Script <span class="mute">(one spoken sentence per line; each line becomes a storyboard row)</span></h2>
+  <label>Title</label><input id="title" onchange="saveAll()">
+  <div class="lines" id="lines"></div>
+  <div class="bar" style="margin-top:8px"><button class="ghost small" onclick="addLine()">+ line</button><span class="mute" id="lmsg"></span></div>
+  <label>Rewrite with notes</label><div class="bar"><input id="notes" style="flex:1" placeholder="e.g. make the hook angrier, mention the cat"><button class="ghost small" onclick="writeScript(true)">Rewrite</button></div>
+</section>
+
+<section class="card hidden" id="c2b">
+  <h2>2b. Wan 3.0 Reference Clip <span class="mute">— 30 s organic video as face + motion reference</span></h2>
+  <details class="step-block" open>
+    <summary><span class="step-num">A</span> Analyze the organic video in Gemini</summary>
+    <div class="step-body">
+      <p class="mute" style="margin:0 0 8px">Open <a href="https://gemini.google.com" target="_blank">Gemini</a>, upload the 30 s organic clip, paste this prompt. Save the response — you'll use it in Steps B and C.</p>
+      <div class="bar" style="margin-bottom:6px"><button class="ghost small" onclick="cpyPre('gem-pre',this)">Copy prompt</button></div>
+      <pre id="gem-pre" class="prompt-block">Analyze this organic video in extreme detail — give me:
+
+1. SETUP: Who is the creator? Age range, gender, energy, presentation style (confident, casual, nervous, etc.)
+2. FRAMING: Camera distance (close-up, medium, wide), angle (eye level, slightly above/below), is it handheld or stable?
+3. WARDROBE: Exact clothes — color, style, fit. Hair: length, color, style (up, down, curly, straight, etc.)
+4. LIGHTING: Natural or artificial? Hard or soft? Direction (front-lit, backlit, side-lit)? Warm or cool tones?
+5. BACKGROUND: What's in the background? Blurred or in focus? Color palette?
+6. GESTURES + MOVEMENT: Does she gesture with her hands? Touch her face? Move around? Specific mannerisms?
+7. ENERGY + PACING: Fast-paced or slow and calm? Does her energy match the topic?
+8. SCRIPT / WHAT SHE SAYS: Transcribe every spoken word, in order.
+9. ORGANIC HOOK: What is the very first line she says? Why does it work?
+10. CONTENT TYPE: Is this a testimonial, a demo, a story, a rant, a reaction? What makes it organic-feeling?</pre>
+    </div>
+  </details>
+  <details class="step-block">
+    <summary><span class="step-num">B</span> Convert organic transcript → paid ad script (Claude)</summary>
+    <div class="step-body">
+      <p class="mute" style="margin:0 0 8px">Paste the transcript from Step A, add the main product claim, then copy the Claude prompt. Run it in Claude — paste the result into Section 2 above.</p>
+      <label>Organic transcript (Step A, item 8)</label>
+      <textarea id="org-tx" style="min-height:100px" placeholder="Paste every spoken word from the organic video…"></textarea>
+      <label>Main product claim</label>
+      <input id="org-claim" placeholder="e.g. eliminates pet odor from the couch in one spray, doesn't just mask it">
+      <div class="bar" style="margin-top:10px"><button class="ghost" onclick="buildConvPrompt()"><i class="ph ph-copy"></i> Build Claude prompt</button><span class="mute" id="conv-msg"></span></div>
+      <div id="conv-out" class="hidden" style="margin-top:8px">
+        <div class="bar" style="margin-bottom:4px"><b style="font-size:15px">Paste this into Claude →</b><button class="ghost small" onclick="cpyPre('conv-pre',this)">Copy</button></div>
+        <pre id="conv-pre" class="prompt-block"></pre>
+      </div>
+    </div>
+  </details>
+  <details class="step-block" open>
+    <summary><span class="step-num">C</span> Generate Wan 3.0 segment prompts</summary>
+    <div class="step-body">
+      <p class="mute" style="margin:0 0 8px">Fill in hair and clothes from the Gemini analysis (Step A, item 3). Segments are split from the script in Section 2 above — max 50 words (~15 s) each. Each prompt continues the reference clip seamlessly.</p>
+      <div class="row">
+        <div><label>Hair <span class="mute">(from Gemini Step 3)</span></label><input id="seg-hair" placeholder="e.g. long dark brown hair, loose waves, over shoulders"></div>
+        <div><label>Clothes <span class="mute">(from Gemini Step 3)</span></label><input id="seg-clothes" placeholder="e.g. white oversized hoodie"></div>
+      </div>
+      <div class="bar" style="margin-top:10px"><button onclick="genSegs()"><i class="ph ph-sparkle"></i> Generate segment prompts</button></div>
+      <div id="seg-out" style="margin-top:4px"></div>
+    </div>
+  </details>
+</section>
+
+<section class="card hidden" id="c3">
+  <h2>3. The person and the background</h2>
+  <div class="row">
+    <div><label>Person (age, look, vibe; plausible for the claim)</label><textarea id="cdesc" onchange="saveAll()"></textarea></div>
+    <div><label>Background / setting (should suit the claim)</label><textarea id="sdesc" onchange="saveAll()"></textarea></div>
+  </div>
+  <label>Reference screenshot (optional): a frame of a creator filming the exact style you want. It copies the framing, lighting and type of person 1:1, but makes a new person.</label>
+  <div class="bar"><input type="file" id="ref" accept="image/*" style="width:auto" onchange="upRef()"><span class="mute" id="refmsg"></span></div>
+  <div class="bar" style="margin-top:10px"><button id="b-faces" onclick="makeFaces()"><i class="ph ph-user-focus"></i> Make 2 options (≈ $0.06)</button><span class="mute" id="fmsg"></span></div>
+  <div class="faces" id="faces" style="margin-top:10px"></div>
+  <div id="ang2" class="mute" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:6px;display:none">
+    <div><label>Voice <span class="mute">(Google voices; the same voice is locked to this person for every take)</span></label><select id="vbase" onchange="saveAll()"></select></div>
+    <div style="grid-column:span 2"><label>How she sounds</label><input id="vdesc" onchange="saveAll()" placeholder="e.g. warm, a little raspy, Midwestern, talks fast when she is annoyed"></div>
+  </div>
+</section>
+
+<section class="card hidden" id="c4">
+  <h2>4. Takes <span class="mute">(each take is auto-edited: repeated words, stray words and dead air are cut)</span></h2>
+  <label class="bar" style="margin:0 0 10px;color:var(--ink);font-size:14px"><input type="checkbox" id="short" style="width:auto" onchange="setShort()"> Short takes: one line per take (4-6 s each). Turn on if Omni stumbles on the longer reads.</label>
+  <label style="display:block;margin:0 0 10px;font-size:14px">Model <select id="engine" onchange="setEngine()" style="width:auto;margin-left:6px"><option value="">Google Omni 720p (about $0.07/s, best lip sync)</option><option value="wan3">Wan 3.0 480P on Kie (about $0.04/s, test it first)</option></select></label>
+  <div class="bar" style="margin:0 0 10px"><button class="ghost" onclick="chunkAll()"><i class="ph ph-scissors"></i> Split long lines into 4-6 s chunks</button><button class="ghost" onclick="unchunkAll()" title="Put the lines back the way they were before splitting"><i class="ph ph-arrow-counter-clockwise"></i> Undo split</button><span class="mute" id="chmsg"></span></div>
+  <div class="bar"><button id="b-all" onclick="genAll()">Generate all</button><span class="mute" id="tmsg"></span></div>
+  <div id="takes"></div>
+</section>
+
+<section class="card hidden" id="c5">
+  <h2>5. Stitch, then add b-roll</h2>
+  <div class="bar"><button id="b-stitch" onclick="stitch()"><i class="ph ph-film-strip"></i> Stitch the takes</button><span class="mute" id="smsg"></span></div>
+  <div id="aroll" style="margin-top:10px"></div>
+  <div id="brollwrap" class="hidden" style="margin-top:16px"><h2 style="margin:0 0 4px">6. B-roll layer, render, CapCut</h2>
+    <p class="mute" style="margin:0 0 8px">Her talking head plays the whole way; add b-roll to only the lines that need a visual (+ clip on a line, library or AI). Lines with a suggested idea are pre-filled in the AI b-roll box: edit, refine, generate. Render or send to CapCut at the bottom.</p>
+    <iframe id="brollframe" style="width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;background:var(--bg)"></iframe></div>
+</section>
+</main>
+<button id="fixpin" class="hidden" title="Rewrite this with AI" onmousedown="event.preventDefault()" onclick="fixOpen()"><i class="ph ph-magic-wand"></i></button>
+<div id="fixbox" class="hidden"><div class="bar"><b style="font-size:14px">Refine this part</b><span style="margin-left:auto"></span><button class="ghost small" onclick="fixClose()">✕</button></div>
+  <div class="sel" id="fixsel"></div>
+  <label style="margin:0">What should change? (Cmd+Enter)</label><textarea id="fixfb" placeholder="e.g. make it angrier, say Febreze instead, shorter"></textarea>
+  <div class="bar"><button class="small" id="b-fix" onclick="fixGo()"><i class="ph ph-magic-wand"></i> Write 3 versions</button><span class="mute" id="fixmsg"></span><button class="ghost small hidden" id="b-undo" onclick="fixUndo()">Undo</button></div>
+  <div id="fixopts" style="display:grid;gap:8px;max-height:46vh;overflow:auto"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const MODE=location.pathname.startsWith('/podcast')?'podcast':'ugc';let P=null,D=null,META=null,poll=null;
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function httpErr(r){return r.status+' '+(r.statusText||'server error')}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+function typing(){const a=document.activeElement;return a&&(a.tagName=='TEXTAREA'||(a.tagName=='INPUT'&&a.type!='file'))}
+function F(name){return `/api/talk/file/${P}/${name}`}
+async function boot(){
+  if(MODE=='podcast'){document.title='Celani Podcast';$('eyebrow').textContent='Podcast ads';$('h1').innerHTML='A podcast guest <span class="grad">talks about it.</span>';
+    $('hsub').textContent='Concept card, script, one consistent guest in a podcast studio (two camera angles), Google Omni Flash speaks each take looking at the host (never the camera), every take is cleaned automatically, then stitched and opened in the Voiceover storyboard for b-roll and CapCut.';}
+  META=await api('/api/talk/meta');
+  try{const m=await api('/api/sg/meta');const sel=$('ravatar');sel.innerHTML='<option value="">No research (write from the concept only)</option>';for(const a of m.avatars)sel.add(new Option(a.name+(a.lines?` · ${a.lines} research lines`:''),a.id));
+    const dog=m.avatars.find(a=>/dog/i.test(a.name));if(dog&&!P)sel.value=dog.id}catch(e){$('ravatar').innerHTML='<option value="">Research map unavailable</option>'}
+  const vb=$('vbase');const add=(lbl,a)=>{const g=document.createElement('optgroup');g.label=lbl;a.forEach(v=>g.appendChild(new Option(v[0].toUpperCase()+v.slice(1),v)));vb.appendChild(g)};
+  add('Female',META.voices_f);add('Male',META.voices_m);
+  const l=await api('/api/talk/list?mode='+MODE);l.forEach(x=>$('pick').add(new Option(`${x.id} · ${x.title||'untitled'}`,x.id)));
+  $('pick').onchange=()=>{if($('pick').value)open_($('pick').value);else{P=null;D=null;try{localStorage.removeItem('talk-last-'+MODE)}catch(e){};history.replaceState(null,'',location.pathname);draw()}};
+  let q=new URLSearchParams(location.search).get('p');if(!q){try{const last=localStorage.getItem('talk-last-'+MODE);if(last&&l.some(x=>x.id==last))q=last}catch(e){}}if(q)open_(q);else draw()}
+async function open_(pid){P=pid;try{localStorage.setItem('talk-last-'+MODE,pid)}catch(e){};$('pick').value=pid;history.replaceState(null,'',location.pathname+'?p='+pid);await refresh(true)}
+async function refresh(force){if(!P)return;D=await api('/api/talk/'+P);if(force||!typing())draw();
+  const running=Object.values(D.jobs||{}).some(j=>j.state=='running');clearTimeout(poll);if(running)poll=setTimeout(()=>refresh(),4000)}
+function job(k){return(D&&D.jobs||{})[k]||{}}
+function ago(t){const s=Math.round(Date.now()/1000-t);return s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s'}
+function startOver(){P=null;D=null;try{localStorage.removeItem('talk-last-'+MODE)}catch(e){};history.replaceState(null,'',location.pathname);
+  $('pick').value='';$('concept').value='';$('angle').value='';$('secs').value='45';$('ravatar').value='';$('wmsg').textContent='';
+  const cp=document.getElementById('cc-pick');if(cp)cp.value='';const ci=document.getElementById('cc-info');if(ci)ci.textContent='';
+  draw();window.scrollTo({top:0,behavior:'smooth'})}
+function draw(){
+  const has=!!D;['c2','c2b','c3','c4','c5'].forEach(id=>$(id).classList.toggle('hidden',!(has&&D.lines&&D.lines.length)));
+  if(!has){$('concept').value=$('concept').value||'';return}
+  $('concept').value=D.concept||'';{const o=[...$('secs').options].map(x=>+x.value),v=+D.secs||45;$('secs').value=String(o.reduce((a,c)=>Math.abs(c-v)<Math.abs(a-v)?c:a))}$('angle').value=D.angle||'';if(D.research_avatar!==undefined)$('ravatar').value=D.research_avatar||'';
+  const sj=job('script');$('wmsg').innerHTML=sj.state=='running'?`<span class="spin" style="display:inline-block;width:12px;height:12px;border-width:2px;margin:0 6px -2px 0"></span>Writing… ${ago(sj.t)}`:sj.state=='failed'?'<span class=bad>'+esc(sj.error)+'</span>':'';
+  if(!D.lines||!D.lines.length)return;
+  $('title').value=D.title||'';
+  $('lines').innerHTML=D.lines.map((l,i)=>`<div class="ln" data-row="${i}" ondragover="lnOver(event)" ondragleave="this.classList.remove('dropto')" ondrop="lnDrop(event,${i})"><span class="n" draggable="true" ondragstart="lnDrag(event,${i})" ondragend="lnEnd()" title="Drag to reorder" style="cursor:grab;display:flex;gap:2px;align-items:center;justify-content:flex-end"><i class="ph ph-dots-six-vertical"></i>${i?i:'Hook'}</span><input data-i="${i}" value="${esc(l.text)}" onchange="saveAll()"><span style="display:flex;gap:6px"><button class="ghost small" title="Add a new line below" onclick="addLineAt(${i+1})">+</button><button class="ghost small" title="Delete this line" onclick="delLine(${i})">✕</button></span></div>`).join('');
+  $('lmsg').textContent=`${D.lines.reduce((s,l)=>s+l.text.split(/\s+/).length,0)} words · about ${Math.round(D.lines.reduce((s,l)=>s+l.text.split(/\s+/).length,0)/2.6)}s · ${D.clips.length} takes`;
+  $('cdesc').value=D.char.desc||'';$('sdesc').value=(D.set||{}).desc||'';$('vbase').value=(D.char.voice||{}).base||'sulafat';$('vdesc').value=(D.char.voice||{}).desc||'';
+  $('refmsg').innerHTML=D.char.ref?`Using <a href="${F(D.char.ref)}" target=_blank>this reference</a> · <a href="#" onclick="clearRef();return false">remove</a>`:'';
+  const aj=job('avatars');$('fmsg').innerHTML=aj.state=='running'?`Making faces… ${ago(aj.t)}`:aj.state=='failed'?'<span class=bad>'+esc(aj.error)+'</span>':(D.char.options||[]).length?'Tap the one to use. Make more any time.':'';
+  $('faces').innerHTML=(D.char.options||[]).map(f=>`<div class="f ${f==D.char.file?'on':''}" onclick="pickFace('${f}')"><img src="${F(f)}" loading=lazy></div>`).join('');
+  const a2=job('angle2');$('ang2').innerHTML=MODE!='podcast'?'':D.char.angle2?`Second camera angle (every other take cuts to it): <a href="${F(D.char.angle2)}" target=_blank>view</a>`:a2.state=='running'?'Making the second camera angle…':a2.state=='failed'?'<span class=bad>Second angle failed: '+esc(a2.error)+'</span>':'';
+  // takes
+  const missing=D.clips.filter(c=>!c.versions.length);const cost=missing.reduce((s,c)=>s+tp(c.secs),0);
+  $('b-all').textContent=missing.length?`Generate ${missing.length} take${missing.length>1?'s':''} (≈ $${cost.toFixed(2)})`:'All takes made';$('b-all').disabled=!missing.length||!D.char.file;
+  $('tmsg').textContent=D.char.file?'':'Pick a face first.';
+  $('takes').innerHTML=D.clips.map((c,k)=>{const j=job('take_'+c.id),v=c.versions[c.pick]||null;
+    let vid=j.state=='running'?`<div class="ph9"><div><div class="spin"></div>Omni is filming take ${k+1}… ${ago(j.t)}<br><span class=mute>usually 1 to 3 minutes</span></div></div>`
+      :v&&v.edited?`<video src="${F(v.edited)}#t=0.4" controls playsinline preload="metadata"></video>`:`<div class="ph9">${v?'No usable edit: '+esc(v.error||'')+'<br>Regenerate it.':'Not made yet'}</div>`;
+    const info=v?`<div class="kv"><b>${Math.round((v.coverage||0)*100)}%</b> of the words heard · ${v.cuts||0} cut${v.cuts==1?'':'s'} · ${v.dur||0}s (raw ${v.raw_dur||0}s)<br>
+      ${v.match&&!v.match.ok?'<span class=bad>Looks different from the picked face: '+esc(v.match.diff||'')+' (regenerate)</span><br>':''}${v.cut&&v.cut.length?'Cut out: <i>'+esc(v.cut.join(' '))+'</i><br>':''}${v.missed&&v.missed.length?'<span class=bad>Missing: '+esc(v.missed.join(' '))+' (regenerate)</span><br>':''}<a href="${F(v.raw)}" target=_blank>raw take</a> · $${v.usd}</div>`:'';
+    const vers=c.versions.length>1?`<div class="vers">${c.versions.map((x,i)=>`<button class="ghost ${i==c.pick?'on':''}" onclick="pickVer('${c.id}',${i})">v${i+1}</button>`).join('')}</div>`:'';
+    return `<div class="take"><div><div class="mute">Take ${k+1} · ${c.secs}s · ≈ $${tp(c.secs).toFixed(2)}</div><div class="tx">${esc(c.text)}</div>
+      ${j.state=='failed'?'<div class=bad style="font-size:15px">Failed: '+esc(j.error)+'</div>':''}
+      <div class="bar" style="margin-top:8px"><button class="small ${v?'ghost':''}" ${j.state=='running'||!D.char.file?'disabled':''} onclick="genOne('${c.id}')">${v?'Regenerate':'Generate'}</button></div>${vers}</div>
+      <div>${vid}</div><div>${info}</div></div>`}).join('');
+  // stitch
+  const ready=D.clips.length&&D.clips.every(c=>c.versions.length&&c.versions[c.pick]&&c.versions[c.pick].edited);
+  const st=job('stitch');$('b-stitch').disabled=!ready||st.state=='running';
+  $('smsg').innerHTML=st.state=='running'?`Stitching… ${ago(st.t)}`:st.state=='failed'?'<span class=bad>'+esc(st.error)+'</span>':ready?'':'Every take needs a clean version first.';
+  setTimeout(brollFrame,0);if($('short'))$('short').checked=!!D.short_takes;if($('engine'))$('engine').value=D.engine||'';const A=D.aroll;$('aroll').innerHTML=A?`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><video src="/clip/${A.id}#t=0.4" controls playsinline preload="metadata" style="width:260px;aspect-ratio:9/16;border-radius:12px;background:#000"></video>
+    <div class="kv">A-roll ${A.id} · ${A.dur.toFixed(1)}s<br>${new Date(A.t*1000).toLocaleString()}<div class="bar" style="margin-top:10px"><a href="/?talk=${P}" target="_blank" class="mute">Open the storyboard full screen</a></div>
+    <p class="mute">Re-stitch after you regenerate or change a take.</p></div></div>`:''}
+function brollFrame(){const A=D&&D.aroll,w=$('brollwrap'),f=$('brollframe');if(!A){w.classList.add('hidden');return}w.classList.remove('hidden');
+  const src=`/?talk=${P}&embed=1&v=${A.id}`;if(f.dataset.src!==src){f.dataset.src=src;f.src=src}}
+async function unchunkAll(){if(!P)return;$('chmsg').textContent='Undoing…';D=await api(`/api/talk/${P}/unchunk`,{});$('chmsg').textContent='Lines are back to how they were; short takes off.';draw()}
+async function chunkAll(){if(!P)return;$('chmsg').textContent='Splitting…';D=await api(`/api/talk/${P}/chunk`,{});$('chmsg').textContent=D.chunked?`Split into ${D.chunked} more line${D.chunked>1?'s':''}; short takes on. Check the script lines above.`:'No line was long enough to split; short takes on.';draw()}
+function tp(secs){return D&&D.engine=='wan3'?secs*META.wan_s:META.price[secs]}
+async function setEngine(){if(!P)return;D=await api(`/api/talk/${P}/save`,{engine:$('engine').value});draw()}
+async function setShort(){if(!P)return;D=await api(`/api/talk/${P}/save`,{short_takes:$('short').checked});draw()}
+function lineVals(){return[...document.querySelectorAll('#lines input')].map((x,i)=>({id:(D.lines[i]||{}).id,text:x.value}))}
+async function saveAll(){if(!P)return;D=await api(`/api/talk/${P}/save`,{title:$('title').value,lines:lineVals(),char:{desc:$('cdesc').value,voice:{base:'',desc:''}},set:{desc:$('sdesc').value}});draw()}
+// 11-09: drag a line (by its number) to reorder the script
+let LDRAG=null;
+function lnDrag(e,i){LDRAG=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');e.currentTarget.closest('.ln').style.opacity='.4'}
+function lnOver(e){if(LDRAG===null)return;e.preventDefault();e.currentTarget.classList.add('dropto')}
+function lnEnd(){LDRAG=null;document.querySelectorAll('#lines .ln').forEach(x=>{x.style.opacity='';x.classList.remove('dropto')})}
+function lnDrop(e,to){e.preventDefault();const from=LDRAG;lnEnd();if(from===null||from===to)return;
+  document.querySelectorAll('#lines input').forEach((x,i)=>{if(D.lines[i])D.lines[i].text=x.value});
+  const [m]=D.lines.splice(from,1);D.lines.splice(to,0,m);draw();saveAll()}
+function addLineAt(i){document.querySelectorAll('#lines input').forEach((x,k)=>{if(D.lines[k])D.lines[k].text=x.value});
+  D.lines.splice(i,0,{id:'',text:''});draw();const el=document.querySelector(`#lines input[data-i="${i}"]`);if(el){el.focus();el.placeholder='Type the new line'}}
+function addLine(){D.lines.push({id:'',text:'New line'});draw();saveAll()}
+function delLine(i){D.lines.splice(i,1);draw();saveAll()}
+async function writeScript(re){const c=$('concept').value.trim();if(!c){$('wmsg').textContent='Write the concept first.';return}
+  try{if(!P){const d=await api('/api/talk/new',{mode:MODE,concept:c,secs:+$('secs').value});P=d.id;try{localStorage.setItem('talk-last-'+MODE,P)}catch(e){};$('pick').add(new Option(d.id+' · new',d.id));$('pick').value=d.id;history.replaceState(null,'',location.pathname+'?p='+P)}
+    await api(`/api/talk/${P}/script`,{concept:c,secs:+$('secs').value,angle:$('angle').value,research_avatar:$('ravatar').value,notes:re?$('notes').value:''});await refresh(true)}catch(e){$('wmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function upRef(){const f=$('ref').files[0];if(!f)return;$('refmsg').textContent='Uploading…';
+  const r=await fetch(`/api/talk/${P}/ref?fname=${encodeURIComponent(f.name)}`,{method:'POST',body:f});const j=await r.json().catch(()=>({}));
+  if(!r.ok){$('refmsg').innerHTML='<span class=bad>'+esc(j.detail||httpErr(r))+'</span>';return}$('ref').value='';refresh(true)}
+async function clearRef(){await api(`/api/talk/${P}/ref/clear`,{});refresh(true)}
+async function makeFaces(){await saveAll();try{await api(`/api/talk/${P}/avatars`,{n:2,char:{desc:$('cdesc').value},set:{desc:$('sdesc').value}});refresh(true)}catch(e){$('fmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function pickFace(f){D=await api(`/api/talk/${P}/pick`,{file:f});refresh(true)}
+async function pickVer(t,i){await api(`/api/talk/${P}/pick`,{take:t,version:i});refresh(true)}
+async function genOne(t){try{await api(`/api/talk/${P}/takes`,{ids:[t]});refresh(true)}catch(e){alert(e)}}
+async function genAll(){const missing=D.clips.filter(c=>!c.versions.length);const cost=missing.reduce((s,c)=>s+tp(c.secs),0);
+  if(cost>3&&!confirm(`Generate ${missing.length} takes for about $${cost.toFixed(2)} on Kie?`))return;
+  try{await api(`/api/talk/${P}/takes`,{approved_usd:cost});refresh(true)}catch(e){$('tmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function stitch(){try{await api(`/api/talk/${P}/stitch`,{});refresh(true)}catch(e){$('smsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+// ---------- 11-09: highlight words in a script line, say what to change, AI rewrites just that part ----------
+let FIX=null,UNDO=null,FIXOPTS=[];
+function isLine(t){return t&&t.tagName=='INPUT'&&t.closest&&t.closest('#lines')}
+function fixWatch(e){const t=e.target;if(!isLine(t))return;
+  setTimeout(()=>{const a=t.selectionStart,b=t.selectionEnd,sel=t.value.slice(a,b);if(b-a<2||!sel.trim()){pinHide();return}
+    FIX={t,a,b,sel};const r=t.getBoundingClientRect(),pin=$('fixpin');
+    pin.style.left=Math.min(Math.max(e.clientX||r.left+20,r.left+4),r.right-40)+'px';pin.style.top=Math.max(r.top-40,8)+'px';pin.classList.remove('hidden')},10)}
+function pinHide(){$('fixpin').classList.add('hidden')}
+function fixOpen(){if(!FIX)return;pinHide();const pin=$('fixpin'),box=$('fixbox');$('fixsel').textContent=FIX.sel;$('fixmsg').textContent='';$('fixopts').innerHTML='';$('b-undo').classList.add('hidden');
+  box.classList.remove('hidden');box.style.left=Math.max(8,Math.min(parseFloat(pin.style.left)||40,innerWidth-box.offsetWidth-12))+'px';
+  box.style.top=Math.min((parseFloat(pin.style.top)||40)+44,innerHeight-box.offsetHeight-12)+'px';$('fixfb').focus()}
+function fixClose(){$('fixbox').classList.add('hidden');FIX=null}
+document.addEventListener('mousedown',e=>{if(!e.target.closest?.('#fixpin'))pinHide()});
+document.addEventListener('mouseup',fixWatch);
+document.addEventListener('keyup',e=>{if(e.shiftKey&&e.key.startsWith('Arrow'))fixWatch(e)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')fixClose();if(e.key=='Enter'&&(e.metaKey||e.ctrlKey)&&document.activeElement.id=='fixfb')fixGo()});
+window.addEventListener('scroll',pinHide,{passive:true});
+async function fixGo(){if(!FIX||!$('fixfb').value.trim())return;$('b-fix').disabled=true;$('fixopts').innerHTML='';$('fixmsg').textContent='Writing 3 versions…';
+  try{const r=await api(`/api/talk/${P}/revise`,{selection:FIX.sel,line:FIX.t.value,feedback:$('fixfb').value});FIXOPTS=r.options||[];
+    if(!FIXOPTS.length){$('fixmsg').textContent='Nothing came back. Try again.';return}$('fixmsg').textContent='Pick one:';
+    $('fixopts').innerHTML=FIXOPTS.map((o,i)=>`<button class="fixopt" onclick="fixPick(${i})">${esc(o.text)}<span class="n">${i+1}. ${esc(o.note||'')}</span></button>`).join('')}
+  catch(e){$('fixmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-fix').disabled=false}}
+const lineEl=i=>document.querySelector(`#lines input[data-i="${i}"]`);
+async function fixPick(i){const f=FIX,o=FIXOPTS[i];if(!f||!o)return;const li=f.t.dataset.i,t=lineEl(li)||f.t,cur=t.value;
+  if(cur.slice(f.a,f.b)!==f.sel){$('fixmsg').textContent='The line changed meanwhile; highlight it again.';return}
+  UNDO={li,val:cur};t.value=cur.slice(0,f.a)+o.text+cur.slice(f.b);await saveAll();
+  FIX={t:lineEl(li)||t,a:f.a,b:f.a+o.text.length,sel:o.text};$('fixsel').textContent=o.text;$('fixopts').innerHTML='';
+  $('fixmsg').textContent='Applied and saved. Want it different? Say what to change again.';$('b-undo').classList.remove('hidden');$('fixfb').value=''}
+async function fixUndo(){if(!UNDO)return;const t=lineEl(UNDO.li);if(t){t.value=UNDO.val;await saveAll()}UNDO=null;$('b-undo').classList.add('hidden');fixClose()}
+
+function cpyPre(id,btn){const el=document.getElementById(id);if(!el)return;const txt=el.textContent;navigator.clipboard.writeText(txt).then(()=>{const o=btn.textContent;btn.textContent='Copied!';setTimeout(()=>{btn.textContent=o},1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');const o=btn.textContent;btn.textContent='Copied!';setTimeout(()=>{btn.textContent=o},1500)})}
+function buildConvPrompt(){const tx=$('org-tx')&&$('org-tx').value.trim();if(!tx){$('conv-msg').textContent='Paste the organic transcript first.';$('conv-out').classList.add('hidden');return}const claim=($('org-claim')&&$('org-claim').value.trim())||'[paste the main product claim here]';const secs=D&&D.lines?Math.round(D.lines.reduce((s,l)=>s+l.text.split(/\s+/).length,0)/2.5):45;const p='Here is an organic video transcript:\n\n'+tx+'\n\nConvert this into a paid ad script for the Celani Odor Gun (a device that eliminates odors from surfaces and fabrics — it doesn\'t mask smells in the air, it destroys them at the source).\n\nRules:\n- Keep the same person, same voice, same energy\n- Keep what works: the hook, the relatable moment, the story beat\n- Replace any vague organic CTA with a direct call to action for the Odor Gun\n- The main claim to build around: '+claim+'\n- End with: "Get yours at the link in bio"\n- Keep it under '+secs+' seconds of spoken content (about 2.5 words per second)\n- Do NOT name competitors\n- Output: the final script only, one spoken sentence per line, nothing else';$('conv-pre').textContent=p;$('conv-msg').textContent='';$('conv-out').classList.remove('hidden')}
+function esc2(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function genSegs(){if(!D||!D.lines||!D.lines.length){$('seg-out').innerHTML='<p class="mute">No script lines yet — write the script in Section 2 first.</p>';return}const hair=($('seg-hair')&&$('seg-hair').value.trim())||'[hair from the Gemini analysis]';const clothes=($('seg-clothes')&&$('seg-clothes').value.trim())||'[clothes from the Gemini analysis]';const lines=D.lines.map(l=>l.text.trim()).filter(Boolean);const segs=[];let cur=[],curW=0;for(const line of lines){const w=line.split(/\s+/).length;if(curW+w>50&&cur.length){segs.push(cur.slice());cur=[];curW=0}cur.push(line);curW+=w}if(cur.length)segs.push(cur);let html='',warn='';segs.forEach((s,i)=>{const text=s.join(' ');const wc=text.split(/\s+/).length;if(wc>50)warn+='Segment '+(i+1)+' is '+wc+' words (over the 50-word max). Shorten it in the script above.\n';const n=Math.round(wc/3.5);const id='seg-pre-'+i;const hasAcr=/\b[A-Z]{2,}\b/.test(text);const pronLine=hasAcr?'\nPRONUNCIATION: "[WORD]" = "[phonetic]".  ← fill in or delete this line\n':'';const p='GOAL: Continue the previous clip seamlessly — same person, same look, no cut. Output length: ~'+n+' seconds.\n\nINPUT:\n- @Video1 = the reference clip (drives the motion, timing and scene).\n\nWHAT TO DO:\n1. KEEP THE SAME: same face, same hair ('+hair+'), same clothes ('+clothes+'), same body as the previous clip. Do not restyle the hair or change the outfit.\n2. SCENE + MOTION: use @Video1 for the setting, camera framing, movements, hand gestures, pacing and energy. Continue straight on from the previous clip — no cut, no scene change, same position.\n3. PERFORMANCE: she talks straight to camera, head and upper body visible, facing forward, casual UGC energy with natural hand gestures that match the words.\n4. SCRIPT: she says ONLY the line below, lip-synced to these exact words. Ignore @Video1\'s original speech.\n5. NO SUBTITLES: do not generate any subtitles, captions or on-screen text of any kind.'+pronLine+'\nSAYS: "'+text+'"\n\nAmbient room-tone only. No music. No on-screen text.';html+='<div style="margin-top:12px"><div class="bar" style="margin-bottom:4px"><b style="font-size:15px">Segment '+(i+1)+'</b><span class="mute" style="margin-right:auto">('+wc+' words · ~'+n+'s)</span><button class="ghost small" onclick="cpyPre(\''+id+'\',this)">Copy</button></div><pre id="'+id+'" class="prompt-block">'+esc2(p)+'</pre></div>'});$('seg-out').innerHTML=(warn?'<p class="warn" style="font-size:15px">⚠ '+esc2(warn)+'</p>':'')+html}
+
+boot();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/concept.js?v=3"></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body></html>

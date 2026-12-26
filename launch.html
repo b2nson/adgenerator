@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Launch</title>
+<style>
+*{box-sizing:border-box}body{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.f{display:flex;flex-direction:column}.row{display:flex;align-items:center;gap:8px}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.sp{justify-content:space-between}
+label{display:block}input,textarea,select{width:100%}textarea{resize:vertical;min-height:88px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left}td{vertical-align:middle}
+td.num{font-variant-numeric:tabular-nums;color:#6b6f76;white-space:nowrap}.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px}
+.drop{align-self:start;border:1.5px dashed #c6d4e6;border-radius:16px;background:rgba(255,255,255,.6);padding:32px 24px;text-align:center;cursor:pointer;transition:border-color .3s,background .3s}
+.drop:hover,.drop.over{border-color:#2f7bf6;background:#fff}.drop .big{font-size:16px;font-weight:600;margin-bottom:4px}
+.namebox{background:#0f1012;color:#e8eaee;border-radius:14px;padding:14px 16px;font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;line-height:20px;overflow-x:auto;white-space:pre}
+.namebox .k{color:#7fb2ff}.namebox .dim{color:#6b6f76}
+.issue{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}.dot{width:8px;height:8px;border-radius:99px;margin-top:6px;flex:0 0 8px}
+.dot.ok{background:#127a3a}.dot.warn{background:#b45309}.dot.bad{background:#d92d20}
+.log{background:#0f1012;border-radius:14px;padding:14px 16px;max-height:260px;overflow:auto;font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;line-height:20px;color:#9aa3af}
+.log b{color:#e8eaee;font-weight:500}.log .t{color:#4b525c;margin-right:8px}
+.stepdot{width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#eceef1;color:#6b6f76}
+.stepdot.on{background:#0f1012;color:#fff}.stepdot.done{background:#e7f6ec;color:#127a3a}.hide{display:none!important}
+.thumb{width:44px;height:55px;object-fit:cover;border-radius:6px;background:#eee;display:block}
+.nimgs{max-height:440px;overflow:auto;padding-right:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.nimg{position:relative;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#eee}.nimg img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.nimg.on{border-color:#2f7bf6}.nimg .tag{position:absolute;left:6px;bottom:6px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px}
+.nimg .ck{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:99px;background:#fff;display:grid;place-items:center;font-size:14px;color:#2f7bf6;font-weight:700}
+.tokbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.when{border:1px solid var(--line,#e7e8eb);border-radius:14px;padding:12px;cursor:pointer}.when:has(input:checked){border-color:#2f7bf6;background:#f3f8ff}
+@media(max-width:860px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kind{border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;display:grid;gap:6px;background:var(--soft)}
+.kind:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}.kind.on{border-color:var(--acc);background:var(--acc2)}
+.kind b{font-size:18px;font-family:var(--disp)}.kind i{font-size:26px;color:var(--acc)}
+.dests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dest{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.dest.on{border-color:var(--acc);background:var(--acc2)}.dest b{display:block}
+.drop{background:var(--soft)!important;border-color:var(--line)!important}.drop:hover,.drop.over{border-color:var(--acc)!important}
+.when{background:var(--soft)!important;border-color:var(--line)!important}.when:has(input:checked){border-color:var(--acc)!important;background:var(--acc2)!important}
+@media(max-width:760px){.kinds,.dests{grid-template-columns:1fr}}
+</style>
+<style>
+.grp{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:var(--soft)}
+.grp h3{margin:0;font-size:18px;font-family:var(--disp)}.grp .meta{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:900px){.grp .meta{grid-template-columns:1fr 1fr}}
+.grp label{font-size:13px;color:var(--mute);margin:0 0 4px}.assume{font-size:12px;color:#b45309;margin-left:6px}
+.matched{font-size:13px;color:#127a3a}.nomatch{font-size:13px;color:#b45309}
+tr.red td{background:color-mix(in srgb,#d92d20 9%,transparent)}tr.red td.note{color:#d92d20}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;margin:6px 0;font-size:15px}
+.chk.red{background:color-mix(in srgb,#d92d20 10%,transparent)}.chk.amber{background:color-mix(in srgb,#b45309 10%,transparent)}.chk.ok{background:color-mix(in srgb,#127a3a 10%,transparent)}
+.chk input{width:auto;margin-top:3px}.chk b{white-space:nowrap}
+.scan{font-size:15px;margin-top:12px}.scan li{margin:2px 0}
+.setbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.big-go{font-size:17px;padding:12px 22px}
+.hidden{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head><body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"><button class="ghost small" id="disbtn" onclick="showDis()" style="display:none"></button><span class="chip" id="tokchip">checking…</span></div></header>
+<section class="hero"><p class="eyebrow">Ad Launcher</p><h1>Launch ads to Meta</h1>
+<p class="sub">Drop the folder. The app works out the kind of ad, the concept, the duplicates, the copy and the names, and shows you a finished plan to check. Then Preview and Launch.</p></section>
+<main>
+
+<div class="card hide" id="tokcard">
+  <h2><i class="ph ph-key"></i> Connect Meta <span class="mute">one time</span></h2>
+  <p class="mute">Paste a System User token from Business Manager. It is checked against the ad account, stored with your other keys and never shown again.</p>
+  <div class="tokbox" style="margin-top:12px"><input id="tok" type="password" placeholder="Paste the token" style="flex:1;min-width:240px" autocomplete="off"><button onclick="saveTok()">Check and save</button><span class="mute" id="tokmsg"></span></div>
+</div>
+
+<div class="card" id="c1">
+  <h2>1. Drop your batches</h2>
+  <p class="mute">Drop as many folders as you like, one at a time or several at once. Each folder is one ad set (a parent folder with subfolders becomes one ad set per subfolder). A .txt or .md copy file inside is used as the primary text, exactly as written. Click Continue when they're all in.</p>
+  <div id="staged" style="display:none;margin-top:14px;padding:14px 16px;border:1px solid var(--line,#334);border-radius:12px;background:rgba(80,140,255,.08)"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="drop" id="drop"><div class="big" id="dropt">Drop folders here</div><div class="mute">Everything is checked before anything is created.</div>
+      <div class="bar" style="justify-content:center;margin-top:12px"><button class="ghost small" onclick="event.stopPropagation();$('#dirin').click()"><i class="ph ph-folder-open"></i> Choose folder</button><button class="ghost small" onclick="event.stopPropagation();$('#filein').click()"><i class="ph ph-files"></i> Choose files</button></div>
+      <input type="file" id="dirin" webkitdirectory multiple class="hide"><input type="file" id="filein" multiple class="hide"></div>
+    <div class="f">
+      <label style="margin-top:0">Or pull a native from the Native tab</label>
+      <select id="natsel"><option value="">Pick a native draft…</option></select>
+      <div class="nimgs" id="nimgs"></div>
+      <div class="bar hide" id="natbar" style="margin-top:12px"><button class="small" onclick="useNative()">Add as a native ad set</button><span class="mute" id="natmsg"></span></div>
+    </div>
+  </div>
+  <div id="stage" style="margin-top:16px"></div>
+  <div id="scan" class="scan"></div>
+  <div class="bar sp hide" id="contbar" style="margin-top:14px"><span class="mute" id="contmsg"></span><button id="b-cont" class="big-go" onclick="cont()">Continue <i class="ph ph-arrow-right"></i></button></div>
+</div>
+
+<div class="card hide" id="c2">
+  <div class="bar sp"><h2 style="margin:0">2. The plan <span class="mute" id="plansum"></span></h2><button class="ghost small" onclick="startOver()">Start over</button></div>
+  <div id="groups"></div>
+</div>
+
+<div class="card hide" id="c3">
+  <h2>3. Destination</h2>
+  <div class="grid2" id="c3grid">
+    <div class="f" id="sharedcopy">
+      <div class="bar sp"><label style="margin:0">Primary text <span class="mute" id="bodywho"></span></label><span class="mute" id="wc"></span></div>
+      <div class="bar" id="genbar" style="margin:8px 0"><input id="gennote" placeholder="Anything to steer it (optional)" style="flex:1;min-width:200px"><button onclick="genCopy()" id="b-gen"><i class="ph ph-magic-wand"></i> Generate primary text and headline</button></div>
+      <textarea id="body" rows="16" placeholder="Primary text for static and video ad sets."></textarea>
+      <div id="lint" style="margin-top:8px"></div>
+    </div>
+    <div class="f">
+      <label style="margin-top:0">Headline</label><input id="headline" list="hlopts"><datalist id="hlopts"></datalist>
+      <label>Where the ads send people</label>
+      <div class="dests">
+        <div class="dest on" data-d="pdp" onclick="setDest('pdp')"><b>Product page</b><span class="mute">celani.us/products/celani-odor-gun</span></div>
+        <div class="dest" data-d="pre" onclick="setDest('pre')"><b>Prelander</b><span class="mute">a listicle or advertorial</span></div>
+        <div class="dest" data-d="both" onclick="setDest('both')"><b>Both</b><span class="mute">each creative runs twice, one ad to each</span></div>
+      </div>
+      <div id="prebox" class="hide"><label>Prelander link</label><select id="presel"></select><input id="preurl" placeholder="https://celani.us/pages/..." style="margin-top:8px"></div>
+      <div class="grid2" style="gap:12px">
+        <div id="ctapdpbox"><label>Button on product-page ads</label><select id="ctapdp"><option value="SHOP_NOW">Shop now</option><option value="LEARN_MORE">Learn more</option></select></div>
+        <div id="ctaprebox" class="hide"><label>Button on prelander ads</label><select id="ctapre"><option value="LEARN_MORE">Learn more</option><option value="SHOP_NOW">Shop now</option></select></div>
+      </div>
+      <p class="mute" style="margin-top:12px">Pages are set by the kind of ad: natives run on a persona page with no Instagram; static and video run on Celani with @heycelani.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card hide" id="c4">
+  <h2>4. When it launches</h2>
+  <div class="grid3">
+    <label class="when f"><span class="row"><input type="radio" name="when" value="schedule" style="width:auto" checked> <b>At a date and time</b></span><span class="mute" style="margin-top:4px">Built now and in Meta review; the ad set's own start time holds spend until then.</span>
+      <div class="row" style="margin-top:10px"><input type="date" id="sdate"><input type="time" id="stime" value="00:00"></div></label>
+    <label class="when f"><span class="row"><input type="radio" name="when" value="now" style="width:auto"> <b>Live now</b></span><span class="mute" style="margin-top:4px">Starts spending as soon as it clears review. Asks you twice.</span></label>
+    <label class="when f"><span class="row"><input type="radio" name="when" value="paused" style="width:auto"> <b>Build paused</b></span><span class="mute" style="margin-top:4px">Everything built and checked, nothing active.</span></label>
+  </div>
+</div>
+
+<div class="card hide" id="c5">
+  <h2>5. Preview and launch</h2>
+  <p class="mute" id="campline">Launch runs every check first (live budget, batch numbers, duplicates, links, pixel) and only stops if something blocks. Preview shows the plan without launching.</p>
+  <div class="bar" style="margin-top:12px"><button onclick="preview()" id="b-prev"><i class="ph ph-eye"></i> Preview</button><button class="ghost" onclick="validate()" id="b-val"><i class="ph ph-check-square-offset"></i> Validate with Meta (dry run)</button><span class="mute" id="prevmsg"></span></div>
+  <div id="pfout"></div>
+  <div class="bar sp" style="margin-top:14px"><p class="mute" id="pre">Run Preview first.</p><button id="go" class="big-go" disabled onclick="go()"><i class="ph ph-rocket-launch"></i> Launch</button></div>
+  <div id="runbox" class="hide" style="margin-top:20px"><div class="log" id="log"></div><div id="result" style="margin-top:16px"></div></div>
+</div>
+
+<div class="card hide" id="discard"><div class="bar sp"><h2 style="margin:0">Disapprovals</h2><div class="bar"><button class="ghost small" onclick="scanDis()">Scan the whole campaign now</button><button class="ghost small" onclick="seenDis()">Mark all read</button></div></div><div id="dislist" style="margin-top:10px"></div></div>
+<div class="card hide" id="histcard"><h2>Recent launches</h2><div id="hist"></div></div>
+</main>
+<footer class="foot">Builds to the standing spec: $3 floor on the ad set, no ad set budget under the CBO, every Advantage+ creative feature opted out except inline comments, every creative built explicitly (never cloned).</footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(u,b,m){const r=await fetch(u,b!==undefined?{method:m||'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||('HTTP '+r.status));return j}
+let CONT=false,UPQ=Promise.resolve(),NOTES=[],CFG=null,JOB=null,NAT=[],NPICK=new Set(),DEST='pdp',PRE=[],ROWS=[],G=[],PF=null,OVR=new Set(),LIVECONF=false;
+const BR=()=>CFG.brands.celani;
+const SRC_RX=[['SHAYAN',/shayan/i],['TRYBE',/trybe/i],['BRITTNEY',/brittney|britney/i],['RIP',/\brips?\b/i],['ERIN',/\berin\b/i],['INHOUSE',/in-?house/i],['AI',/\bai\b/i]];
+const KIND_OF={SHAYAN:'E',RIP:'R',TRYBE:'U',BRITTNEY:'U',ERIN:'U',AI:'B',INHOUSE:'B'};
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+
+async function boot(){
+  CFG=await api('/api/launch/config');tokState();
+  const t=new Date(Date.now()+864e5);$('#sdate').value=t.toISOString().slice(0,10);
+  NAT=await api('/api/launch/natives').catch(()=>[]);
+  $('#natsel').innerHTML='<option value="">Pick a native draft…</option>'+NAT.map(n=>`<option value="${n.id}">${esc(n.title)} · ${n.images.length} images</option>`).join('');
+  PRE=await api('/api/launch/prelanders').catch(()=>[]);
+  $('#presel').innerHTML='<option value="">Pick a prelander, or paste a link below…</option>'+PRE.map((p,i)=>`<option value="${i}">${esc(p.label)} · ${esc(p.url.replace('https://',''))}</option>`).join('');
+  ROWS=(await api('/api/roadmap').catch(()=>({rows:[]}))).rows||[];
+  hist();disBadge();
+  const dup=new URLSearchParams(location.search).get('dup');if(dup)loadDup(dup);
+  const pj=new URLSearchParams(location.search).get('job');if(pj)loadPrefill(pj);else stagedOffer()}
+async function stagedOffer(){try{const s=await api('/api/grok/staged-launch');if(!s.job)return;const el=$('#staged');
+  el.innerHTML=`<b>Grokbot staged ${s.sets} ad set${s.sets==1?'':'s'} for you.</b> <span class="mute">${esc(s.names.slice(0,4).join(', '))}${s.names.length>4?' and '+(s.names.length-4)+' more':''}. Nothing is in Meta yet.</span> <button class="small" id="stgo" style="margin-left:8px">Load them</button>`;
+  el.style.display='block';$('#stgo').onclick=()=>{history.replaceState(null,'','?job='+s.job);el.style.display='none';loadPrefill(s.job)}}catch(e){}}
+async function loadPrefill(jid){try{try{localStorage.setItem('celani-iter-launch',jid)}catch(e){}JOB=await api('/api/launch/'+jid);for(const p of JOB.prefill||[]){
+  const cr=p.concept_id?ROWS.find(r=>r.id==p.concept_id):null;   /* 11-17: match by the concept the iteration was made for, never by a C### in its name (Grokbot numbers its own swipes; C009 collided with Mom's Recliner) */
+  const g={gid:'g'+(G.length+1),name:p.name,ad_type:p.ad_type,concept:cr?cr.concept:stripCode(p.name),concept_id:cr?cr.id:'',matched:!!cr,by_code:!!cr,by_iter:!!cr,analyzing:true,source:'AI',source_guess:true,from_iter:true,
+    type:'ITER',type_assumed:false,batch_kind:p.ad_type=='native'?'N':'S',files:p.files,body:p.body,own:true,headline:p.headline||'',hls:p.headline?[p.headline]:[],page_id:'',dest_mode:'',pre_url:'',total:p.files.length,up:p.files.length};
+  G.push(g);analyze(g)}
+  $('#scan').innerHTML='<p class="mute">Loaded from Iterations: the images and the reworded copy are in. Check the list, then Continue.</p>';draw()}catch(e){$('#scan').innerHTML='<p class=bad>'+esc(e)+'</p>'}}
+function tokState(){$('#tokcard').classList.toggle('hide',CFG.has_token);$('#tokchip').textContent=CFG.has_token?'Meta connected':'Meta not connected'}
+async function saveTok(){$('#tokmsg').textContent='Checking with Meta…';try{const r=await api('/api/launch/token',{token:$('#tok').value});$('#tokmsg').textContent='';CFG.has_token=true;$('#tok').value='';tokState();$('#pre').textContent=`Connected as ${r.user||'system user'} on ${r.account||'the ad account'}.`}catch(e){$('#tokmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+
+/* ---------- 1. folder drop ---------- */
+const drop=$('#drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.onclick=()=>$('#dirin').click();
+drop.ondrop=async e=>{e.preventDefault();drop.classList.remove('over');const items=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(items.length){const out=[];for(const it of items)await walk(it,'',out);ingest(out)}else ingest([...e.dataTransfer.files].map(f=>({file:f,path:f.name})))};
+$('#dirin').onchange=e=>ingest([...e.target.files].map(f=>({file:f,path:f.webkitRelativePath||f.name})));
+$('#filein').onchange=e=>ingest([...e.target.files].map(f=>({file:f,path:f.name})));
+function walk(entry,prefix,out){return new Promise(res=>{if(entry.isFile){entry.file(f=>{out.push({file:f,path:prefix+entry.name});res()},()=>res())}
+  else if(entry.isDirectory){const rd=entry.createReader(),all=[];const next=()=>rd.readEntries(async es=>{if(!es.length){for(const x of all)await walk(x,prefix+entry.name+'/',out);res()}else{all.push(...es);next()}},()=>res());next()}else res()})}
+const ext=n=>(n.match(/\.[^.\/]+$/)||[''])[0].toLowerCase();
+const VID=['.mp4','.mov','.m4v','.webm'],IMG=['.jpg','.jpeg','.png','.webp'],TXT=['.txt','.md'];
+function stripCode(n){return String(n||'').replace(/^\s*c\d{3}[-_ ]+/i,'')}
+function codeConcept(name){const s=name.toLowerCase();let m=s.match(/\bc(\d{3})\b/);if(m){const r=ROWS.find(r=>(r.batch||'').toLowerCase()=='c'+m[1]);if(r)return r}
+  m=s.match(/concept\s*#?\s*(\d+)/);if(m){const code='C'+String(m[1]).padStart(3,'0');const r=ROWS.find(r=>r.batch==code);if(r)return r}return null}
+function matchConcept(name){const s=name.toLowerCase();let m=s.match(/\bc(\d{3})\b/);if(m){const r=ROWS.find(r=>(r.batch||'').toLowerCase()=='c'+m[1]);if(r)return r}
+  m=s.match(/concept\s*#?\s*(\d+)/);if(m){const code='C'+String(m[1]).padStart(3,'0');const r=ROWS.find(r=>r.batch==code);if(r)return r}
+  const tok=w=>new Set(w.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>2&&!['the','and','concept','idea','iter','imit','shayan','trybe','rips'].includes(x)));
+  const a=tok(name);if(!a.size)return null;let best=null,bs=0;for(const r of ROWS){const b=tok(r.concept||'');if(!b.size)continue;let k=0;a.forEach(x=>{if(b.has(x))k++});const sc=k/Math.min(a.size,b.size);if(sc>bs){bs=sc;best=r}}
+  return bs>=.6?best:null}
+function ingest(list){UPQ=UPQ.then(()=>ingest1(list)).catch(e=>console.error(e));return UPQ}
+async function ingest1(list){if(!list.length)return;
+  list=list.filter(x=>!x.path.split('/').some(seg=>/^_fr/i.test(seg)));
+  const roots=new Set(list.map(x=>x.path.split('/')[0]));const oneRoot=roots.size==1&&list.every(x=>x.path.includes('/'));
+  const groups={},other=[];
+  for(const x of list){const parts=x.path.split('/');const rel=oneRoot?parts.slice(1):parts;
+    const key=rel.length>1?rel[0]:(oneRoot?parts[0]:'Upload');const e=ext(x.path);
+    if(!groups[key])groups[key]={name:key,media:[],copy:[],path:x.path};
+    if(VID.includes(e)||IMG.includes(e))groups[key].media.push(x);else if(TXT.includes(e))groups[key].copy.push(x);else other.push(x.path)}
+  const keys=Object.keys(groups).filter(k=>groups[k].media.length).sort(nat);
+  const notes=NOTES;if(other.length)notes.push(`<li>Not used (${other.length}): ${other.map(esc).join(', ')}</li>`);
+  for(const k of Object.keys(groups))if(!groups[k].media.length&&groups[k].copy.length)notes.push(`<li>${esc(k)} has a copy file but no ads in it, skipped.</li>`);
+  await ensureJob();
+  for(const k of keys){const gr=groups[k];gr.media.sort((a,b)=>nat(a.path,b.path));
+    const vids=gr.media.filter(x=>VID.includes(ext(x.path))).length,imgs=gr.media.length-vids;
+    const kind=vids&&imgs?'':vids?'video':gr.copy.length?'native':'static';
+    if(vids&&imgs)notes.push(`<li><b>${esc(k)}</b> mixes ${vids} videos and ${imgs} images. Pick the kind of ad for it below.</li>`);
+    let body='';if(gr.copy.length){body=await gr.copy[0].file.text();if(gr.copy.length>1)notes.push(`<li>${esc(k)} has ${gr.copy.length} copy files; using ${esc(gr.copy[0].path)}.</li>`)}
+    const hay=k+' '+gr.media.map(x=>x.path).join(' ');
+    const src=(SRC_RX.find(([s,rx])=>rx.test(hay))||[])[0];
+    const tm=k.match(/\b(IDEA|ITER|IMIT)\b/i);
+    const row=codeConcept(k);
+    const g={gid:'g'+(G.length+1),name:k,ad_type:kind,concept:row?row.concept:cleanName(k),concept_id:row?row.id:'',matched:!!row,by_code:!!row,analyzing:true,
+      source:src||'AI',source_guess:!src,type:tm?tm[1].toUpperCase():'IDEA',type_assumed:!tm||/\?\?/.test(k),batch_kind:'',files:[],body,own:!!body,headline:'',page_id:'',dest_mode:'',pre_url:''};
+    g.batch_kind=kind=='native'?'N':kind=='static'?'S':KIND_OF[g.source]||'B';
+    if(row||g.concept){const last=await api(`/api/launch/last?concept=${encodeURIComponent(g.concept)}&concept_id=${g.concept_id}`).catch(()=>({}));
+      if(last.found){if(!src&&last.source){g.source=last.source;g.source_guess=false;if(kind=='video')g.batch_kind=KIND_OF[g.source]||'B'}if(last.dest_mode){g.dest_mode=last.dest_mode;g.pre_url=last.pre_url||'';g.from_last=true}if(last.page_id)g.page_id=last.page_id}}
+    let gk=k,n=2;while(G.some(x=>x.name==gk))gk=k+' ('+(n++)+')';g.name=gk;g.up=0;g.total=gr.media.length;g.uploading=true;
+    G.push(g);draw();
+    for(let i=0;i<gr.media.length;i++){const x=gr.media[i];g.up=i;draw();
+      if(g.removed)break;
+      try{const r=await fetch(`/api/launch/${JOB.id}/file?name=${encodeURIComponent(x.file.name)}&group=${encodeURIComponent(gk)}`,{method:'PUT',body:x.file});const j=await r.json();if(!r.ok)throw j.detail;JOB=j;
+        const f=JOB.files.filter(f=>f.group==gk&&f.display==x.file.name.replace(/[^A-Za-z0-9._() -]/g,'_')).pop();if(f&&!g.files.includes(f.name))g.files.push(f.name)}
+      catch(e){notes.push(`<li class="bad">${esc(x.path)}: ${esc(e)}</li>`)}}
+    g.uploading=false;g.up=g.total;if(g.removed)continue;draw();analyze(g)}
+  drop.innerHTML='<div class="big">Drop more folders here</div><div class="mute">Add as many batches as you like, then Continue.</div>';
+  $('#scan').innerHTML=notes.length?'<ul>'+notes.join('')+'</ul>':'';
+  if(G.some(g=>g.dest_mode)){const d=G.find(g=>g.dest_mode);setDest(d.dest_mode);if(d.pre_url)$('#preurl').value=d.pre_url}
+  draw()}
+let AQ=[],AN=0;
+function analyze(g){g.analyzing=true;g.err='';draw();AQ.push(g);pumpA()}
+function pumpA(){while(AN<2&&AQ.length){const g=AQ.shift();AN++;analyzeNow(g,0).finally(()=>{AN--;pumpA()})}}
+async function analyzeNow(g,tries){g.analyzing=true;draw();
+  try{const a=await api(`/api/launch/${JOB.id}/analyze`,{gid:g.gid,folder:g.from_iter?stripCode(g.name):g.name,files:g.files,ad_type:g.ad_type,concept_id:g.by_code?g.concept_id:'',copy_text:g.own?g.body:''});
+    if(!g.by_code&&!g.touched){g.concept=a.concept;g.concept_id=a.concept_id;g.matched=a.matched;g.isnew=a.new}
+    g.summary=a.summary;g.why=a.why;
+    if(a.body&&!g.own){g.body=a.body;g.own=true;g.auto=true}
+    if(a.headlines&&a.headlines.length){g.hls=a.headlines;if(!g.headline)g.headline=a.headlines[0]}
+    if(!a.matched&&a.concept)g.isnew=true;
+    if(g.ad_type=='video')g.batch_kind=KIND_OF[g.source]||g.batch_kind;
+    if(!g.dest_mode){const last=await api(`/api/launch/last?concept=${encodeURIComponent(g.concept)}&concept_id=${g.concept_id}`).catch(()=>({}));if(last.found&&last.dest_mode){g.dest_mode=last.dest_mode;g.pre_url=last.pre_url||'';g.from_last=true}}}
+  catch(e){if(tries<2&&/429|Too Many|timed out|503|overloaded/i.test(String(e))){await new Promise(r=>setTimeout(r,8000*(tries+1)));return analyzeNow(g,tries+1)}g.err=String(e)}g.analyzing=false;stale();draw()}
+function cleanName(k){return k.replace(/\b(IDEA|ITER|IMIT|shayan|trybe|brittney|rips?|erin|ai|inhouse)\b/ig,'').replace(/[_\-]+/g,' ').replace(/\?\?/g,'').replace(/\s+/g,' ').trim()||k}
+async function startOver(){if(JOB)await api(`/api/launch/${JOB.id}/release`,{}).catch(()=>{});location.href='/launch'}
+async function ensureJob(){if(!JOB)JOB=await api('/api/launch/new',{});return JOB}
+
+function stageDraw(){const s=$('#stage');if(!G.length){s.innerHTML='';$('#contbar').classList.add('hide');return}
+  s.innerHTML=`<table><thead><tr><th>Ad set</th><th>Kind</th><th>Files</th><th>Copy</th><th>Status</th><th></th></tr></thead><tbody>${G.map((g,gi)=>{const fs=g.files.map(fileOf).filter(Boolean);
+    const v=fs.filter(f=>f.kind=='video').length,im=fs.length-v,dup=fs.filter(f=>f.dupe).length;
+    const st=g.uploading?`<span class="mute">Uploading ${g.up+1} of ${g.total}…</span>`:g.analyzing?'<span class="mute">Uploaded · reading the ads…</span>':g.err?'<span class="bad">Read failed</span>':'<span class="pill ready">Ready</span>';
+    return `<tr><td><b>${esc(g.name)}</b>${g.summary&&!g.analyzing?`<div class="mute" style="font-size:13px">${esc(g.concept)}</div>`:''}</td><td>${esc(g.ad_type||'mixed: pick on the next step')}${g.type=='ITER'?' · <b>ITER</b>':g.type=='IMIT'?' · <b>IMIT</b>':''}${g.from_iter?' <span class="mute">(from Iterations)</span>':''}</td>
+      <td class="num">${v?v+' video'+(v>1?'s':''):''}${v&&im?' · ':''}${im?im+' image'+(im>1?'s':''):''}${dup?` · <span class="bad">${dup} duplicate${dup>1?'s':''}</span>`:''}</td>
+      <td>${g.own&&!g.auto?'copy file':'written for you'}</td><td>${st}</td><td><button class="ghost small" title="Remove this batch" onclick="rmGroup(${gi})"><i class="ph ph-x"></i></button></td></tr>`}).join('')}</tbody></table>`;
+  const up=G.some(g=>g.uploading),n=G.length;$('#contbar').classList.toggle('hide',CONT);
+  $('#b-cont').disabled=up||!n;$('#contmsg').textContent=up?'Still uploading. Drop more while you wait.':`${n} ad set${n>1?'s':''} ready${G.some(g=>g.analyzing)?' (still reading some ads, that is fine)':''}.`}
+async function rmGroup(gi){const g=G[gi];g.removed=true;G.splice(gi,1);for(const n of g.files)await api(`/api/launch/${JOB.id}/remove`,{name:n}).then(j=>JOB=j).catch(()=>{});stale();draw()}
+function cont(){CONT=true;draw();$('#c2').scrollIntoView({behavior:'smooth'})}
+/* native pull */
+$('#natsel').onchange=()=>{NPICK=new Set();drawNat()};
+function drawNat(){const n=NAT.find(x=>x.id==$('#natsel').value);$('#natbar').classList.toggle('hide',!n);
+  $('#nimgs').innerHTML=n?n.images.map(i=>`<div class="nimg ${NPICK.has(i.k)?'on':''}" onclick="tg('${i.k}')"><img loading="lazy" src="/api/native/${n.id}/file/${encodeURIComponent(i.file)}">${NPICK.has(i.k)?'<span class="ck">✓</span>':''}</div>`).join(''):'';
+  $('#natmsg').textContent=n?`${NPICK.size} picked`:''}
+function tg(k){NPICK.has(k)?NPICK.delete(k):NPICK.add(k);drawNat()}
+async function useNative(){if(!NPICK.size){$('#natmsg').textContent='Tick some images first.';return}$('#natmsg').textContent='Adding…';await ensureJob();
+  const n=NAT.find(x=>x.id==$('#natsel').value);const name='Native '+n.title.slice(0,30);
+  try{const r=await api(`/api/launch/${JOB.id}/from_native`,{sid:n.id,images:[...NPICK],group:name});JOB=r.job;
+    const row=matchConcept(n.title);const g={gid:'g'+(G.length+1),name,ad_type:'native',concept:row?row.concept:n.title,concept_id:row?row.id:'',matched:!!row,source:'AI',type:'IDEA',type_assumed:true,batch_kind:'N',
+      files:JOB.files.filter(f=>f.group==name).map(f=>f.name),body:r.body,own:true,headline:r.headlines[0]||'',page_id:'',dest_mode:'',pre_url:''};G.push(g);
+    $('#natmsg').textContent=`Added ${NPICK.size} images and the copy.`;draw();analyze(g)}catch(e){$('#natmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+
+/* ---------- 2. the plan ---------- */
+function fileOf(n){return (JOB.files||[]).find(f=>f.name==n)}
+function draw(){stageDraw();const has=G.length>0&&CONT;['#c2','#c3','#c4','#c5'].forEach(s=>$(s).classList.toggle('hide',!has));if(!has)return;
+  const P=CFG.pages;const opts=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${k==v?'selected':''}>${esc(l)}</option>`).join('');
+  $('#groups').innerHTML=G.map((g,gi)=>{const fs=g.files.map(fileOf).filter(Boolean);
+    const page=g.ad_type=='native'?`<select onchange="G[${gi}].page_id=this.value;stale()">${P.personas.map(p=>`<option value="${p.id}" ${p.id==g.page_id?'selected':''}>${esc(p.label)} · no Instagram</option>`).join('')}</select>`
+      :`<input disabled value="${esc(P.brand.label)} · Instagram ${esc(P.brand.ig_label||'')}">`;
+    return `<div class="grp"><div class="bar sp"><h3>${esc(g.name)}</h3><span class="mute">${fs.filter(f=>f.include).length} of ${fs.length} files ticked</span></div>
+    ${g.analyzing?'<p class="mute" style="margin:8px 0 0"><i class="ph ph-eye"></i> Watching the ads to work out the concept and write the copy…</p>':g.err?`<p class="bad" style="margin:8px 0 0">${esc(g.err)} (fill the concept and copy in by hand, or <a href="#" onclick="analyze(G[${gi}]);return false">try again</a>)</p>`:g.summary?`<p class="mute" style="margin:8px 0 0"><b>What's in it:</b> ${esc(g.summary)}</p>`:''}
+    <div class="meta">
+      <div><label>Concept ${g.matched?`<span class="matched">✓ ${g.by_iter?'from the iteration':g.by_code?'from the folder name':'matched from the ad'}</span>`:g.analyzing?'':'<span class="nomatch">new concept, named from the ad (added to the Roadmap at launch)</span>'}</label>
+        <input list="cl" value="${esc(g.concept)}" oninput="G[${gi}].touched=true;setConcept(${gi},this.value)"></div>
+      <div><label>Kind of ad</label><select onchange="setType(${gi},this.value)">${opts([['','Pick…'],['native','Native'],['static','Static'],['video','Video']],g.ad_type)}</select></div>
+      <div><label>Batch letter</label><select onchange="G[${gi}].batch_kind=this.value;stale()">${opts(Object.entries(CFG.batch_kinds).map(([k,v])=>[k,k+' · '+v]),g.batch_kind)}</select></div>
+      <div><label>Type ${g.type_assumed?'<span class="assume">assumed</span>':''}</label><select onchange="G[${gi}].type=this.value;G[${gi}].type_assumed=false;stale();draw()">${opts(Object.entries(CFG.types).map(([k,v])=>[k,k+' · '+v]),g.type)}</select></div>
+      <div><label>Made by ${g.source_guess?'<span class="assume">default</span>':''}</label><select onchange="G[${gi}].source=this.value;G[${gi}].source_guess=false;stale();draw()">${opts(CFG.sources.map(s=>[s,s]),g.source)}</select></div>
+    </div>
+    <div class="grid2" style="margin-top:10px"><div><label>Facebook page</label>${page}</div>
+      <div><label>Destination ${g.from_last?'<span class="matched">from this concept\'s last launch</span>':''}</label><select onchange="G[${gi}].dest_mode=this.value;stale()">${opts([['','Same as section 3'],['pdp','Product page'],['pre','Prelander'],['both','Both']],g.dest_mode)}</select></div></div>
+    <table style="margin-top:12px"><thead><tr><th style="width:28px"></th><th style="width:52px"></th><th>File</th><th>Res</th><th>Length</th><th>Notes</th></tr></thead><tbody>
+    ${fs.map(f=>`<tr class="${f.live||f.dupe?'red':''}"><td><input type="checkbox" ${f.include?'checked':''} style="width:auto" onchange="inc('${esc(f.name)}',this.checked)"></td>
+      <td>${f.kind=='image'?`<img class="thumb" src="/api/launch/${JOB.id}/file/${encodeURIComponent(f.name)}">`:'<i class="ph ph-film-strip" style="font-size:22px"></i>'}</td>
+      <td class="mono">${esc(f.display||f.name)}</td><td class="num">${f.w||'?'}×${f.h||'?'}</td><td class="num">${f.dur?f.dur.toFixed(1)+'s':(f.kind=='image'?'image':'?')}</td>
+      <td class="note">${(f.notes||[]).length?f.notes.map(esc).join('<br>'):'<span class="pill ready">ok</span>'}${f.dupe?`<div class="bar" style="margin-top:6px">${f.include?'<span class="bad">Launching anyway (recorded)</span>':`<button class="ghost small" onclick="inc('${esc(f.name)}',true)">Launch anyway</button>`}</div>`:''}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="grid2" style="margin-top:14px;grid-template-columns:2fr 1fr">
+      <div><label>Primary text ${g.analyzing&&!g.own?'<span class="mute">writing it from the ad…</span>':g.auto?'<span class="matched">written from this ad</span>':g.own?'<span class="matched">'+(g.ad_type=='native'?'the native copy file, exactly as written':'from the copy file')+'</span>':''}</label>
+        <textarea rows="12" placeholder="${g.analyzing?'Writing it from the ad…':'Primary text for this ad set'}" oninput="G[${gi}].body=this.value;G[${gi}].own=!!this.value.trim();G[${gi}].auto=false;stale()">${esc(g.body)}</textarea></div>
+      <div><label>Headline ${g.hls&&g.hls.length?'<span class="matched">written from this ad</span>':''}</label>
+        <input list="hl-${gi}" placeholder="${g.analyzing?'Writing it…':'Headline'}" value="${esc(g.headline)}" oninput="G[${gi}].headline=this.value;stale()">
+        <datalist id="hl-${gi}">${(g.hls||[]).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+        ${(g.hls||[]).length>1?`<div class="mute" style="margin-top:8px;font-size:14px">Other options: ${(g.hls||[]).filter(x=>x!=g.headline).map(x=>`<a href="#" onclick="G[${gi}].headline=this.textContent;stale();draw();return false">${esc(x)}</a>`).join(' · ')}</div>`:''}</div></div></div>`}).join('')+
+    `<datalist id="cl">${ROWS.map(r=>`<option value="${esc(r.concept)}">${esc(r.batch||'')}</option>`).join('')}</datalist>`;
+  const nAds=G.reduce((a,g)=>a+g.files.filter(n=>(fileOf(n)||{}).include).length,0);
+  $('#plansum').textContent=`${G.length} ad set${G.length>1?'s':''}, ${nAds} creative${nAds==1?'':'s'}`;
+  const shared=G.filter(g=>!g.own&&!g.analyzing);$('#bodywho').textContent=shared.length?`(shared by ${shared.map(g=>g.name).join(', ')}, which have no copy of their own)`:'';
+  $('#sharedcopy').classList.toggle('hide',!shared.length);$('#c3grid').style.gridTemplateColumns=shared.length?'':'1fr';
+  $('#genbar').classList.toggle('hide',!shared.some(g=>g.ad_type!='native'))}
+function setConcept(gi,v){const g=G[gi];g.concept=v;const r=ROWS.find(r=>r.concept==v);g.concept_id=r?r.id:'';g.matched=!!r;stale()}
+function setType(gi,v){const g=G[gi];g.ad_type=v;g.batch_kind=v=='native'?'N':v=='static'?'S':KIND_OF[g.source]||'B';stale();draw()}
+async function inc(name,v){JOB=await api(`/api/launch/${JOB.id}/include`,{name,include:v});stale();draw()}
+function stale(){PF=null;OVR=new Set();LIVECONF=false;$('#pfout').innerHTML='';const busy=G.some(g=>g.analyzing);$('#go').disabled=!G.length||busy;
+  $('#pre').textContent=busy?'Reading the ads…':'Ready. Launch runs the checks first and stops only if something blocks.'}
+
+/* ---------- 3. copy ---------- */
+async function genCopy(g){g=g&&g.gid?g:G.find(x=>!x.own&&x.ad_type!='native');if(!g){$('#lint').innerHTML='<span class=bad>Add a static or video ad set first.</span>';return}
+  const b=$('#b-gen');b.disabled=true;b.innerHTML='Writing…';
+  try{const r=await api('/api/launch/copy',{ad_type:g.ad_type,concept_id:g.concept_id,concept_text:g.concept,notes:$('#gennote').value});
+    $('#body').value=r.body;$('#headline').value=r.headlines[0]||'';$('#hlopts').innerHTML=r.headlines.map(h=>`<option value="${esc(h)}">`).join('');runLint();stale()}
+  catch(e){$('#lint').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{b.disabled=false;b.innerHTML='<i class="ph ph-magic-wand"></i> Generate again'}}
+function setDest(d){DEST=d;document.querySelectorAll('.dest').forEach(x=>x.classList.toggle('on',x.dataset.d==d));
+  $('#prebox').classList.toggle('hide',d=='pdp');$('#ctaprebox').classList.toggle('hide',d=='pdp');$('#ctapdpbox').classList.toggle('hide',d=='pre');stale()}
+$('#presel').onchange=()=>{const p=PRE[$('#presel').value];if(p)$('#preurl').value=p.url;stale()};$('#preurl').oninput=stale;
+let LT;$('#body').oninput=()=>{clearTimeout(LT);LT=setTimeout(runLint,350);stale()};$('#headline').oninput=()=>{clearTimeout(LT);LT=setTimeout(runLint,350);stale()};
+async function runLint(){const t=$('#body').value;$('#wc').textContent=t.trim()?t.trim().split(/\s+/).length+' words':'';if(!t.trim()){$('#lint').innerHTML='';return}
+  const j=await api('/api/launch/lint',{body:t,headline:$('#headline').value});
+  $('#lint').innerHTML=j.issues.map(i=>`<div class="issue"><span class="dot ${i.level=='bad'?'bad':i.level}"></span><span>${esc(i.msg)}</span></div>`).join('')}
+document.querySelectorAll('input[name=when]').forEach(r=>r.onchange=stale);['sdate','stime'].forEach(id=>$('#'+id).oninput=stale);
+
+/* ---------- 5. preview, validate, launch ---------- */
+function startISO(){const d=$('#sdate').value,t=$('#stime').value||'00:00';if(!d)return '';const dt=new Date(d+'T'+t);const o=-dt.getTimezoneOffset(),s=o>=0?'+':'-',a=Math.abs(o);
+  return `${d}T${t}:00${s}${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`}
+function payload(){const w=document.querySelector('input[name=when]:checked').value;
+  return {job_id:JOB.id,body:$('#body').value,headline:$('#headline').value,dest_mode:DEST,pre_url:$('#preurl').value.trim(),pre_code:(PRE[$('#presel').value]||{}).code||'PRE',
+    pdp_cta:$('#ctapdp').value,pre_cta:$('#ctapre').value,when:w,start_time:w=='schedule'?startISO():'',
+    groups:G.map(g=>({gid:g.gid,name:g.name,ad_type:g.ad_type,concept:g.concept,concept_id:g.concept_id,batch_kind:g.batch_kind,type:g.type,type_assumed:g.type_assumed,source:g.source,
+      files:g.files,body:g.own?g.body:'',headline:g.headline,page_id:g.ad_type=='native'?(g.page_id||CFG.pages.personas[0].id):'',dest_mode:g.dest_mode,pre_url:g.dest_mode&&g.dest_mode!='pdp'?(g.pre_url||$('#preurl').value.trim()):''}))}}
+async function preview(){const b=$('#b-prev');b.disabled=true;$('#prevmsg').textContent='Reading Meta, reserving batch numbers, checking links and the pixel…';
+  try{PF=await api(`/api/launch/${JOB.id}/preflight`,payload());OVR=new Set();LIVECONF=false;drawPF();$('#prevmsg').textContent=''}
+  catch(e){$('#prevmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{b.disabled=false}}
+function drawPF(){if(!PF)return;const reds=PF.checks.filter(c=>c.level=='red'),amb=PF.checks.filter(c=>c.level=='amber');
+  $('#campline').innerHTML=PF.budget?`Goes into <b>${esc(PF.campaign)}</b> · CBO <b>$${PF.budget.toLocaleString()}/day</b> (read live from Meta just now) · $3 daily minimum on each ad set.`:`Goes into ${esc(PF.campaign||'the main campaign')}. Budget could not be read.`;
+  $('#pfout').innerHTML=`${PF.sets.map(s=>`<div class="setbox"><div class="bar sp"><b class="mono">${esc(s.adset)}</b><span class="mute">${esc(s.identity)} · ${s.ads.length} ads</span></div>
+    <div class="namebox" style="margin-top:8px">${s.ads.map((a,i)=>`<span class="dim">ad ${String(i+1).padStart(2)}</span> ${esc(a.name)}  <span class="dim">→ ${esc(a.url.replace('https://',''))} · ${esc(a.cta)}</span>`).join('\n')}</div></div>`).join('')}
+    <div style="margin-top:12px">${reds.map(c=>c.key=='token'?`<div class="chk red"><span><b>Blocks launch</b> · ${esc(c.msg)}</span></div>`:`<label class="chk red"><input type="checkbox" onchange="ovr('${esc(c.key)}',this.checked)" ${OVR.has(c.key)?'checked':''}><span><b>Blocks launch</b> · ${esc(c.msg)} <span class="mute">(tick to override, it is recorded)</span></span></label>`).join('')}
+    ${amb.map(c=>`<div class="chk amber"><span><b>Warning</b> · ${esc(c.msg)}</span></div>`).join('')}${!reds.length&&!amb.length?'<div class="chk ok"><span><b>All checks passed.</b></span></div>':''}</div>`;
+  goState()}
+function ovr(k,v){v?OVR.add(k):OVR.delete(k);goState()}
+function goState(){const reds=PF?PF.checks.filter(c=>c.level=='red'&&!OVR.has(c.key)):[1];const w=document.querySelector('input[name=when]:checked').value;
+  $('#go').disabled=!G.length||G.some(g=>g.analyzing)||(PF&&reds.length>0);
+  $('#pre').textContent=!PF?'Run Preview first.':reds.length?`${reds.length} check${reds.length>1?'s':''} still blocking.`:`${PF.total_ads} ads in ${PF.sets.length} ad set${PF.sets.length>1?'s':''}`+(w=='schedule'?`, starting ${$('#sdate').value} ${$('#stime').value}.`:w=='now'?', LIVE NOW.':', built paused.');
+  $('#go').innerHTML=LIVECONF?`<i class="ph ph-warning"></i> Confirm: go live on $${(PF&&PF.budget||0).toLocaleString()}/day, ${PF?PF.sets.length:0} ad sets, ${PF?PF.total_ads:0} ads`:'<i class="ph ph-rocket-launch"></i> Launch'}
+async function validate(){const b=$('#b-val');b.disabled=true;$('#prevmsg').textContent='Asking Meta to validate without creating anything…';
+  try{const r=await api(`/api/launch/${JOB.id}/validate`,payload());$('#prevmsg').innerHTML=r.results.map(x=>`<div class="issue"><span class="dot ${x.ok?'ok':'bad'}"></span><span>${esc(x.msg)}</span></div>`).join('')}
+  catch(e){$('#prevmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{b.disabled=false}}
+async function go(){const w=document.querySelector('input[name=when]:checked').value;
+  if(G.some(g=>g.analyzing)){$('#pre').textContent='Still reading the ads, a few more seconds…';return}
+  if(!PF){await preview();if(!PF)return;const reds=PF.checks.filter(c=>c.level=='red'&&!OVR.has(c.key));if(reds.length){$('#pfout').scrollIntoView({behavior:'smooth'});return}}
+  if(w=='now'&&!LIVECONF){LIVECONF=true;goState();return}
+  $('#go').disabled=true;$('#runbox').classList.remove('hide');
+  try{const j=await api('/api/launch/go',{...payload(),override:[...OVR],confirm_live:LIVECONF});poll(j.job_id)}catch(e){$('#log').innerHTML='<b class=bad>'+esc(e)+'</b>';$('#go').disabled=false;LIVECONF=false;goState()}}
+async function poll(id){const j=await api('/api/launch/job/'+id);
+  $('#log').innerHTML=(j.log||[]).map(l=>`<div><span class="t">${l.t}</span><b>${esc(l.m)}</b></div>`).join('');$('#log').scrollTop=$('#log').scrollHeight;
+  if(j.state=='running')return setTimeout(()=>poll(id),2500);
+  $('#result').innerHTML=(j.sets||[]).map(s=>`<div class="setbox"><div class="bar sp"><b class="mono">${esc(s.adset_name)}</b><span class="pill">${esc(s.state)}</span></div>
+    <table style="margin-top:8px"><tbody>${s.plan.map(p=>`<tr><td class="mono">${esc(p.ad_name)}</td><td><span class="pill ${p.status=='ACTIVE'?'ready':''}">${esc(p.effective||p.status||'')}</span></td><td class="mono">${esc(p.ad_id||'not built')}</td>
+    <td>${p.ad_id?`<a target="_blank" href="https://www.facebook.com/adsmanager/manage/ads/edit?act=${CFG.account}&selected_ad_ids=${p.ad_id}">Open</a>`:''}</td></tr>`).join('')}</tbody></table>
+    ${(s.problems||[]).length?`<p class="bad">${s.problems.map(esc).join(' ')}</p>`:''}</div>`).join('')+
+    (j.state=='failed'?`<p class="bad" style="margin-top:10px"><b>Stopped.</b> ${esc(j.error||'')}</p><button onclick="resumeJob('${j.id}')"><i class="ph ph-arrow-clockwise"></i> Resume (builds only what is missing)</button>`:'');
+  hist()}
+async function resumeJob(id){$('#runbox').classList.remove('hide');try{await api(`/api/launch/${id}/resume`,{});poll(id)}catch(e){alert(e)}}
+
+/* ---------- records, duplicate, check-in ---------- */
+async function hist(){try{const h=await api('/api/launch');$('#histcard').classList.toggle('hide',!h.length);
+  $('#hist').innerHTML=h.map(x=>`<div class="setbox"><div class="bar sp"><div>${x.adsets.map(a=>`<b class="mono">${esc(a.name)}</b> <span class="mute">${a.ads} ads</span> ${a.id?`<a target="_blank" href="https://www.facebook.com/adsmanager/manage/ads?act=${CFG.account}&selected_adset_ids=${a.id}">Open</a>`:''}`).join('<br>')}</div>
+    <div class="bar"><span class="pill">${esc(x.state)}</span><a class="ghost small" style="text-decoration:none" href="/api/launch/${x.id}/export">Export .md</a><button class="ghost small" onclick="location='/launch?dup=${x.id}'">Duplicate</button>
+    ${x.state=='failed'?`<button class="ghost small" onclick="resumeJob('${x.id}')">Resume</button>`:''}${x.done?`<button class="ghost small ${x.checkin?'':''}" onclick="checkin('${x.id}',this)">${x.checkin?'48h check-in':'Check-in so far'}</button>`:''}</div></div><div id="ci-${x.id}"></div></div>`).join('')}catch(e){}}
+async function checkin(id,btn){btn.disabled=true;try{const r=await api(`/api/launch/${id}/checkin`);
+  $('#ci-'+id).innerHTML=`<p class="mute">${r.hours} h since launch. Link CTR and cost per link click first.</p><table><thead><tr><th>Ad</th><th>Link CTR</th><th>Cost / link click</th><th>ROAS</th><th>Spend</th></tr></thead><tbody>${r.rows.map(x=>`<tr class="${x.flag?'red':''}"><td class="mono">${esc(x.name)}</td><td class="num">${x.ctr!=null?x.ctr.toFixed(2)+'%':'-'}</td><td class="num">${x.cpc!=null?'$'+x.cpc.toFixed(2):'-'}</td><td class="num">${x.roas!=null?x.roas.toFixed(2):'-'}</td><td class="num">$${x.spend.toFixed(2)}${x.flag?' · spent 2x the floor, no link clicks':''}</td></tr>`).join('')}</tbody></table>`}
+  catch(e){$('#ci-'+id).innerHTML='<p class=bad>'+esc(e)+'</p>'}finally{btn.disabled=false}}
+async function loadDup(id){try{const d=await api(`/api/launch/${id}/duplicate`);
+  if(d.body){$('#body').value=d.body;runLint()}if(d.headline)$('#headline').value=d.headline;if(d.dest_mode)setDest(d.dest_mode);if(d.pre_url)$('#preurl').value=d.pre_url;
+  if(d.pdp_cta)$('#ctapdp').value=d.pdp_cta;if(d.pre_cta)$('#ctapre').value=d.pre_cta;if(d.when){const r=document.querySelector(`input[name=when][value=${d.when}]`);if(r)r.checked=true}if(d.start_hhmm)$('#stime').value=d.start_hhmm;
+  window.DUP=d;$('#scan').innerHTML=`<p class="mute">Duplicating a past launch: copy, destination, buttons and start time are filled in. Drop fresh files; the first ad set picks up its concept, source and page.</p>`}catch(e){}}
+const _ingest=ingest;ingest=async function(l){await _ingest(l);if(window.DUP&&G[0]&&!G[0].dup){const d=window.DUP,g=G[0];g.dup=1;if(!g.matched&&d.concept){g.concept=d.concept;g.concept_id=d.concept_id||'';g.matched=!!d.concept_id}
+  if(d.source){g.source=d.source;g.source_guess=false}if(d.page_id)g.page_id=d.page_id;if(d.batch_kind)g.batch_kind=d.batch_kind;draw()}};
+
+/* ---------- disapprovals ---------- */
+async function disBadge(){try{const d=await api('/api/launch/disapprovals');const b=$('#disbtn');b.style.display=d.items.length?'':'none';
+  b.innerHTML=`<i class="ph ph-warning-circle"></i> Disapprovals${d.unread?` <b>${d.unread}</b>`:''}`;window.DIS=d}catch(e){}}
+function showDis(){const d=window.DIS;if(!d)return;$('#discard').classList.remove('hide');
+  $('#dislist').innerHTML=d.items.length?`<table><thead><tr><th>Ad</th><th>Ad set</th><th>Why Meta rejected it</th><th></th></tr></thead><tbody>${d.items.map(x=>`<tr><td class="mono">${esc(x.name)}${x.seen?'':' <span class="pill failed">new</span>'}</td><td class="mono">${esc(x.adset||'')}</td><td>${esc(x.reason)}</td><td><a target="_blank" href="https://www.facebook.com/adsmanager/manage/ads/edit?act=${d.account}&selected_ad_ids=${x.ad_id}">Open</a></td></tr>`).join('')}</tbody></table>`:'<p class="mute">Nothing disapproved.</p>';
+  $('#discard').scrollIntoView({behavior:'smooth'})}
+async function seenDis(){await api('/api/launch/disapprovals/seen',{});await disBadge();showDis()}
+async function scanDis(){$('#dislist').innerHTML='<p class="mute">Scanning the campaign…</p>';try{window.DIS=await api('/api/launch/disapprovals/scan',{});disBadge();showDis()}catch(e){$('#dislist').innerHTML='<p class=bad>'+esc(e)+'</p>'}}
+boot();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body></html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Costs</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#2f7bf6;--bad:#b3261e;--warn:#9a4b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:13px}
+.mute{color:var(--mute);font-size:13px}.bad{color:var(--bad)}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button,html[data-theme=dark] .seg button{border-radius:0;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border:0!important;font-weight:500;padding:7px 13px}
+.seg button.on,html[data-theme=dark] .seg button.on{background:#7b93f5!important;color:#fff!important}
+.seg button:not(.on):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<style>
+main{max-width:1180px;gap:18px}
+.top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+.top h1{font-size:28px;letter-spacing:-.02em;margin:0;line-height:1.1}.top p{margin:6px 0 0;color:var(--mute);font-size:14px}
+/* people strip: the one bold element */
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc,html[data-theme=dark] .pc{all:unset;box-sizing:border-box;cursor:pointer;color:var(--ink)!important;text-align:left;font:inherit;display:grid;gap:10px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:border-color .15s,background .15s}
+.pc:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.pc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pc.on,html[data-theme=dark] .pc.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))!important}
+.pc .hd{display:flex;align-items:center;gap:10px;min-width:0}
+.pav{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;background:var(--acc)}
+.pav.muted{background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.pc .nm{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .amt{font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.pc .sub{font-size:12.5px;color:var(--mute)}
+@media(max-width:600px){.ppl{grid-template-columns:1fr 1fr;gap:8px}.pc,html[data-theme=dark] .pc{padding:12px;gap:8px}.pc .amt{font-size:20px}.pc .sub{font-size:11.5px}}
+.trk{height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.trk i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+/* overview */
+.ov{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:28px}
+@media(max-width:860px){.ov{grid-template-columns:1fr}}
+.lbl{font-size:13px;color:var(--mute)}.big{font-size:40px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.facts{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:13.5px}.facts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.chart{position:relative;margin-top:18px}.chart svg{display:block;width:100%;height:190px;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;line-height:16px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s}
+.side h3{font-size:14px;margin:0 0 14px}.rows{display:grid;gap:14px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline}
+.r .n{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r .v{font-variant-numeric:tabular-nums;font-weight:600;font-size:13.5px}
+.r .v small{color:var(--mute);font-weight:400;margin-left:6px}.r .trk{grid-column:1/-1}
+/* table */
+.th{display:flex;align-items:center;gap:12px;margin-bottom:6px}.th h2{margin:0;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding:10px 10px}
+td{border-top:1px solid var(--line);padding:11px 10px;vertical-align:middle}tbody tr:hover td{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+td.c,th.c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.c{font-weight:600}
+td.t{max-width:520px}.t .ti{display:flex;align-items:center;gap:8px;min-width:0}.t .ti a,.t .ti span.x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t .tab{font-size:12px;color:var(--mute);margin-top:2px}
+.code{flex:none;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.who{display:flex;align-items:center;gap:8px;white-space:nowrap}.who .pav{width:22px;height:22px;font-size:11px}
+.tool{font-size:12.5px;color:var(--mute)}
+@media(max-width:700px){.hm{display:none}}
+.empty{padding:28px 0;text-align:center;color:var(--mute)}
+.note{color:var(--mute);font-size:12.5px;margin:0 4px;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+
+<main>
+<div class="top">
+  <div><h1>API costs</h1><p id="sub">What the app spent, who spent it and on which ad.</p></div>
+  <div class="seg" id="per"><button data-d="today">Today</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button><button data-d="all">All time</button></div>
+</div>
+<div class="ppl" id="ppl" role="tablist" aria-label="Filter by person"></div>
+<section class="card"><div class="ov">
+  <div>
+    <div class="lbl" id="lbl">Everyone, last 7 days</div><div class="big" id="total">…</div>
+    <div class="facts"><span><b id="pd">…</b> a day</span><span id="pa"></span></div>
+    <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Spend per day"></svg><div class="tip" id="tip"></div></div>
+  </div>
+  <div class="side"><h3>By tool</h3><div class="rows" id="svc"></div></div>
+</div></section>
+<section class="card">
+  <div class="th"><h2 id="tth">Where it went</h2><span style="flex:1"></span>
+    <div class="seg" id="grp"><button data-g="ad" class="on">By ad</button><button data-g="concept">By concept</button></div></div>
+  <table><thead><tr><th>Ad</th><th class="hm">Made by</th><th class="hm">Mostly</th><th class="c">Cost</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="bar" style="margin-top:12px"><button class="ghost small hidden" id="more"></button></div>
+</section>
+<p class="note" id="note"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=v=>'$'+(v>=1000?Math.round(v).toLocaleString():v.toFixed(2));
+let D=null,DAYS='7',WHO='',GRP='ad',ALL=false;
+const PER={today:'today','7':'last 7 days','30':'last 30 days',all:'since the app started counting'};
+const ini=n=>String(n||'?').trim().charAt(0).toUpperCase();
+const isReal=k=>k&&!k.startsWith('_');
+async function load(){
+  try{const r=await fetch(`/api/costs?days=${DAYS}&who=${encodeURIComponent(WHO)}`);if(!r.ok)throw new Error((await r.json()).detail||r.status);D=await r.json()}
+  catch(e){$('total').textContent='—';$('tb').innerHTML=`<tr><td colspan=4 class="empty bad">${esc(e.message)}</td></tr>`;return}
+  draw()}
+function draw(){
+  people();const p=D.people.find(x=>x.key===WHO);
+  $('lbl').textContent=(p?p.name:'Everyone')+', '+PER[DAYS];$('total').textContent=usd(D.total);$('pd').textContent=usd(D.per_day);
+  $('pa').innerHTML=WHO?`<b>${D.projects.filter(x=>x.title!=='Not tied to one ad').length}</b> ads and projects`:D.launched_ads?`<b>${usd(D.per_ad)}</b> per launched ad (${D.launched_ads} ads)`:'No ads launched from the app in this period';
+  $('tth').textContent=p?`Where ${p.name==='Before tracking'||p.name==='Background jobs'?'it':p.name+"'s spend"} went`:'Where it went';
+  chart();tools();table();
+  const pct=Math.round(D.est_share*100);
+  $('note').textContent=`Kie and fal are what the provider billed. Gemini, Claude and ElevenLabs are worked out from usage at list price${pct?` (${pct}% of this view)`:''}. `+
+    (D.tracked_since?`Who spent it is tracked from ${new Date(D.tracked_since*1000).toLocaleDateString()}; older costs show as "Before tracking".`:'Who spent it is tracked from now on.')}
+function people(){const all=D.total_all??D.people.reduce((s,x)=>s+x.usd,0),mx=Math.max(...D.people.map(x=>x.usd),0)||1;
+  const card=(k,name,v,share,sub,muted)=>`<button class="pc${WHO===k?' on':''}" role="tab" aria-selected="${WHO===k}" data-k="${esc(k)}">
+    <div class="hd"><span class="pav${muted?' muted':''}">${k===''?'<i class="ph ph-users-three"></i>':esc(ini(name))}</span><span class="nm">${esc(name)}</span></div>
+    <div class="amt">${usd(v)}</div>${k===''?'':`<div class="trk"><i style="width:${Math.max(2,v/mx*100)}%"></i></div>`}<div class="sub">${sub}</div></button>`;
+  $('ppl').innerHTML=card('','Everyone',all,1,`${D.people.length} ${D.people.length===1?'source':'people and sources'}`)+
+    D.people.map(p=>card(p.key,p.name,p.usd,p.share,`${Math.round(p.share*100)}% of spend${p.main?' · mostly '+esc(p.main):''}${p.ads?` · ${p.ads} ads`:''}`,!isReal(p.key))).join('')}
+function tools(){const a=D.services,mx=Math.max(...a.map(x=>x.usd),0)||1,tot=a.reduce((s,x)=>s+x.usd,0)||1;
+  $('svc').innerHTML=a.length?a.map(x=>`<div class="r"><span class="n" title="${esc(x.name)}">${esc(x.name)}</span><span class="v">${usd(x.usd)}<small>${Math.round(x.usd/tot*100)}%</small></span><div class="trk"><i style="width:${Math.max(2,x.usd/mx*100)}%"></i></div></div>`).join(''):'<div class="empty">Nothing spent.</div>'}
+function chart(){
+  const box=$('chart');box.classList.toggle('hidden',DAYS==='today');if(DAYS==='today')return;
+  const svg=$('svg'),W=svg.clientWidth||700,H=190,L=40,B=24,T=8,a=D.daily,n=a.length;
+  const mx=Math.max(...a.map(x=>x.usd),0),step=niceStep(mx/3),top=Math.max(step*3,step*Math.ceil(mx/step)||1);
+  const y=v=>T+(H-T-B)*(1-v/top),cw=(W-L)/n,bw=Math.max(2,Math.min(26,cw-3));
+  let g='';for(let v=0;v<=top+1e-9;v+=step)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">$${step<1?v.toFixed(2):Math.round(v)}</text>`;
+  const every=Math.ceil(n/8);let bars='',xl='';
+  a.forEach((d,i)=>{const x=L+i*cw+(cw-bw)/2,h=Math.max(0,y(0)-y(d.usd)),r=Math.min(4,bw/2,h);
+    if(d.usd>0)bars+=`<path d="M${x},${y(0)} v${-(h-r)} q0,${-r} ${r},${-r} h${bw-2*r} q${r},0 ${r},${r} v${h-r} z" fill="var(--acc)"/>`;
+    bars+=`<rect x="${L+i*cw}" y="${T}" width="${cw}" height="${H-T-B}" fill="transparent" data-i="${i}"/>`;
+    if(i%every===0)xl+=`<text x="${L+i*cw+cw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${fmtD(d.d)}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g+bars+xl;
+  svg.onmousemove=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){$('tip').style.opacity=0;return}const d=a[+i];
+    $('tip').innerHTML=`${fmtD(d.d,1)}<br><b>${usd(d.usd)}</b>`;$('tip').style.left=(L+(+i)*cw+cw/2)/W*100+'%';$('tip').style.top=y(d.usd)+'px';$('tip').style.opacity=1};
+  svg.onmouseleave=()=>$('tip').style.opacity=0}
+function niceStep(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p}
+function fmtD(s,long){const d=new Date(s+'T12:00:00');return d.toLocaleDateString(undefined,long?{weekday:'short',month:'short',day:'numeric'}:{month:'numeric',day:'numeric'})}
+function who(n){const real=!['Before tracking','Background jobs','Grokbot','Team passcode'].includes(n);return `<span class="who"><span class="pav${real?'':' muted'}">${esc(ini(n))}</span>${esc(n)}</span>`}
+function table(){
+  let rows=D.projects;
+  if(GRP==='concept'){const m={};rows.forEach(p=>{const k=p.concept||'';const x=m[k]||(m[k]={concept:k,title:k?(p.concept_name||''):'No concept code',tabs:new Set(),who:{},main:{},usd:0,n:0});
+      x.usd+=p.usd;x.n++;x.tabs.add(p.tab);x.who[p.who]=(x.who[p.who]||0)+p.usd;x.main[p.main]=(x.main[p.main]||0)+p.usd});
+    rows=Object.values(m).map(x=>({title:x.title,concept:x.concept,link:'',tab:`${x.n} ${x.n>1?'projects':'project'} · ${[...x.tabs].slice(0,3).join(', ')}`,who:top1(x.who),main:top1(x.main),usd:Math.round(x.usd*100)/100})).sort((a,b)=>b.usd-a.usd)}
+  const show=ALL?rows:rows.slice(0,12);
+  $('tb').innerHTML=show.length?show.map(p=>`<tr><td class="t"><div class="ti">${p.concept?`<span class="code">${esc(p.concept)}</span>`:''}${p.link?`<a href="${esc(p.link)}">${esc(p.title)}</a>`:`<span class="x">${esc(p.title)}</span>`}</div><div class="tab">${esc(p.tab)}</div></td>
+    <td class="hm">${who(p.who)}</td><td class="hm tool">${esc(p.main)}</td><td class="c">${usd(p.usd)}</td></tr>`).join(''):'<tr><td colspan=4 class="empty">Nothing spent in this period.</td></tr>';
+  $('more').classList.toggle('hidden',rows.length<=12);$('more').textContent=ALL?'Show top 12':`Show all ${rows.length}`}
+function top1(o){return Object.keys(o).sort((a,b)=>o[b]-o[a])[0]||''}
+$('per').onclick=e=>{const d=e.target.dataset.d;if(!d)return;DAYS=d;[...$('per').children].forEach(b=>b.classList.toggle('on',b===e.target));load()};
+$('grp').onclick=e=>{const g=e.target.dataset.g;if(!g)return;GRP=g;[...$('grp').children].forEach(b=>b.classList.toggle('on',b===e.target));if(D)table()};
+$('ppl').onclick=e=>{const b=e.target.closest('.pc');if(!b)return;WHO=b.dataset.k;ALL=false;load()};
+$('more').onclick=()=>{ALL=!ALL;table()};
+addEventListener('resize',()=>{if(D)chart()});
+load();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body>
+</html>

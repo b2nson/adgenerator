@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Song Ads</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00;--ai:#6b4fd8}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e;--ai:#a993ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.r-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}.r-a{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:400;display:grid;gap:6px;cursor:pointer;font:inherit;font-size:15px}.r-a,.r-a:hover,.r-a:focus,.r-a.on{background:var(--card)!important;color:var(--ink)!important;transform:none}.r-a.on{border-color:#5b8cff!important;box-shadow:0 0 0 2px #5b8cff!important}.r-a .q{font-style:italic;color:var(--mute)}.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+td textarea,td input,td select{min-height:0;padding:5px;font-size:15px}th{font-size:14px;color:var(--mute);font-weight:500}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cast img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0002}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000}
+.pill{font-size:13px;padding:1px 7px;border-radius:99px;background:var(--line)}.pill.done{background:var(--acc);color:#fff}.pill.failed{background:var(--bad);color:#fff}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){td:nth-child(4),th:nth-child(4),td:nth-child(5),th:nth-child(5){display:none}}
+.beat{border-top:1px solid var(--line);padding:10px 0}.beat .lbl{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.beat .tx{white-space:pre-wrap}.beat textarea{min-height:60px;font-size:15px;line-height:1.55;overflow:hidden;resize:none}.dx td:first-child{width:170px;font-weight:600;font-size:15px}.dx textarea{min-height:44px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.imgs .ic{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+.imgs img{width:100%;border-radius:8px;background:var(--line);aspect-ratio:4/5;object-fit:cover}.ic textarea{min-height:110px;font-size:14px}
+.copy{white-space:pre-wrap;min-height:420px;font-size:15px;line-height:1.55}
+#fixbox{position:fixed;z-index:50;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 40px #0003;display:grid;gap:8px}
+#fixbox.hidden,#fixpin.hidden{display:none}#fixdrag{cursor:move;user-select:none}.own{display:grid;gap:6px;margin-top:12px}.own textarea{min-height:70px}.idea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;font-size:15px}.idea textarea{min-height:90px;font-size:14px}.fixopt{text-align:left;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:400;font-size:15px;line-height:1.45;white-space:pre-wrap;cursor:pointer}.fixopt:hover{border-color:#5b8cff}.fixopt .n{display:block;color:var(--mute);font-size:13px;margin-top:4px}#fixpin{position:fixed;z-index:51;width:34px;height:34px;padding:0;border-radius:99px;background:#5b8cff;color:#fff;box-shadow:0 4px 14px #0003;display:grid;place-items:center;font-size:17px}#fixbox textarea{min-height:64px;font-size:14px}#fixbox .sel{font-size:14px;color:var(--mute);max-height:64px;overflow:auto;border-left:3px solid #5b8cff;padding-left:8px}
+#scenes .ic{min-width:0;overflow:hidden}#scenes .ic>div:not(.bar){width:100%}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Song ads</p><h1>Her story, <span class="grad">sung.</span></h1><p class="sub">Pixar song ads built like the Resilia winners: a native ad underneath, verses that tell the story, a chorus that carries the 2-step mechanism, a new visual on every line, lyric captions timed to the singing.</p></section>
+<main>
+<section class="card">
+  <h2>1. What the song is built from</h2>
+  <p class="mute">The story sells, the song carries it. Best source: one of your native ads. Or write a new story from the research.</p>
+  <div class="row">
+    <div><label>Turn this native ad into a song</label><select id="nat"><option value="">Loading…</option></select></div>
+    <div><label>or a research avatar</label><select id="avatar"><option value="">(use the native ad)</option></select></div>
+    <div><label>Focus (optional, for research)</label><input id="focus"></div>
+  </div>
+  <div class="bar" style="margin-top:10px"><button id="b-new" onclick="newSong()"><i class="ph ph-pencil-line"></i> Write the lyrics</button>
+    <button class="ghost" onclick="resetAll()"><i class="ph ph-arrow-counter-clockwise"></i> Start over</button><span class="mute" id="newmsg"></span>
+    <span style="margin-left:auto"></span><select id="past" style="width:auto;max-width:340px" onchange="if(this.value)openS(this.value)"><option value="">Earlier song ads</option></select></div>
+  <p class="mute hidden" id="nokey">Lyrics use the writer set in Settings (Opus 5.5 when the Anthropic key is saved).</p>
+</section>
+
+<section class="card hidden" id="c-lyr">
+  <h2>2. Lyrics <span class="mute" id="lyrmeta"></span></h2>
+  <div class="row"><div><label>Title</label><input id="title" oninput="autosave()"></div><div><label>Singer</label><select id="vocal" onchange="autosave()"><option value="f">Female vocal</option><option value="m">Male vocal</option></select></div></div>
+  <p class="mute" id="lyrinfo"></p>
+  <label>Lyrics (Suno section tags in brackets; edits save automatically)</label>
+  <textarea id="lyrics" class="copy" style="min-height:520px" oninput="autosave()"></textarea>
+  <div class="bar" style="margin-top:6px"><span class="mute" id="lyrstat"></span><span style="margin-left:auto" class="mute" id="lyrcount"></span></div>
+  <label>Notes for a rewrite (optional)</label><textarea id="notes" placeholder=""></textarea>
+  <div class="bar" style="margin-top:6px"><button class="ghost" id="b-rew" onclick="rewrite()"><i class="ph ph-magic-wand"></i> Rewrite with my notes</button><span class="mute" id="rewmsg"></span></div>
+  <h2 style="margin-top:18px">Music style <span class="mute">(picked for her, not for taste; click one, then edit if you like)</span></h2>
+  <div class="r-angles" id="styles"></div>
+  <label>Style prompt sent to Suno</label><textarea id="style" oninput="autosave()"></textarea>
+</section>
+
+<section class="card hidden" id="c-char">
+  <h2>3. Main character <span class="mute">(GPT Image 2, Pixar style, ≈$<span id="imgest">0.05</span>)</span></h2>
+  <div class="row" style="grid-template-columns:1fr 220px">
+    <div><label>Who she or he is (50+), their pet and home</label><textarea id="cdesc" style="min-height:120px"></textarea>
+      <label>Your own look reference (optional)</label><input type="file" id="cref" accept="image/*" onchange="upRef(this)">
+      <div class="bar" style="margin-top:8px"><button id="b-char" onclick="makeChar()"><i class="ph ph-user-circle-plus"></i> Make the character</button><span class="mute" id="charmsg"></span></div></div>
+    <div id="charimg"></div>
+  </div>
+</section>
+
+<section class="card hidden" id="c-song">
+  <h2>4. The song <span class="mute">(Kie Suno, 2 takes, ≈$0.06)</span></h2>
+  <p class="mute">Each take is transcribed blind to score how much of the lyrics a listener actually hears. Clarity beats vibe.</p>
+  <div class="bar"><button id="b-song" onclick="makeSong()"><i class="ph ph-music-notes"></i> Make the song</button><span class="mute" id="songmsg"></span></div>
+  <div id="takes" style="display:grid;gap:10px;margin-top:10px"></div>
+</section>
+
+<section class="card hidden" id="c-sc">
+  <h2>5. Scenes <span class="mute">(one visual per sung line, timed to this take)</span></h2>
+  <p class="mute">Product scenes use your real gun footage. Every other scene is a GPT Image 2 frame of your character, then a Kling 3.0 clip.</p>
+  <div class="bar"><button id="b-sc" onclick="planScenes()"><i class="ph ph-film-strip"></i> Plan the scenes</button>
+    <span class="hidden"><select id="cmode" style="width:auto" onchange="setMode(this.value)"><option value="pro">Kling 3.0 pro (best motion)</option><option value="std">Kling 3.0 std (cheaper)</option></select></span><button id="b-fr" class="hidden" onclick="runAll('frames')"></button><button id="b-cl" class="hidden" onclick="runAll('clips')"></button>
+    <span class="mute" id="scmsg"></span></div>
+  <div class="shots" id="scenes" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
+</section>
+
+<section class="card hidden" id="c-out">
+  <h2>6. The ad</h2>
+  <p class="mute">Clips fitted to each sung line, word-chunk lyric captions from the song's word timing, end card, the song at full volume. Scenes with no clip yet play as a slow push-in on the frame.</p>
+  <div class="bar"><button id="b-ren" onclick="render()"><i class="ph ph-play-circle"></i> Render the ad</button><span class="mute" id="renmsg"></span></div>
+  <div id="out" style="margin-top:12px"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Give it a few seconds and try again.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+let S=null,META=null,POLL=null,SAVE_T=null,EDIT=0;
+const F=n=>`/api/songad/${S.id}/file/${n}`;
+async function boot(){META=await api('/api/songad/meta');$('imgest').textContent=META.img_est;
+  $('nat').innerHTML='<option value="">(pick a native ad)</option>'+META.natives.map(x=>`<option value="${x.id}">${esc(x.title)}${x.words?' · '+x.words+' words':''}</option>`).join('');
+  $('avatar').innerHTML='<option value="">(use the native ad)</option>'+META.avatars.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  if(!META.claude)$('nokey').classList.remove('hidden');listPast();if(location.hash.length>1)openS(location.hash.slice(1))}
+async function listPast(){const l=await api('/api/songad');$('past').innerHTML='<option value="">Earlier song ads</option>'+l.map(x=>`<option value="${x.id}">${esc(x.title)} · ${esc(x.src)}${x.rendered?' · rendered':''}</option>`).join('')}
+async function openS(id){S=await api('/api/songad/'+id);location.hash=id;draw(true);watch()}
+function resetAll(){S=null;location.hash='';for(const id of['c-lyr','c-char','c-song','c-sc','c-out'])$(id).classList.add('hidden');$('newmsg').textContent='';$('b-new').disabled=false}
+async function newSong(){const b=$('nat').value?{native_id:$('nat').value}:($('avatar').value?{avatar:$('avatar').value,focus:$('focus').value}:null);
+  if(!b){$('newmsg').textContent='Pick a native ad or a research avatar.';return}
+  $('b-new').disabled=true;$('newmsg').textContent='Writing the lyrics (about 1-2 minutes)…';
+  try{S=await api('/api/songad/new',b);location.hash=S.id;draw(true);watch();listPast()}catch(e){$('newmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-new').disabled=false}}
+function busy(){if(!S)return false;const g=o=>Object.values(o||{}).some(v=>['generating','queued'].includes(v.state));
+  return (S.job&&S.job.state=='running')||(S.character_job&&S.character_job.state=='running')||(S.song_job&&S.song_job.state=='running')||g(S.frames)||g(S.clips)||(S.render&&S.render.state=='rendering')}
+function watch(){clearTimeout(POLL);if(!busy())return;POLL=setTimeout(async()=>{try{const sid=S.id,ed=EDIT;const d=await api('/api/songad/'+sid);if(S&&S.id==sid){const keepText=ed!==EDIT||document.activeElement&&['lyrics','style','title','cdesc'].includes(document.activeElement.id);S=d;draw(!keepText)}}catch(e){}watch()},4000)}
+function draw(fill){if(!S)return;const j=S.job||{};
+  $('newmsg').innerHTML=j.kind=='lyrics'&&j.state=='running'?'Writing the lyrics… '+Math.round(Date.now()/1000-j.t)+'s':(j.kind=='lyrics'&&j.state=='failed'?'<span class=bad>'+esc(j.error)+'</span>':'');
+  $('b-new').disabled=j.kind=='lyrics'&&j.state=='running';
+  if(!S.lyrics){return}
+  for(const id of['c-lyr','c-char','c-song'])$(id).classList.remove('hidden');
+  if(fill){$('title').value=S.title||'';$('vocal').value=S.vocal||'f';$('lyrics').value=S.lyrics||'';$('style').value=S.style||'';$('cdesc').value=(S.character||{}).desc||''}
+  $('lyrmeta').textContent=(S.source||{}).label||'';$('lyrcount').textContent=(S.lyrics||'').split(/\s+/).filter(w=>w&&!/^\[/.test(w)).length+' words · '+(S.lyrics||'').length+'/4800 characters';
+  $('lyrinfo').innerHTML=[S.fear?'<b>Drama:</b> '+esc(S.fear):'',S.mechanism_visual?'<b>Mechanism visual:</b> '+esc(S.mechanism_visual):'',S.dropped?'<b>Dropped:</b> '+esc(S.dropped):'',S.lyrics_model?'<span class=mute>by '+esc(S.lyrics_model)+'</span>':''].filter(Boolean).join('<br>');
+  $('rewmsg').innerHTML=j.kind=='lyrics'&&j.state=='running'&&S.lyrics?'Rewriting…':'';$('b-rew').disabled=j.kind=='lyrics'&&j.state=='running';
+  $('styles').innerHTML=(S.styles||[]).map((s,i)=>`<button class="r-a ${s.prompt==S.style?'on':''}" onclick="pickStyle(${i})"><b>${esc(s.name)}</b><span>${esc(s.prompt)}</span><span class="q">${esc(s.why||'')}</span></button>`).join('');
+  // character
+  const c=S.character||{},cj=S.character_job||{};
+  $('charimg').innerHTML=c.file?`<a href="${F(c.file)}" target="_blank"><img src="${F(c.file)}?v=${c.usd||0}" style="width:100%;border-radius:12px;aspect-ratio:9/16;object-fit:cover"></a>`:'<div class="mute" style="aspect-ratio:9/16;border-radius:12px;background:var(--line);display:grid;place-items:center">No character yet</div>';
+  $('charmsg').innerHTML=cj.state=='running'?'Making the character… '+Math.round(Date.now()/1000-cj.t)+'s':cj.state=='failed'?'<span class=bad>'+esc(cj.error)+'</span>':(c.file?'Remake it any time; it resets the frames.':'');
+  $('b-char').disabled=cj.state=='running';$('b-char').innerHTML=c.file?'<i class="ph ph-arrows-clockwise"></i> Remake the character':'<i class="ph ph-user-circle-plus"></i> Make the character';
+  // song
+  const sj=S.song_job||{},sg=S.song||{};
+  $('b-song').disabled=sj.state=='running';$('songmsg').innerHTML=sj.state=='running'?'Making the song, then timing every word and checking clarity (2-5 minutes)… '+Math.round(Date.now()/1000-sj.t)+'s':sj.state=='failed'?'<span class=bad>'+esc(sj.error)+'</span>':'';
+  $('b-song').innerHTML=sg.takes?'<i class="ph ph-arrows-clockwise"></i> Make 2 new takes':'<i class="ph ph-music-notes"></i> Make the song';
+  $('takes').innerHTML=(sg.takes||[]).map(t=>`<div class="ic" style="border:1px solid ${t.n==sg.pick?'#5b8cff':'var(--line)'};border-radius:12px;padding:10px">
+    <div class="bar"><b>Take ${t.n}</b><span class="mute">${t.duration?Math.round(t.duration)+'s':''}</span><span class="pill ${(t.clarity||0)>=85?'done':((t.clarity||0)<70?'failed':'')}">clarity ${t.clarity??'?'}%</span>
+    ${t.words?'<span class="mute">'+t.words.length+' words timed</span>':'<span class=bad>no word timing'+(t.timing_error?': '+esc(t.timing_error):'')+'</span>'}
+    <span style="margin-left:auto"></span>${t.n==sg.pick?'<span class="pill done">using this take</span>':`<button class="ghost small" onclick="pick(${t.n})">Use this take</button>`}</div>
+    <audio controls preload="none" src="${F(t.file)}" style="width:100%;margin-top:6px"></audio>
+    ${(t.unclear_lines||[]).length?'<div class="mute" style="margin-top:4px"><b>Hard to hear:</b> '+t.unclear_lines.map(esc).join(' · ')+'</div>':''}</div>`).join('');
+  $('c-sc').classList.toggle('hidden',!sg.takes);
+  drawScenes();
+  // render
+  const r=S.render||{};$('c-out').classList.toggle('hidden',!(S.scenes||[]).length);
+  $('b-ren').disabled=r.state=='rendering';$('renmsg').innerHTML=r.state=='rendering'?'Rendering: '+esc(r.step||'')+(r.of?' ('+(r.done||0)+'/'+r.of+')':''):r.state=='failed'?'<span class=bad>'+esc(r.error)+'</span>':'';
+  $('out').innerHTML=r.state=='done'?`<video controls src="${F(r.file)}?v=${r.updated||0}" style="width:min(360px,100%);border-radius:12px;background:#000"></video>
+    <div class="bar" style="margin-top:8px"><a href="${F(r.file)}?dl=1">Download the ad (${Math.round(r.seconds||0)}s)</a><a href="${F(r.zip)}?dl=1">Scenes zip (scene 1, scene 2…)</a></div>`:'';
+  if(busy())watch()}
+function drawScenes(){const sc=S.scenes||[],j=S.job||{};
+  $('b-sc').disabled=j.kind=='scenes'&&j.state=='running';$('b-sc').innerHTML=sc.length?'<i class="ph ph-arrows-clockwise"></i> Re-plan the scenes':'<i class="ph ph-film-strip"></i> Plan the scenes';
+  $('scmsg').innerHTML=j.kind=='scenes'&&j.state=='running'?'Timing every line to the song and writing the visuals… '+Math.round(Date.now()/1000-j.t)+'s':(j.kind=='scenes'&&j.state=='failed'?'<span class=bad>'+esc(j.error)+'</span>':(sc.length?sc.length+' shots · '+sc.filter(s=>s.kind=='sing').length+' lip-sync · '+sc.filter(s=>s.kind=='product').length+' real product · '+Math.round(S.total||0)+'s song':''));
+  const KL={anim:'acted shot',sing:'lip-sync',insert:'insert / macro',product:'real product'};
+  const ai=sc.filter(s=>s.kind!='product'),mode=S.clip_mode||'pro';
+  const nfS=ai.filter(s=>(S.frames[s.n]||{}).state!='done'),nf=nfS.length,imgs=nfS.reduce((a,s)=>a+(s.end&&s.kind!='sing'?2:1),0);
+  const ncS=ai.filter(s=>(S.clips[s.n]||{}).state!='done'&&(S.frames[s.n]||{}).file),nc=ncS.length;
+  const cusd=ncS.reduce((a,s)=>a+(s.kind=='sing'?(s.e-s.s+0.5)*(META.sing_est||0.12):Math.min(10,Math.max(3,Math.ceil(s.e-s.s+0.3)))*(mode=='std'?META.clip_est:(META.clip_est_pro||0.11))),0);
+  $('b-fr').classList.toggle('hidden',!sc.length||!nf);$('b-fr').innerHTML=`<i class="ph ph-image"></i> Make ${nf} storyboard frames (≈$${(imgs*META.img_est).toFixed(2)})`;
+  $('b-cl').classList.toggle('hidden',!sc.length||!nc);$('b-cl').innerHTML=`<i class="ph ph-video-camera"></i> Animate ${nc} shots (≈$${cusd.toFixed(2)})`;
+  $('cmode').value=mode;$('cmode').parentElement.classList.toggle('hidden',!sc.length);
+  $('scenes').innerHTML=sc.map(s=>{const fr=S.frames[s.n]||{},cl=S.clips[s.n]||{};
+    const media=s.kind=='product'?'<div class="mute" style="aspect-ratio:9/16;border-radius:8px;background:var(--line);display:grid;place-items:center;text-align:center;padding:8px">Real product footage<br>('+esc(s.surface||'spray')+')</div>'
+      :cl.file?`<video src="${F(cl.file)}" ${cl.lipsync?'':'muted'} loop playsinline controls preload="none" poster="${fr.file?F(fr.file):''}" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000"></video>`
+      :fr.file?`<div style="position:relative"><img src="${F(fr.file)}" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px">${fr.end_file?`<img src="${F(fr.end_file)}" title="last frame" style="position:absolute;right:6px;bottom:6px;width:34%;border:2px solid #fff;border-radius:6px">`:''}<span class=pill style="position:absolute;left:6px;top:6px">storyboard only</span></div>`
+      :`<div class="mute" style="aspect-ratio:9/16;border-radius:8px;background:var(--line);display:grid;place-items:center">${fr.state=='generating'||fr.state=='queued'?'Making frame…':fr.state=='failed'?'<span class=bad>'+esc(fr.error)+'</span>':'No frame yet'}</div>`;
+    const st=cl.state=='generating'||cl.state=='queued'?'<span class=pill>animating…</span>':cl.state=='failed'?'<span class="pill failed" title="'+esc(cl.error)+'">clip failed</span>':cl.file?'<span class="pill done">animated</span>':'';
+    return `<div class="ic" style="border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px">
+      <div class="bar"><b>${s.n}</b><span class="mute">${s.s.toFixed(1)}-${s.e.toFixed(1)}s</span>${st}<span style="margin-left:auto"></span>
+      <select style="width:auto;padding:2px 4px;font-size:14px" onchange="setKind(${s.n},this.value)">${Object.keys(KL).map(k=>`<option value="${k}" ${s.kind==k?'selected':''}>${KL[k]}</option>`).join('')}</select></div>
+      ${media}<div style="font-size:15px"><i>${esc(s.lyric)}</i>${s.location?` <span class=mute>· ${esc(s.location)}</span>`:''}</div>
+      ${s.kind!='product'?`<label class=mute style="font-size:13px">First frame</label><textarea style="min-height:70px;font-size:14px" onchange="setScene(${s.n},'image',this.value)">${esc(s.image)}</textarea>
+      <label class=mute style="font-size:13px">Animation (camera + acting)</label><textarea style="min-height:54px;font-size:14px" onchange="setScene(${s.n},'motion',this.value)">${esc(s.motion||'')}</textarea>
+      ${s.kind!='sing'?`<label class=mute style="font-size:13px">Last frame (optional)</label><textarea style="min-height:36px;font-size:14px" onchange="setScene(${s.n},'end',this.value)">${esc(s.end||'')}</textarea>`:''}
+      <div class="bar"><button class="ghost small" onclick="redo('frames',${s.n})">Redo frame</button>${fr.file?`<button class="ghost small" onclick="redo('clips',${s.n})">${cl.file?'Re-animate':'Animate'}</button>`:''}</div>`:''}</div>`}).join('')}
+async function setMode(v){S=await api(`/api/songad/${S.id}/save`,{clip_mode:v});draw(false)}
+function autosave(){EDIT++;$('lyrstat').textContent='Saving…';clearTimeout(SAVE_T);SAVE_T=setTimeout(async()=>{try{const d=await api(`/api/songad/${S.id}/save`,{lyrics:$('lyrics').value,style:$('style').value,title:$('title').value,vocal:$('vocal').value,character_desc:$('cdesc').value});S=d;$('lyrstat').textContent='Saved.';draw(false)}catch(e){$('lyrstat').textContent='Not saved: '+e}},900)}
+window.addEventListener('beforeunload',()=>{if(S&&SAVE_T)navigator.sendBeacon&&fetch(`/api/songad/${S.id}/save`,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({lyrics:$('lyrics').value,style:$('style').value,title:$('title').value,vocal:$('vocal').value,character_desc:$('cdesc').value})})});
+function pickStyle(i){$('style').value=S.styles[i].prompt;autosave()}
+async function rewrite(){$('b-rew').disabled=true;try{S=await api(`/api/songad/${S.id}/lyrics`,{notes:$('notes').value});draw(false);watch()}catch(e){$('rewmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-rew').disabled=false}}
+async function upRef(inp){const f=inp.files[0];if(!f)return;const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
+  try{S=await api(`/api/songad/${S.id}/character_ref`,{image_b64:b64});$('charmsg').textContent='Reference saved. It is used when you make the character.'}catch(e){$('charmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function makeChar(){$('b-char').disabled=true;try{S=await api(`/api/songad/${S.id}/character`,{desc:$('cdesc').value});draw(false);watch()}catch(e){$('charmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-char').disabled=false}}
+async function makeSong(){clearTimeout(SAVE_T);await api(`/api/songad/${S.id}/save`,{lyrics:$('lyrics').value,style:$('style').value,title:$('title').value,vocal:$('vocal').value,character_desc:$('cdesc').value});
+  $('b-song').disabled=true;try{S=await api(`/api/songad/${S.id}/song`,{});draw(false);watch()}catch(e){$('songmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-song').disabled=false}}
+async function pick(n){S=await api(`/api/songad/${S.id}/pick`,{take:n});draw(false)}
+async function planScenes(){$('b-sc').disabled=true;try{S=await api(`/api/songad/${S.id}/scenes`,{});draw(false);watch()}catch(e){$('scmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-sc').disabled=false}}
+async function runAll(what,only){try{const q=await api(`/api/songad/${S.id}/quote`,{what,only});S=await api(`/api/songad/${S.id}/${what}`,{approved_usd:q.usd,only});draw(false);watch()}catch(e){$('scmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+function redo(what,n){runAll(what,[n])}
+async function setScene(n,k,v){const sc=S.scenes.find(s=>s.n==n);sc[k]=v;S=await api(`/api/songad/${S.id}/save`,{scenes:[{n,[k]:v}]})}
+async function setKind(n,v){await setScene(n,'kind',v);draw(false)}
+async function render(){$('b-ren').disabled=true;try{S=await api(`/api/songad/${S.id}/render`,{});draw(false);watch()}catch(e){$('renmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-ren').disabled=false}}
+boot();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/concept.js?v=3"></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body></html>

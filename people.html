@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani People</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#2f7bf6;--bad:#b3261e;--warn:#9a4b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:13px}
+.mute{color:var(--mute);font-size:13px}.bad{color:var(--bad)}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button,html[data-theme=dark] .seg button{border-radius:0;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border:0!important;font-weight:500;padding:7px 13px}
+.seg button.on,html[data-theme=dark] .seg button.on{background:#7b93f5!important;color:#fff!important}
+.seg button:not(.on):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<style>
+.pl{display:grid;gap:0}.p{display:grid;grid-template-columns:minmax(120px,1fr) minmax(200px,1.6fr) 150px 90px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.p:first-child{border-top:0}.p .nm b{display:block}.p .nm span{font-size:12px;color:var(--mute)}.p input,.p select{padding:7px 9px}
+.p.off .nm,.p.off input,.p.off select{opacity:.5}
+@media(max-width:760px){.p{grid-template-columns:1fr 1fr}.p .nm{grid-column:1/-1}}
+.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}.steps code{font-family:'Geist Mono',monospace;font-size:12.5px;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:2px 6px;border-radius:6px;user-select:all}
+.ok{color:#1a7f37}.g3{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}@media(max-width:760px){.g3{grid-template-columns:1fr}}
+.rl{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+
+<main>
+<section class="card" id="gcard">
+  <div class="bar"><h2 style="margin:0">Sign in with Google</h2><span id="gstate" class="mute"></span></div>
+  <div id="gsetup">
+    <p class="mute" style="margin:6px 0 0">One-time setup in Google Cloud (about 5 minutes). After that, everyone on the list below signs in with their Google account and the team passcode turns off.</p>
+    <ol class="steps">
+      <li>Open <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Google Cloud, Clients</a> (any project; create one called "Celani Studio" if asked).</li>
+      <li>If it asks for the consent screen first: App name "Celani Studio", your email as support and contact, Audience <b>External</b>. Then under Audience, press <b>Publish app</b> so it works for every email on your list (only name, email and photo are asked for, so Google does not need to review it).</li>
+      <li>Create client: type <b>Web application</b>, name "Celani Studio".</li>
+      <li>Authorized JavaScript origin: <code id="orig"></code></li>
+      <li>Authorized redirect URI: <code id="ruri"></code></li>
+      <li>Press Create, then paste the Client ID and Client secret here.</li>
+    </ol>
+  </div>
+  <div class="g3" style="margin-top:12px"><div><label>Client ID</label><input id="cid" placeholder="….apps.googleusercontent.com" autocomplete="off"></div>
+    <div><label>Client secret</label><input id="csec" type="password" placeholder="GOCSPX-…" autocomplete="off"></div>
+    <button id="gsave">Save</button></div>
+  <p class="mute" id="gmsg" style="margin:8px 0 0"></p>
+</section>
+<section class="card">
+  <div class="bar"><h2 style="margin:0">People</h2><span class="mute">Their Google email is how they sign in.</span></div>
+  <div class="pl" id="pl" style="margin-top:6px"></div>
+  <p class="rl" id="roles"></p>
+</section>
+<section class="card">
+  <h2>Add someone</h2>
+  <div class="g3"><div><label>Name</label><input id="nn" placeholder="e.g. Shayan"></div><div><label>Google email</label><input id="ne" type="email" placeholder="name@gmail.com"></div>
+    <div><label>Role</label><select id="nr"><option value="creator">Creator</option><option value="owner">Owner</option></select></div></div>
+  <div class="bar" style="margin-top:12px"><button id="add">Add</button><span class="mute" id="amsg"></span></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(u,b){const r=await fetch(u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||r.status);return j}
+let S=null;
+async function load(){S=await api('/api/people');draw()}
+function ago(t){if(!t)return'never signed in';const s=Date.now()/1000-t;return 'signed in '+(s<3600?'just now':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago')}
+function draw(){const g=S.google,on=!!(g.client_id&&g.has_secret);
+  $('orig').textContent=g.origin;$('ruri').textContent=g.redirect_uri;$('gsetup').classList.toggle('hidden',on);
+  $('cid').value=g.client_id||'';$('csec').placeholder=g.has_secret?'saved (paste a new one to replace)':'GOCSPX-…';
+  $('gstate').innerHTML=on?'<span class="ok">On.</span> '+(S.passcode_on?'The team passcode still works until the first Google sign-in.':'The team passcode is off.'):'Not set up yet.';
+  $('pl').innerHTML=S.people.map(p=>`<div class="p${p.disabled?' off':''}" data-id="${esc(p.id)}">
+    <div class="nm"><b>${esc(p.name)}${p.id===S.me?' <span>(you)</span>':''}</b><span>${esc(ago(p.last_login))}</span></div>
+    <input value="${esc(p.email)}" placeholder="Google email" data-f="email">
+    <select data-f="role"><option value="owner"${p.role=='owner'?' selected':''}>Owner</option><option value="creator"${p.role=='creator'?' selected':''}>Creator</option></select>
+    <button class="ghost small" data-f="disabled">${p.disabled?'Turn on':'Turn off'}</button></div>`).join('');
+  $('roles').textContent=Object.values(S.roles).join('. ')+'.'}
+$('pl').addEventListener('change',async e=>{const f=e.target.dataset.f,row=e.target.closest('.p');if(!f||f==='disabled')return;
+  try{await api('/api/people',{id:row.dataset.id,[f]:e.target.value});await load()}catch(x){alert(x.message);await load()}});
+$('pl').addEventListener('click',async e=>{if(e.target.dataset.f!=='disabled')return;const row=e.target.closest('.p'),p=S.people.find(x=>x.id===row.dataset.id);
+  try{await api('/api/people',{id:p.id,disabled:!p.disabled});await load()}catch(x){alert(x.message)}});
+$('gsave').onclick=async()=>{$('gmsg').textContent='Saving…';try{await api('/api/google/config',{client_id:$('cid').value,client_secret:$('csec').value});$('csec').value='';
+  $('gmsg').innerHTML='Saved. Sign out and press <b>Sign in with Google</b> to test it.';await load()}catch(x){$('gmsg').innerHTML='<span class=bad>'+esc(x.message)+'</span>'}};
+$('add').onclick=async()=>{$('amsg').textContent='';try{await api('/api/people',{name:$('nn').value,email:$('ne').value,role:$('nr').value});$('nn').value=$('ne').value='';$('amsg').textContent='Added. They can sign in with Google now.';await load()}catch(x){$('amsg').innerHTML='<span class=bad>'+esc(x.message)+'</span>'}};
+load().catch(e=>$('pl').innerHTML='<p class=bad>'+esc(e.message)+'</p>');
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body>
+</html>

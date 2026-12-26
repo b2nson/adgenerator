@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Presell Pages</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}
+.h{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;cursor:pointer;background:var(--card)}
+.h.on{border-color:#5b8cff;box-shadow:0 0 0 2px #5b8cff}.h b{font-size:16px;line-height:1.3}.h .sc{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:0 7px;justify-self:start}
+.sec{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}.sec .lbl{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.sec textarea.tx{min-height:120px;overflow:hidden;resize:none;font-size:15px;line-height:1.55}.sec input.sh{font-weight:600}
+.slot{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start}.slot img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--line)}
+.slot textarea{min-height:52px;font-size:14px}.rev{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+.PASS{color:var(--acc)}.WEAK{color:var(--warn)}.FAIL{color:var(--bad)}
+iframe{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pw{display:grid;grid-template-columns:1fr 390px;gap:12px}@media(max-width:900px){.pw{grid-template-columns:1fr}}
+/* 11-12 Benson: "it hurts my eyes. text boxes are small asf ... i wont be able to efficiently read this" -> readable editor */
+body main,body .hero{max-width:1560px!important}
+body{font-size:16px}h2{font-size:20px!important}label{font-size:14px!important;color:var(--mute)}
+input,select{font-size:15px;padding:10px 12px}textarea{font-size:16px;line-height:1.6;padding:12px 14px}
+#ad_text{min-height:220px}.mute{font-size:14px}
+.hl{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
+.h{padding:18px 20px;gap:10px}.h b{font-size:21px;line-height:1.3}.h .hs{font-size:15px;line-height:1.55;opacity:.85}
+.h details{font-size:15px;color:var(--mute)}.h details summary{cursor:pointer}
+#h-head{font-size:22px;font-weight:700;line-height:1.35}#h-sub{font-size:17px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;align-items:start}
+.pvp{position:sticky;top:84px;display:grid;gap:8px}.pvp iframe{width:100%;height:calc(100vh - 170px);min-height:560px;border-radius:22px;border:8px solid #111;background:#fff}
+.pvp.desk{position:fixed;inset:24px;z-index:80;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 20px 80px #0008}
+.pvp.desk iframe{height:calc(100vh - 120px);border:1px solid var(--line);border-radius:10px}
+@media(max-width:1250px){.ed{grid-template-columns:1fr}.pvp{position:static}.pvp iframe{max-width:420px;justify-self:center;height:760px}}
+.sec{border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:0 0 18px;background:var(--card);gap:12px}
+.sec .lbl{font-size:15px;font-weight:600}
+.sec input.sh{font-size:23px;font-weight:700;line-height:1.3;border:0;background:transparent;padding:4px 0;border-bottom:1px dashed var(--line);border-radius:0}
+.sec textarea.tx{font-size:18px;line-height:1.75;border:0;background:transparent;padding:4px 0;min-height:160px;max-width:72ch}
+.sec textarea.tx:focus,.sec input.sh:focus{outline:2px solid #5b8cff55;outline-offset:6px;border-radius:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.tools input{width:min(380px,100%);font-size:14px;padding:8px 10px}
+.slot{grid-template-columns:260px 1fr;gap:16px}.slot img,.slot video{width:260px!important;border-radius:10px}
+.slot textarea{font-size:14px;min-height:90px}.slot .mute{width:260px}
+.pill{display:inline-block;font-size:14px;font-weight:600;border-radius:99px;padding:2px 10px;background:#5b8cff22;color:#5b8cff}
+@media(max-width:700px){.slot{grid-template-columns:1fr}.slot img,.slot video,.slot .mute{width:100%!important}.sec{padding:16px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/advertorial"><i class="ph ph-article"></i>Advertorial</a><a href="/listicle"><i class="ph ph-list-numbers"></i>Listicle</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow" id="eyebrow">Advertorial</p><h1 id="htitle">Presell pages</h1><p class="sub" id="hsub"></p></section>
+<main>
+<section class="card" id="c-start">
+  <h2 id="setup-h">1. Setup</h2>
+  <div style="margin-bottom:10px"><label>Start from a finished native ad (the page picks up where it ends)</label>
+    <div class="bar"><select id="natpick" style="flex:1" onchange="pickNative(this.value)"><option value="">Loading native ads…</option></select><span class="mute" id="natmsg"></span></div></div>
+  <div class="row">
+    <div><label>Design</label><select id="design"></select></div>
+    <div style="display:none"><label>Research avatar</label><select id="avatar"><option value="">Loading…</option></select></div>
+    <div><label>Style</label><select id="style"></select></div>
+    <div style="display:none"><label>Awareness</label><select id="awareness"><option value="unaware">Unaware (of the cause)</option><option value="problem" selected>Problem aware</option><option value="solution">Solution aware</option><option value="product">Product aware</option></select></div>
+    <div><label>Length (words)</label><select id="words"></select></div>
+    <div id="itemsw"><label>Items</label><select id="items"><option>5</option><option selected>7</option><option>9</option><option>11</option></select></div>
+    <div><label>Writer</label><select id="model"><option value="auto">Claude Opus 5.5 (Gemini backup)</option><option value="gemini">Gemini only</option></select></div>
+  </div>
+  <div style="display:none"><label>Brief (filled from the concept; the page stays inside it)</label><textarea id="focus" rows="4"></textarea></div>
+  <label>The ad that sends traffic here. Upload it (png/jpg image, mp4 video, or a .txt of the copy) or paste its headline and primary text. The page headline carries its core concept, never copies it.</label>
+  <div class="bar" style="margin-bottom:6px"><select id="adkind" style="width:auto"><option value="static">Static image ad</option><option value="video">Video ad</option><option value="native">Native ad (screenshot)</option></select>
+    <label class="ghost" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:10px"><i class="ph ph-upload-simple"></i> Upload the ad<input type="file" id="adfile" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,.txt,.md,text/plain" style="display:none" onchange="readAd(this.files[0])"></label>
+    <span class="mute" id="admsg"></span></div>
+  <textarea id="ad_text" rows="4" placeholder="e.g. AD HEADLINE: My daughter wouldn't sit on my couch. + native image of a couch cushion cut open"></textarea>
+  <details style="margin-top:8px"><summary class="mute" style="cursor:pointer">Offer facts, product page, masthead (check the prices are current)</summary>
+    <label>Offer facts (the close uses exactly these, nothing invented)</label><textarea id="offer" rows="3"></textarea>
+    <div class="row"><div><label>Product page link</label><input id="pdp"></div><div><label>Masthead (top bar)</label><input id="masthead" placeholder="Home &amp; Health Report"></div><div><label>Category label</label><input id="category" placeholder="Home"></div></div></details>
+  <div class="bar" style="margin-top:12px"><button id="b-new" onclick="startNew()"><i class="ph ph-lightning"></i> Write 8 headlines</button>
+    <button class="ghost" onclick="resetAll()"><i class="ph ph-arrow-counter-clockwise"></i> Start over</button><span class="mute" id="smsg"></span>
+    <span style="margin-left:auto"></span><select id="past" style="width:auto;max-width:360px" onchange="if(this.value)openS(this.value)"><option value="">Earlier pages</option></select></div>
+</section>
+
+<section class="card hidden" id="c-head">
+  <h2>2. Headline ecosystem</h2>
+  <p class="mute" style="margin-top:0">Headline + subheadline + hero image work as one. Its only job: make her read the next line, and continue the ad she clicked. Pick one, edit it, then write the page.</p>
+  <div class="hl" id="hl"></div>
+  <div class="row" style="margin-top:12px"><div style="grid-column:span 2"><label>Headline</label><textarea id="h-head" rows="2" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea></div><div style="grid-column:span 2"><label>Subheadline</label><textarea id="h-sub" rows="2" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea></div></div>
+  <div class="row"><div style="grid-column:span 2"><label>Hero image idea</label><input id="h-hero"></div><div style="grid-column:span 2"><label>Byline</label><input id="h-by"></div></div>
+  <div class="bar" style="margin-top:12px"><button id="b-write" onclick="writePage()"><i class="ph ph-pen-nib"></i> Write the page</button><button class="ghost" id="b-more" onclick="moreHeads()">New headlines</button><span class="mute" id="hmsg"></span></div>
+</section>
+
+<section class="card hidden" id="c-page">
+  <h2>3. The page <span class="mute" id="pinfo"></span></h2>
+  <p class="mute" style="margin-top:0">Every section is editable (saves as you type). "Rewrite" takes a note. Images: one idea per slot, generate when you like it (≈$0.09 each).</p>
+  <label style="margin-top:0">Button text (separate options with |, they rotate down the page)</label><input id="cta" oninput="dirty()">
+  <div class="ed"><div><div id="secs"></div>
+  <div class="bar" style="margin-top:8px"><select id="hist" style="width:auto" onchange="if(this.value!=='')restore(+this.value)"><option value="">Earlier versions</option></select><span class="mute" id="pmsg"></span></div></div>
+  <div class="pvp" id="pvp"><div class="bar"><b>Live preview</b><span style="margin-left:auto"></span><button class="ghost small" id="pvsz" onclick="pvSize()"><i class="ph ph-desktop"></i> Desktop</button><button class="ghost small" onclick="refreshPreview()"><i class="ph ph-arrows-clockwise"></i> Refresh</button></div>
+    <iframe id="pv-m" title="Preview"></iframe><div class="mute">Updates a few seconds after you stop typing.</div></div></div>
+</section>
+
+<section class="card hidden" id="c-check">
+  <h2>4. Sanity check</h2>
+  <p class="mute" style="margin-top:0">Zakaria's final check before it ships: one reader, the tired-reader test, congruence with the ad, the emotional shift, cost of waiting, System 1, Self-Determination, COM-B, the villain, future pacing, root cause, mechanism, the reveal, the close. If one answer is no, don't ship.</p>
+  <div class="bar"><button id="b-check" onclick="runCheck()"><i class="ph ph-check-circle"></i> Run the check</button><button class="ghost hidden" id="b-fix" onclick="fixAll()"><i class="ph ph-wrench"></i> Fix the flagged sections</button><span class="mute" id="cmsg"></span></div>
+  <div id="chk" style="margin-top:10px"></div>
+</section>
+
+<section class="card hidden" id="c-out">
+  <h2>5. Export</h2>
+  <p class="mute" style="margin-top:0">One self-contained block: paste it into a GemPages Custom Code element or a Shopify Custom HTML section. Every button links to the product page above. Images load from this app; for production, upload them to Shopify Files and swap the links.</p>
+  <div class="bar"><button onclick="refreshPreview()"><i class="ph ph-eye"></i> Refresh preview</button><a id="dl-html" href="#"><button class="ghost"><i class="ph ph-download-simple"></i> Download HTML</button></a><a id="dl-md" href="#"><button class="ghost"><i class="ph ph-file-text"></i> Copy as text (.md)</button></a></div>
+  <details style="margin-top:12px"><summary class="mute" style="cursor:pointer">Claims that need proof (for legal)</summary><div id="subst" class="mute" style="margin-top:8px"></div></details>
+</section>
+<section class="card hidden" id="c-pub">
+  <h2>6. Publish to Shopify</h2>
+  <p class="mute" style="margin-top:0">Done the /shopify-listicle-builder way: images and loops go to Shopify Files, the page goes onto the unpublished "Listicle Build — Celani" theme (a copy of your live theme; the live theme is never touched), and the page is created. You preview it, then publish that theme when you're happy. Buttons go to the product page. Clarity tracks it automatically.</p>
+  <div class="bar"><button id="b-pub" onclick="publish()"><i class="ph ph-storefront"></i> Publish to Shopify</button><span class="mute" id="pubmsg"></span></div>
+  <div id="publog" class="mute" style="margin-top:8px;font-size:15px"></div><div id="pubout"></div>
+</section>
+</main>
+<script>
+async function readAd(f){if(!f)return;const txt=/\.(txt|md)$/i.test(f.name)||f.type.startsWith('text/'),ct=txt?'text/plain':f.type||'application/octet-stream';
+  if(ct.startsWith('video'))$('adkind').value='video';else if(txt&&$('adkind').value=='static')$('adkind').value='native';   // 11-11: pick the kind from the file
+  $('admsg').textContent='Reading the ad'+(ct.startsWith('video')?' (a video takes about a minute)':'')+'…';
+  try{const r=await fetch('/api/pre/read_ad?kind='+$('adkind').value,{method:'PUT',headers:{'content-type':ct},body:f});
+    if(!r.ok){let t=await r.text();try{t=JSON.parse(t).detail||t}catch(e){}throw new Error(t)}
+    const d=await r.json();$('ad_text').value=d.text;$('admsg').textContent='Got it: "'+(d.read.headline||'').slice(0,80)+'"';$('adfile').value=''}
+  catch(e){$('admsg').textContent='Could not read it: '+e.message}}
+
+const KIND=location.pathname.startsWith('/listicle')?'listicle':'advertorial';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Try again in a few seconds.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+let S=null,META=null,HSEL=-1;
+const COPY={advertorial:{eyebrow:'Advertorial',title:'Presell that <span class="grad">sells before the pitch.</span>',sub:'Zakaria\'s advertorial blueprint: headline ecosystem, lead, background story, root cause, the cost of waiting, unique mechanism, product build-up, the reveal and a close she\'d be crazy to pass on. Real reviews only.',words:[1800,2600,3400],btn:'Write 8 headlines'},
+  listicle:{eyebrow:'Listicle',title:'Persuasion <span class="grad">in disguise.</span>',sub:'Casual numbered listicles that read like editorial and quietly outsell the hard pitch. Built from the concept, her real words and Zakaria\'s listicle lesson.',words:[900,1500,2200],btn:'Write 8 list headlines'}};
+function fields(){return {kind:KIND,design:$('design').value,native_id:$('natpick').value,avatar:$('avatar').value,focus:$('focus').value,concept_id:($('cc-pick')||{}).value||'',style:$('style').value,awareness:$('awareness').value,
+  words:+$('words').value,items:+$('items').value,model:$('model').value,ad_text:$('ad_text').value,offer:$('offer').value,pdp:$('pdp').value,masthead:$('masthead').value,category:$('category').value}}
+async function boot(){const c=COPY[KIND];$('eyebrow').textContent=c.eyebrow;$('htitle').innerHTML=c.title;$('hsub').textContent=c.sub;document.title='Celani '+c.eyebrow;
+  $('b-new').innerHTML='<i class="ph ph-lightning"></i> '+c.btn;$('itemsw').classList.toggle('hidden',KIND!=='listicle');
+  $('words').innerHTML=c.words.map((w,i)=>`<option value="${w}" ${i==1?'selected':''}>~${w.toLocaleString()} words</option>`).join('');
+  try{const m=await api('/api/sg/meta');$('avatar').innerHTML=m.avatars.map(a=>`<option value="${a.id}">${esc(a.name)} · ${a.lines} research lines</option>`).join('')}catch(e){$('avatar').innerHTML='<option value="">Research map unavailable</option>'}
+  META=await api('/api/pre/meta');$('style').innerHTML=Object.entries(META.styles[KIND]).map(([k,v])=>`<option value="${k}" title="${esc(v)}">${esc(v.split(':')[0])}</option>`).join('');
+  $('design').innerHTML=Object.entries(META.designs).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');$('design').value=KIND=='listicle'?'hacks':'insider';
+  api('/api/pre/natives').then(l=>{$('natpick').innerHTML='<option value="">Pick a native ad from the Native tab (recommended)</option>'+l.map(x=>`<option value="${x.id}">${esc(x.title.slice(0,90))}${x.words?' · '+x.words+' words':''}${x.framework?' · '+esc(x.framework):''}</option>`).join('')}).catch(()=>{$('natpick').innerHTML='<option value="">No native ads found</option>'});
+  $('offer').value=META.offer;$('pdp').value=META.pdp;listPast();if(location.hash.length>1)openS(location.hash.slice(1))}
+async function pickNative(id){if(!id)return;$('natmsg').textContent='Loading…';try{const n=await api('/api/pre/natives/'+id);
+  $('ad_text').value=n.ad_text;$('adkind').value='native';if(n.avatar)$('avatar').value=n.avatar;if(n.focus)$('focus').value=n.focus;
+  if(n.concept_id&&$('cc-pick')){$('cc-pick').value=n.concept_id}$('style').value='handoff';$('awareness').value='product';
+  $('natmsg').textContent='Loaded. The page will pick up where this native ends.'}catch(e){$('natmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function listPast(){const l=await api('/api/pre?kind='+KIND);$('past').innerHTML='<option value="">Earlier '+KIND+'s</option>'+l.map(x=>`<option value="${x.id}">${esc(x.title)}${x.words?' · '+x.words+' words':''}</option>`).join('')}
+async function openS(id){S=await api('/api/pre/'+id);location.hash=id;draw();if(S.job&&S.job.state=='running')poll()}
+function resetAll(){S=null;HSEL=-1;location.hash='';['c-head','c-page','c-check','c-out'].forEach(i=>$(i).classList.add('hidden'));$('smsg').textContent='';$('b-new').disabled=false}
+const JOB={headlines:['b-new','smsg','Writing 8 headline ecosystems'],write:['b-write','hmsg','Writing the whole page (1-4 minutes)'],rewrite:['b-write','pmsg','Rewriting the section'],
+  check:['b-check','cmsg','Running the sanity check'],publish:['b-pub','pubmsg','Publishing to Shopify'],fixall:['b-fix','cmsg','Fixing the flagged sections one by one']};
+let POLL=false;
+async function poll(){if(POLL||!S)return;POLL=true;const sid=S.id;try{for(;;){const j=S.job;if(!j)break;const [btn,msg,label]=JOB[j.kind]||[];if(!btn)break;
+  if(j.state=='failed'){$(msg).innerHTML='<span class=bad>Failed: '+esc(j.error)+'</span>';$(btn).disabled=false;break}
+  $(btn).disabled=true;$(msg).textContent=label+'… '+Math.round(Date.now()/1000-j.t)+'s (safe to refresh)';
+  await new Promise(r=>setTimeout(r,4000));let d;try{d=await api('/api/pre/'+sid)}catch(e){continue}if(!S||S.id!==sid)break;S=d;
+  if(!S.job){$(btn).disabled=false;$(msg).textContent='';draw();if(j.kind=='write')refreshPreview();if(j.kind=='headlines')listPast();break}}}finally{POLL=false}}
+async function startNew(){if(!$('avatar').value||!$('focus').value.trim()){$('smsg').textContent='Pick a concept above first (or ✍️ Manual Brief).';return}
+  $('b-new').disabled=true;try{S=await api('/api/pre/new',fields());location.hash=S.id;HSEL=-1;poll()}catch(e){$('smsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-new').disabled=false}}
+async function moreHeads(){await api(`/api/pre/${S.id}/setup`,fields());S=await api(`/api/pre/${S.id}/headlines`,{});poll()}
+function pickH(i){HSEL=i;const h=S.headlines.list[i];$('h-head').value=h.headline;$('h-sub').value=h.sub||'';$('h-hero').value=h.hero||'';$('h-by').value=h.byline||'';
+  document.querySelectorAll('.h').forEach((e,j)=>e.classList.toggle('on',j==i))}
+function curH(){return {headline:$('h-head').value.trim(),sub:$('h-sub').value.trim(),hero:$('h-hero').value.trim(),byline:$('h-by').value.trim()}}
+async function writePage(){const h=curH();if(!h.headline){$('hmsg').textContent='Pick or write a headline first.';return}
+  $('b-write').disabled=true;try{S=await api(`/api/pre/${S.id}/write`,Object.assign(fields(),{headline:h}));poll()}catch(e){$('hmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-write').disabled=false}}
+function draw(){if(!S)return;
+  for(const k of ['design','avatar','focus','style','awareness','ad_text','offer','pdp','masthead','category'])if(S[k]!=null&&$(k))$(k).value=S[k];
+  if(S.words)$('words').value=S.words;if(S.items)$('items').value=S.items;
+  const hs=(S.headlines||{}).list||[];$('c-head').classList.toggle('hidden',!hs.length&&!S.headline);
+  $('hl').innerHTML=hs.map((h,i)=>`<div class="h ${i==HSEL?'on':''}" onclick="pickH(${i})"><span class="sc">${h.emotion?'emotion '+esc(h.emotion)+'/10 · ':''}${h.match?'ad match '+esc(h.match)+'/10':esc(h.score)+'/10'}</span><b>${esc(h.headline)}</b><div class="hs">${esc(h.sub)}</div><details onclick="event.stopPropagation()"><summary>Why it works, hero image, byline</summary><p><i>${esc(h.why)}</i></p><p><i class="ph ph-image"></i> ${esc(h.hero)}</p><p>${esc(h.byline)}</p></details></div>`).join('');
+  if(S.headline&&!$('h-head').value){$('h-head').value=S.headline.headline||'';$('h-sub').value=S.headline.sub||'';$('h-hero').value=S.headline.hero||'';$('h-by').value=S.headline.byline||''}
+  ['h-head','h-sub'].forEach(i=>{const t=$(i);t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'});
+  const p=S.page;['c-page','c-check','c-out','c-pub'].forEach(i=>$(i).classList.toggle('hidden',!p));if(!p)return;drawPub();
+  if(!META.shopify)$('pubmsg').innerHTML='Needs the Shopify Admin API token in <a href="/#settings">Settings</a> first.';
+  $('pinfo').textContent=`· ${p.words} words · written by ${p.model||'?'}`;
+  const imgs=Object.entries(S.images||{});const slotImg=s=>{const u=imgs.filter(([k,v])=>v.slot==s);return u.find(([k,v])=>v.use)||u[u.length-1]};
+  const slot=(s,idea)=>{const im=slotImg(s);const v=im&&im[1];
+    if(!v&&!(idea||'').trim())return `<details class="addimg"><summary class="mute" style="cursor:pointer"><i class="ph ph-image"></i> Add an image here</summary><div style="margin-top:8px"><textarea id="img-${s}" placeholder="Describe the photo (raw, real-looking, no brand logos)"></textarea><div class="bar" style="margin-top:6px"><button class="ghost small" onclick="genImg('${s}')"><i class="ph ph-image"></i> Generate (≈$${META.img_est})</button></div></div></details>`;
+    const pic=v?(v.state=='done'?`<div><img src="/api/pre/${S.id}/file/${v.file}" style="${v.use===false?'opacity:.35':''}">${v.use===false?`<div class=mute>Not on the page. <a href="#" onclick="useImg('${im[0]}');return false">Put it back</a></div>`:''}</div>`:`<div class="mute">${v.state=='failed'?'<span class=bad>'+esc(v.error)+'</span>':'Generating…'}</div>`):'<div class=mute style="width:120px">No image</div>';
+    const k=im&&im[0];
+    const lp=v&&v.state=='done'?(v.loop?`<video src="/api/pre/${S.id}/file/${v.loop}" autoplay muted loop playsinline style="width:120px;border-radius:8px"></video><button class="ghost small" onclick="noLoop('${k}')">Use the still image</button>`:
+      v.loop_state=='making'?'<span class=mute>Making the loop (2-4 min)…</span>':`<input id="mo-${s}" placeholder="Motion (e.g. the mist slowly sinks into the cushion)" style="width:min(300px,50vw);padding:4px 8px;font-size:15px"><button class="ghost small" onclick="mkLoop('${k}','${s}')"><i class="ph ph-film-strip"></i> Make it move (≈$${META.loop_usd})</button>${v.loop_state=='failed'?'<span class=bad>'+esc(v.loop_error)+'</span>':''}`):'';
+    return `<div class="slot">${pic}<div><textarea id="img-${s}" placeholder="Image idea for this spot (leave empty for none)">${esc(v?v.prompt:idea||'')}</textarea><div class="bar" style="margin-top:4px"><button class="ghost small" onclick="genImg('${s}')"><i class="ph ph-image"></i> Generate (≈$${META.img_est})</button>${v&&v.use!==false?`<button class="ghost small" onclick="dropImg('${k}')"><i class="ph ph-trash"></i> Remove from page</button>`:''}${lp}</div></div></div>`};
+  const revs=(p.review_ids||[]).join(', ');
+  $('cta').value=(p.cta_labels||[]).join(' | ');
+  const NAMES={intro:'Intro',proof:'Real reviews',offer:'The offer',guarantee:'Guarantee',close:'Close',faq:'FAQ',lead:'Lead',story:'Story'};
+  const JOBN={A:'desire',B:'vivid detail',C:'how she uses it',D:'proof',E:'mechanism',F:'removes a limit',G:'identity'};
+  const noImg=k=>k=='faq'||k=='guarantee'||k=='close'||k=='value'||k=='compare'||(k=='offer'&&$('design').value!='insider');
+  $('secs').innerHTML=`<div class="sec"><div class="lbl">Hero image</div>${slot('hero',(S.headline||{}).hero)}</div>`+p.sections.map((s,i)=>{const it=/^item(\d+)/.exec(s.key);
+    return `<div class="sec"><div class="bar"><span class="lbl">${it?'Reason '+it[1]:esc(NAMES[s.key]||s.key)}</span>${s.job?'<span class="pill">Job '+esc(s.job)+(JOBN[s.job]?': '+JOBN[s.job]:'')+'</span>':''}</div>
+    ${s.key=='intro'||s.key=='lead'||s.key=='story'?'':`<input class="sh" id="sh-${s.key}" value="${esc(s.subhead||'')}" oninput="dirty()" placeholder="Subhead">`}
+    <textarea class="tx" id="tx-${s.key}" oninput="dirty()">${esc(s.text)}</textarea>
+    ${s.key=='proof'?`<div class="mute">Real reviews shown here word for word (ids from the review file): <input id="revids" value="${esc(revs)}" style="width:140px;padding:3px 6px" oninput="dirty()"></div>`:''}
+    ${noImg(s.key)?'':slot(s.key,s.image)}
+    <div class="tools"><input id="note-${s.key}" placeholder="What should change in this section? (optional)"><button class="ghost small" onclick="rewrite('${s.key}')"><i class="ph ph-arrows-clockwise"></i> Rewrite section</button></div></div>`}).join('')+(S.style=='handoff'||$('design').value!='classic'?`<div class="sec"><div class="lbl">Faces grid (55+ owners with their pets)</div>${slot('faces','A natural collage of 6 different real-looking 55-75 year old pet owners at home with their dogs and cats, warm everyday light')}</div>`:'');
+  $('hist').innerHTML='<option value="">Earlier versions</option>'+(S.history||[]).map((h,i)=>`<option value="${i}">${new Date(h.t*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · ${esc(h.label)}</option>`).reverse().join('');
+  document.querySelectorAll('textarea.tx').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';t.addEventListener('input',()=>{t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'})});
+  drawCheck();
+  if(!$('pv-m').getAttribute('src')||$('pv-m').dataset.sid!==S.id){$('pv-m').dataset.sid=S.id;$('pv-m').src=`/api/pre/${S.id}/preview?t=${Date.now()}`}
+  $('dl-html').href=`/api/pre/${S.id}/export?fmt=html`;$('dl-md').href=`/api/pre/${S.id}/export?fmt=md`;
+  $('subst').innerHTML=(p.substantiation||[]).length?'<b>Claims that need proof (for legal):</b><br>'+p.substantiation.map(c=>esc(c.claim)+' <i>('+esc(c.proof)+')</i>').join('<br>'):''}
+function drawCheck(){const c=S.check;if(!c){$('chk').innerHTML='';$('b-fix').classList.add('hidden');return}
+  $('b-fix').classList.toggle('hidden',!(c.fix_sections||[]).length||c.fixed);
+  $('chk').innerHTML=`<p><b>${esc(c.verdict||'')}</b> ${esc(c.summary||'')}${c.fixed?' <span class=mute>(flagged sections were rewritten; run the check again)</span>':''}</p><table><tr><th>#</th><th>Check</th><th></th><th>Evidence / fix</th></tr>`+
+    (c.items||[]).map(i=>`<tr><td>${esc(i.n)}</td><td>${esc(i.check)}</td><td class="${esc(i.verdict)}">${esc(i.verdict)}</td><td>${esc(i.evidence)}${i.fix?'<div class=mute>Fix: '+esc(i.fix)+'</div>':''}</td></tr>`).join('')+'</table>'}
+let PVT=null;function pvSize(){const p=$('pvp'),d=p.classList.toggle('desk');$('pvsz').innerHTML=d?'<i class="ph ph-x"></i> Close':'<i class="ph ph-desktop"></i> Desktop'}
+let DT=null;function dirty(){$('pmsg').textContent='Saving…';clearTimeout(DT);DT=setTimeout(saveNow,900)}
+async function saveNow(){if(!S||!S.page)return;const secs=S.page.sections.map(s=>({key:s.key,subhead:($('sh-'+s.key)||{}).value,text:$('tx-'+s.key).value}));
+  const r=$('revids')?$('revids').value.split(/[ ,]+/).filter(Boolean).map(Number):undefined;
+  try{S=await api(`/api/pre/${S.id}/save`,{sections:secs,headline:curH(),review_ids:r,cta_labels:$('cta').value.split('|').map(x=>x.trim()).filter(Boolean)});$('pmsg').textContent='Saved.';clearTimeout(PVT);PVT=setTimeout(()=>{const u=`/api/pre/${S.id}/preview?t=${Date.now()}`;$('pv-m').src=u},400)}catch(e){$('pmsg').textContent='Not saved: '+e}}
+async function rewrite(key){await saveNow();try{S=await api(`/api/pre/${S.id}/rewrite`,{key,note:$('note-'+key).value});poll()}catch(e){$('pmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function restore(i){if(!confirm('Go back to this version? The current one is kept in the list too.'))return;S=await api(`/api/pre/${S.id}/restore/${i}`,{});draw();refreshPreview()}
+async function runCheck(){await saveNow();try{S=await api(`/api/pre/${S.id}/check`,{});poll()}catch(e){$('cmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function fixAll(){if(!confirm('Rewrite every flagged section? The current page is saved as an earlier version first.'))return;try{S=await api(`/api/pre/${S.id}/fixall`,{});poll()}catch(e){$('cmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function mkLoop(k,slot){if(!confirm(`Make this image move (a silent loop that plays like a GIF) for about $${META.loop_usd}?`))return;
+  try{S=await api(`/api/pre/${S.id}/image/${k}/loop`,{motion:($('mo-'+slot)||{}).value||''});draw();imgPoll()}catch(e){alert(e)}}
+async function noLoop(k){S=await api(`/api/pre/${S.id}/image/${k}/noloop`,{});draw();refreshPreview()}
+async function publish(){if(!confirm('Publish to Shopify? This uploads the images, writes this page to the unpublished "Listicle Build — Celani" theme (never your live theme) and creates the page.'))return;
+  try{S=await api(`/api/pre/${S.id}/publish`,{});poll();pubPoll()}catch(e){$('pubmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+let PP=null;function pubPoll(){clearTimeout(PP);PP=setTimeout(async()=>{S=await api('/api/pre/'+S.id);drawPub();if(S.job&&S.job.kind=='publish'&&S.job.state=='running')pubPoll()},4000)}
+function drawPub(){if(!S)return;const p=S.published;$('publog').innerHTML=(S.pub_log||[]).map(x=>'<div>'+esc(x)+'</div>').join('');
+  $('pubout').innerHTML=p?`<p><b>Published to "${esc(p.theme)}"</b> (not live yet; your live theme is "${esc(p.live_theme)}").</p><p><a href="${esc(p.preview)}" target="_blank">Preview it on your store</a> · page link once that theme is live: <a href="${esc(p.live)}" target="_blank">${esc(p.live)}</a></p><p class=mute>When it looks right, publish the "${esc(p.theme)}" theme in Shopify (Online Store → Themes). Clarity tracks it automatically.</p>`:''}
+async function useImg(k){S=await api(`/api/pre/${S.id}/image/${k}/use`,{});draw();refreshPreview()}
+async function dropImg(k){S=await api(`/api/pre/${S.id}/image/${k}/drop`,{});draw();refreshPreview()}
+async function genImg(slot){const t=$('img-'+slot).value.trim();if(!t)return;if(!confirm(`Generate this image for about $${META.img_est}?`))return;
+  try{S=await api(`/api/pre/${S.id}/image`,{slot,prompt:t,aspect:slot=='hero'?'16:9':'4:3'});draw();imgPoll()}catch(e){alert(e)}}
+let IP=null;function imgPoll(){clearTimeout(IP);IP=setTimeout(async()=>{const d=await api('/api/pre/'+S.id);S=d;draw();if(Object.values(S.images||{}).some(v=>v.state=='generating'||v.loop_state=='making'))imgPoll();else refreshPreview()},5000)}
+async function refreshPreview(){if(!S||!S.page)return;await saveNow();const u=`/api/pre/${S.id}/preview?t=${Date.now()}`;$('pv-m').src=u}
+boot();
+</script>
+<script src="/static/concept.js?v=3"></script>
+<script>(function mv(n){const c=document.getElementById('concept-card'),st=document.getElementById('c-start');  // 11-11 Benson: one card, the concept drives it (same as Native)
+  if(c&&st){const h=document.getElementById('setup-h');if(h)h.remove();const w=document.createElement('div');w.style.marginTop='16px';while(st.firstChild)w.appendChild(st.firstChild);c.appendChild(w);st.remove();return}
+  if((n||0)<40)setTimeout(()=>mv((n||0)+1),100)})()</script>
+<script src="/static/ui.js?v=6"></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+</body>
+</html>

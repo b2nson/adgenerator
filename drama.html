@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Drama Ads</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00;--ai:#6b4fd8}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e;--ai:#a993ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.r-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}.r-a{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:400;display:grid;gap:6px;cursor:pointer;font:inherit;font-size:15px}.r-a,.r-a:hover,.r-a:focus,.r-a.on{background:var(--card)!important;color:var(--ink)!important;transform:none}.r-a.on{border-color:#5b8cff!important;box-shadow:0 0 0 2px #5b8cff!important}.r-a .q{font-style:italic;color:var(--mute)}.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+td textarea,td input,td select{min-height:0;padding:5px;font-size:15px}th{font-size:14px;color:var(--mute);font-weight:500}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cast img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0002}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000}
+.pill{font-size:13px;padding:1px 7px;border-radius:99px;background:var(--line)}.pill.done{background:var(--acc);color:#fff}.pill.failed{background:var(--bad);color:#fff}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){td:nth-child(4),th:nth-child(4),td:nth-child(5),th:nth-child(5){display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Drama ads</p><h1 id="h1">Family drama. <span class="grad">Product payoff.</span></h1><p class="sub" id="hsub">Long form AI dramas in the format of Misu's top spending ads. Locked faces and voices, and the gun only ever as real footage.</p></section>
+<main>
+<section class="card" id="c-research">
+  <h2>1. Write it from the research <span class="mute" id="r-upd"></span></h2>
+  <p class="mute">Pulls real customer lines from the Research Map (Reddit mining + buyer surveys, ranked by how many people said it). Pick an angle and the story is built around it, with their own words in the lines.</p>
+  <div class="row">
+    <div><label>Research avatar</label><select id="r-avatar"><option value="">Loading the research map…</option></select></div>
+    <div><label>Awareness</label><select id="r-aware"><option value="unaware">Unaware</option><option value="problem" selected>Problem aware</option><option value="solution">Solution aware</option><option value="product">Product aware</option><option value="most">Most aware</option></select></div>
+    <div><label>Emotion to hit</label><input id="r-emo"></div>
+  </div>
+  <label>Angle to build the story on</label><textarea id="r-angle"></textarea>
+  <div class="bar" style="margin-top:10px"><button class="ghost small" id="r-ang" onclick="rAngles()">Suggest angles from the research</button><span class="mute" id="r-msg"></span></div>
+  <div id="r-angles" class="r-angles"></div>
+  <p class="mute" style="margin-top:10px">Leave the avatar blank to write without research. Then set the brief below and hit Write.</p>
+</section>
+
+<section class="card">
+  <h2>2. Brief</h2>
+  <p class="mute" id="intro">Built from Misu's top-impression dramas: cold open mid-fight, a judging relative, proof prop, false fixes, a memory, mechanism as Q&A, product held back to ~60%, apology payoff, CTA in dialogue. Product only ever appears as real footage cutaways.</p>
+  <div class="row">
+    <div><label>Audience</label><select id="avatar" onchange="$('avatar-c').style.display=this.value=='__custom'?'':'none';if(this.value=='__custom')$('avatar-c').focus()"></select><input id="avatar-c" style="display:none;margin-top:6px" placeholder="Who is it? e.g. family whose house smells like curry after every dinner; guests notice it on the couch and curtains"></div>
+    <div><label>Length</label><select id="seconds"><option value="60">~60s</option><option value="90" selected>~90s</option><option value="150">~2.5 min</option><option value="240">~4 min (Misu length)</option></select></div>
+    <div><label>Video model</label><select id="model"></select></div>
+    <div id="astyle-wrap" class="hidden"><label>Animation style</label><select id="astyle" onchange="animUI()"><option value="pixar">Pixar (3D)</option><option value="clay">Claymation</option></select></div>
+    <div id="look-wrap"><label>Camera look</label><select id="look" title="Phone look = our editor's style: old iPhone filmed by someone in the room. Cinematic = the original streaming-drama look."><option value="phone" selected>Phone UGC (editor's style)</option><option value="cinematic">Cinematic (streaming drama)</option></select></div>
+    <div><label>Format</label><select id="format" onchange="fmtUI()"><option value="dialogue">Characters talk (drama)</option><option value="narrator">Narrator tells the story (Lisa format)</option></select></div>
+    <div id="nv-wrap"><label>Narrator voice (ElevenLabs)</label><select id="nvoice"><option value="narrator">Narrator (CNA ads voice)</option><option value="erin">Erin's cloned voice</option></select></div>
+  </div>
+  <p class="mute" id="anote" style="margin:8px 0 0"></p>
+  <label>Conflict idea (optional; leave blank to let it pick the most painful situation)</label>
+  <textarea id="idea"></textarea>
+  <label>Offer for the CTA / end banner</label><input id="offer" value="3 FREE gifts with every order">
+  <div class="bar" style="margin-top:12px"><button id="b-write" onclick="write_()">Write the drama</button><span id="wmsg" class="mute"></span></div>
+  <div class="list" id="past"></div>
+</section>
+
+<section class="card hidden" id="c-script">
+  <h2>3. Script <span class="mute" id="logline"></span></h2>
+  <div id="lint"></div>
+  <div class="mute" id="loc"></div>
+  <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>#</th><th id="th-sp">Speaker</th><th id="th-line">Line</th><th id="th-fr">Framing / camera / beats / delivery</th><th>Product cutaway</th><th>Sec</th></tr></thead><tbody></tbody></table></div>
+  <div class="bar" style="margin-top:10px"><button class="ghost" onclick="saveScript()">Save edits</button><button class="ghost" onclick="write_()">Rewrite from brief</button><span id="smsg" class="mute"></span></div>
+</section>
+
+<section class="card hidden" id="c-cast">
+  <h2>4. Cast and location</h2>
+  <p class="mute">One portrait per character plus the room. Each character gets a locked voice so they sound the same in every shot.</p>
+  <div class="cast" id="cast"></div>
+  <div class="bar" style="margin-top:10px"><button onclick="castQuote()">Price the cast</button><span id="cq" class="mute"></span><button id="b-cast" class="hidden" onclick="castGo()">Approve</button></div>
+</section>
+
+<section class="card hidden" id="c-shots">
+  <h2>5. Shots</h2>
+  <div class="shots" id="shots"></div>
+  <div class="bar" style="margin-top:10px"><button onclick="shotQuote()">Price the remaining shots</button><span id="sq" class="mute"></span><button id="b-shots" class="hidden" onclick="shotGo()">Approve</button></div>
+</section>
+
+<section class="card hidden" id="c-render">
+  <h2>6. Final cut</h2>
+  <div class="row"><div><label>Music under the dialogue</label><select id="music"><option value="safe">Our own bed (quiet)</option><option value="hinoki">Hinoki Wood</option><option value="none">No music</option></select></div>
+  <div><label>End banner text</label><input id="endcard"></div></div>
+  <div class="bar" style="margin-top:10px"><button onclick="renderGo()">Assemble the ad (free)</button><span id="rmsg" class="mute"></span></div>
+  <div id="final"></div>
+</section>
+</main>
+<script>
+let DID=null, D=null, M=null, timer=null, cq=null, sq=null;
+const MODE=/^\/(pixar|animation)/.test(location.pathname)?'animation':'cinematic';
+const NARR=()=>D?.brief?(D.brief.format=='narrator'||D.brief.style=='clay'):(document.getElementById('format').value=='narrator');
+const ANIM_FMT={pixar:[['narrator','Narrator story (characters act, no lip-sync)'],['talking','Talking characters (lip-sync to camera)']],clay:[['narrator','Spoken voice-over (mouths never move)']]};
+const ANIM_NOTE={pixar:{narrator:'Pixar narrator story: one warm storyteller voice, characters react silently, enzyme and probiotic characters fix the odor in a fabric cross-section, the gun appears only as real footage.',
+  talking:'Pixar talking characters: the odor, the failed fixes (air freshener, candle, carpet shampoo) and the soaked couch each talk to camera with attitude, then the enzyme and probiotic characters arrive as the calm fix. One speaker per shot, lip-synced. The gun appears only as real footage.'},
+  clay:{narrator:'Claymation: handmade stop-motion with visible thumbprints, an intimate slightly hushed narrator, medium shots, warm locked palette, and characters that never move their mouths. The gun appears only as real footage.'}};
+function animUI(){const st=document.getElementById('astyle').value,f=document.getElementById('format'),cur=f.value;f.innerHTML='';
+  for(const[v,t]of ANIM_FMT[st])f.add(new Option(t,v));if([...f.options].some(o=>o.value==cur))f.value=cur;
+  document.getElementById('b-write').textContent='Write the '+(st=='clay'?'claymation':'Pixar')+' ad';fmtUI()}
+function fmtUI(){document.getElementById('nv-wrap').style.display=document.getElementById('format').value=='narrator'?'':'none';
+  if(MODE=='animation'){const st=document.getElementById('astyle').value;document.getElementById('anote').textContent=(ANIM_NOTE[st]||{})[document.getElementById('format').value]||''}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Give it a few seconds and try again.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+async function boot(){
+  if(MODE=='animation'){document.title='Celani Animation Ads';$('h1').innerHTML='Animated stories. <span class="grad">Real product.</span>';document.querySelector('.hero .eyebrow').textContent='Animation ads';
+    $('hsub').textContent='Pixar or claymation ads built from the animated-ads style guide. The formula comes to life as characters, and the gun only appears as real footage.';
+    $('astyle-wrap').classList.remove('hidden');$('look-wrap').style.display='none';$('intro').style.display='none';animUI()}
+  fmtUI();M=await api('/api/drama/meta?style='+MODE);for(const[k,v]of Object.entries(M.avatars))$('avatar').add(new Option(k.toUpperCase()+': '+v,k));$('avatar').add(new Option('Custom: type your own audience / smell…','__custom'));
+  for(const[k,v]of Object.entries(M.models))$('model').add(new Option(v.label,k));
+  $('past').innerHTML=M.dramas.length?'<label>'+(MODE=='animation'?'Earlier animation ads':'Earlier dramas')+'</label>'+M.dramas.map(d=>`<a href="#${d.id}" onclick="open_('${d.id}')">${esc(d.title)} <span class=mute>${d.id} · ${d.done}/${d.shots} shots${d.render?' · '+d.render:''}</span></a>`).join(''):'';
+  if(location.hash.length>1)open_(location.hash.slice(1))}
+async function write_(){$('b-write').disabled=true;$('wmsg').textContent=($('r-avatar').value?'Reading the research and writing':'Writing')+' the '+(MODE=='animation'?($('astyle').value=='clay'?'claymation ad':'Pixar ad'):'drama')+' (about 30-60 seconds)…';
+  try{D=await api('/api/drama/script',{avatar:$('avatar').value=='__custom'?($('avatar-c').value.trim()||'dog'):$('avatar').value,seconds:+$('seconds').value,idea:$('idea').value,offer:$('offer').value,style:MODE=='animation'?$('astyle').value:MODE,format:$('format').value,look:MODE=='animation'?undefined:$('look').value,research_avatar:$('r-avatar').value,angle:$('r-angle').value,emotion:$('r-emo').value,awareness:$('r-aware').value});
+    DID=D.id;location.hash=DID;$('wmsg').textContent='';draw()}catch(e){$('wmsg').textContent='Error: '+e}finally{$('b-write').disabled=false}}
+async function open_(id){DID=id;D=await api('/api/drama/'+id);draw()}
+function draw(){const s=D.script;['c-script','c-cast','c-shots','c-render'].forEach(i=>$(i).classList.remove('hidden'));
+  $('logline').textContent='· '+(s.title||'')+': '+(s.logline||'');
+  $('loc').innerHTML='<b>Location:</b> '+esc(s.location?.name)+' · '+esc(s.location?.description);
+  $('lint').innerHTML=(D.lint||[]).map(l=>'<div class=warn>⚠ '+esc(l)+'</div>').join('');
+  const names=s.cast.map(c=>c.name), nr=NARR();
+  $('th-sp').textContent=nr?'In frame':'Speaker';$('th-line').textContent=nr?'Narration':'Line';$('th-fr').textContent=nr?'What we see':'Framing / action';
+  $('tbl').tBodies[0].innerHTML=s.shots.map((x,i)=>`<tr><td>${x.n}<div class=mute>${esc(x.beat||'')}</div></td><td>${nr?`<input data-i=${i} data-k=characters value="${esc((x.characters||[]).join(', '))}" placeholder="nobody">`:`<select data-i=${i} data-k=speaker>${names.map(n=>`<option ${n==x.speaker?'selected':''}>${esc(n)}</option>`).join('')}</select>`}</td>
+    <td><textarea data-i=${i} data-k=line rows=2>${esc(x.line)}</textarea></td><td><textarea data-i=${i} data-k=framing rows=2>${esc(x.framing)}${x.action?' — '+esc(x.action):''}</textarea>${nr?'':`<input data-i=${i} data-k=camera value="${esc(x.camera||'')}" placeholder="Camera: distance, height, angle" style="margin-top:4px"><textarea data-i=${i} data-k=beats rows=3 placeholder="Timed beats, one per line" style="margin-top:4px">${esc((Array.isArray(x.beats)?x.beats:x.beats?[x.beats]:[]).join('\n'))}</textarea><input data-i=${i} data-k=delivery value="${esc(x.delivery||'')}" placeholder="Delivery: pace, stressed word, feeling" style="margin-top:4px">`}</td>
+    <td><input data-i=${i} data-k=product_cutaway value="${esc(x.product_cutaway||'')}" placeholder="—"></td><td><select data-i=${i} data-k=seconds>${[4,6,8,10].map(v=>`<option ${v==x.seconds?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('');
+  $('tbl').querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{const x=s.shots[+el.dataset.i];let v=el.value;
+    if(el.dataset.k=='seconds')v=+v;if(el.dataset.k=='beats'){x.beats=v.split('\n').map(t=>t.trim()).filter(Boolean);return}if(el.dataset.k=='characters'){x.characters=v.split(',').map(t=>t.trim()).filter(Boolean);return}
+    if(el.dataset.k=='framing'&&NARR()){x.framing=x.visual=v;return}if(el.dataset.k=='framing'){const p=v.split(' — ');x.framing=p[0];x.action=p.slice(1).join(' — ');return}x[el.dataset.k]=v||null});
+  $('cast').innerHTML=s.cast.map(c=>{const a=D.cast[c.name]||{};return `<div><img src="${a.portrait||''}" alt="">
+    <b>${esc(c.name)}</b> <span class="pill ${a.state||''}">${a.state||'not made'}</span><div class=mute>${esc(c.role)} · ${c.age} · ${esc(c.voice)}</div>
+    <div class=mute>${esc(c.look)}</div>${a.error?'<div class=bad>'+esc(a.error)+'</div>':''}<button class="ghost small" onclick="redoCast('${esc(c.name)}')">Redo</button></div>`}).join('')+
+    `<div><img src="${D.location.url||''}" alt=""><b>Location</b> <span class="pill ${D.location.state||''}">${D.location.state||'not made'}</span>${D.location.error?'<div class=bad>'+esc(D.location.error)+'</div>':''}
+    <button class="ghost small" onclick="redoCast('location')">Redo</button></div>`;
+  $('shots').innerHTML=s.shots.map(x=>{const r=D.shots[String(x.n)]||{};return `<div>${r.state=='done'?`<video src="/api/drama/${DID}/file/shot_${String(x.n).padStart(2,'0')}.mp4" controls playsinline preload=metadata></video>`:'<div style="aspect-ratio:9/16;border-radius:8px;background:var(--line)"></div>'}
+    <div><b>${x.n}</b> ${esc(x.speaker)} <span class="pill ${r.state||''}">${r.state||'—'}</span></div><div class=mute>${esc(x.line)}</div>${r.error?'<div class=bad>'+esc(r.error)+'</div>':''}
+    ${r.state=='done'||r.state=='failed'?`<button class="ghost small" onclick="redoShot(${x.n})">Regenerate</button>`:''}</div>`}).join('');
+  $('endcard').value=D.render?.end_card||s.end_card||$('offer').value;
+  const R=D.render||{};$('final').innerHTML=R.state=='done'?`<video src="/api/drama/${DID}/file/${R.video}" controls playsinline style="width:min(360px,100%);border-radius:10px;margin-top:10px"></video>
+    <div class=bar><a href="/api/drama/${DID}/file/${R.video}?dl=1"><button class=small>Download MP4</button></a><span class=mute>${R.seconds}s · ${R.shots} shots</span></div>
+    <p class=mute>Primary text must open with a dramatization disclaimer, e.g. "Dramatization. Actors portray a story about…"</p>`:R.state=='failed'?'<div class=bad>'+esc(R.error)+'</div>':R.state?'<div class=mute>'+esc(R.step||R.state)+'…</div>':'';
+  const busy=Object.values(D.cast).some(c=>c.state=='generating')||D.location.state=='generating'||Object.values(D.shots).some(x=>x.state=='generating')||R.state=='rendering';
+  clearTimeout(timer);if(busy)timer=setTimeout(()=>open_(DID),6000)}
+async function saveScript(){const r=await api(`/api/drama/${DID}/script`,{script:D.script});D=r;draw();$('smsg').textContent='Saved. Changed shots will be regenerated.'}
+async function castQuote(){cq=await api(`/api/drama/${DID}/cast/quote`,{});$('cq').textContent=cq.images?`${cq.images} images ≈ $${cq.usd} on Kie (voices and characters are free).`:'Everything is made already.';
+  $('b-cast').textContent=`Approve ≈ $${cq.usd}`;$('b-cast').classList.toggle('hidden',!cq.images)}
+async function castGo(){await saveScript();await api(`/api/drama/${DID}/cast`,{approved_usd:cq.usd});$('b-cast').classList.add('hidden');open_(DID)}
+async function redoCast(name){if(!confirm(`Regenerate ${name} (≈ $0.09)?`))return;await api(`/api/drama/${DID}/cast`,{approved_usd:0.09,only:[name]});open_(DID)}
+async function shotQuote(only){sq=await api(`/api/drama/${DID}/shots/quote`,{model:$('model').value,only:only||[]});
+  $('sq').textContent=(sq.seconds?`${sq.seconds}s of video ≈ $${sq.usd} ($${sq.usd_per_s}/s${sq.learned?', measured':', estimate'}).`+(sq.note?' '+sq.note:''):'All shots are done.')+(sq.tts_credits?` Narration at the final cut: up to ${sq.tts_credits} ElevenLabs credits (cached lines are free).`:'');
+  $('b-shots').textContent=`Approve ≈ $${sq.usd}`;$('b-shots').classList.toggle('hidden',!sq.seconds);return sq}
+async function shotGo(){await saveScript();try{await api(`/api/drama/${DID}/shots`,{approved_usd:sq.usd,model:$('model').value});$('b-shots').classList.add('hidden');open_(DID)}catch(e){$('sq').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function redoShot(n){const q=await shotQuote([n]);if(!confirm(`Regenerate shot ${n} (≈ $${q.usd})?`))return;await api(`/api/drama/${DID}/shots`,{approved_usd:q.usd,model:$('model').value,only:[n]});open_(DID)}
+async function renderGo(){try{let tts=null;if(NARR()){const q=await api(`/api/drama/${DID}/shots/quote`,{model:$('model').value,only:[-1]});
+    if(!confirm(`Voice the narration with ElevenLabs? Up to ${q.tts_credits} credits (lines already voiced are free).`))return;tts=q.tts_credits}
+  await api(`/api/drama/${DID}/render`,{music:$('music').value,end_card:$('endcard').value,tts_credits:tts,narr_voice:$('nvoice').value});open_(DID)}catch(e){$('rmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+boot();
+</script>
+<footer class="foot">Celani Studio · every paid step shows its price first</footer>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script>
+// ---------- research card (same Research Map as the Voiceover tab) ----------
+let RANG=[];
+async function rBoot(){try{const m=await api('/api/sg/meta');const sel=$('r-avatar');sel.innerHTML='<option value="">No research (write freely)</option>';
+  for(const a of m.avatars)sel.add(new Option(a.name+(a.lines?` · ${a.lines} research lines`:''),a.id));if(m.updated)$('r-upd').textContent='· research updated '+String(m.updated).slice(0,10)}
+  catch(e){$('r-avatar').innerHTML='<option value="">Research map unavailable</option>'}}
+async function rAngles(){if(!$('r-avatar').value){$('r-msg').textContent='Pick a research avatar first.';return}$('r-ang').disabled=true;$('r-msg').textContent='Reading the most mentioned lines…';
+  try{RANG=(await api('/api/sg/angles',{avatar:$('r-avatar').value,awareness:$('r-aware').value})).angles;$('r-msg').textContent='Ranked by how many people said it. Click one to use it.';
+    $('r-angles').innerHTML=RANG.map((a,i)=>`<button class="r-a" id="ra${i}" onclick="rUse(${i})"><b>${esc(a.angle)}</b><div><span class="pill">${(a.mentions||0).toLocaleString()} mentions</span><span class="pill">${esc(a.emotion)}</span>${a.buyers?'<span class="pill">buyers said it</span>':''}</div><div class=mute>${esc(a.why)}</div>${a.quote?`<div class=q>"${esc(a.quote)}"</div>`:''}</button>`).join('')}
+  catch(e){$('r-msg').textContent='Error: '+e}finally{$('r-ang').disabled=false}}
+function rUse(i){const a=RANG[i];$('r-angle').value=a.angle;$('r-emo').value=a.emotion||'';if(['unaware','problem','solution','product','most'].includes(a.awareness))$('r-aware').value=a.awareness;
+  document.querySelectorAll('.r-a').forEach(x=>x.classList.remove('on'));$('ra'+i).classList.add('on')}
+rBoot();
+</script>
+<script src="/static/concept.js?v=3"></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body>
+</html>

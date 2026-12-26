@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+requests
+httpx
+numpy
+soundfile
+higgsfield-client
+# optional (local/CapCut kit, captions): faster-whisper, imageio, psutil, flask, python-dotenv
+# system: ffmpeg

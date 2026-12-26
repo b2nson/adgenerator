@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Avatar Files</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:13px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:13px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}
+.h{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;cursor:pointer;background:var(--card)}
+.h.on{border-color:#5b8cff;box-shadow:0 0 0 2px #5b8cff}.h b{font-size:16px;line-height:1.3}.h .sc{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:0 7px;justify-self:start}
+.sec{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}.sec .lbl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.sec textarea.tx{min-height:120px;overflow:hidden;resize:none;font-size:15px;line-height:1.55}.sec input.sh{font-weight:600}
+.slot{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start}.slot img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--line)}
+.slot textarea{min-height:52px;font-size:12px}.rev{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+.PASS{color:var(--acc)}.WEAK{color:var(--warn)}.FAIL{color:var(--bad)}
+iframe{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pw{display:grid;grid-template-columns:1fr 390px;gap:12px}@media(max-width:900px){.pw{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=6">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/advertorial"><i class="ph ph-article"></i>Advertorial</a><a href="/listicle"><i class="ph ph-list-numbers"></i>Listicle</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Research</p><h1>Avatar files</h1><p class="sub">One deep dive per avatar, built from the Research Map with Zakaria's masterclass prompts. Every copy tab writes from it. Edit any section; your edits win.</p></section>
+<main>
+<section class="card">
+  <div class="bar"><h2 style="margin:0">Avatars</h2><span class="mute" id="st"></span><span style="flex:1"></span><button id="all">Build all missing</button></div>
+  <table id="tbl"><thead><tr><th>Avatar</th><th>Research lines</th><th>File</th><th></th></tr></thead><tbody></tbody></table>
+</section>
+<section class="card hidden" id="ed">
+  <div class="bar"><h2 style="margin:0" id="edt"></h2><span class="mute" id="eds"></span><span style="flex:1"></span>
+    <button class="ghost" id="rebuild">Rebuild from research</button><button id="save">Save edits</button></div>
+  <div id="secs"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let META=null,CUR=null,TIMER=null;
+async function j(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+function ago(t){if(!t)return'';const m=Math.round((Date.now()/1000-t)/60);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+async function list(){
+  try{META=await j('/api/avf')}catch(e){$('#st').textContent=e.message;return}
+  const tb=$('#tbl tbody');tb.innerHTML='';let run=0;
+  for(const a of META.avatars){const tr=document.createElement('tr');if(a.running)run++;
+    tr.innerHTML=`<td><b></b></td><td>${a.n||0}</td><td>${a.running?'<span class="warn">Building… (about 2 min)</span>':a.built?'Built '+ago(a.built)+(a.edited?' · edited':''):a.error?'<span class="bad">Failed</span>':'<span class="mute">Not built</span>'}</td>
+    <td style="text-align:right"><button class="small ${a.built?'ghost':''}">${a.built?'Open':'Build'}</button></td>`;
+    tr.querySelector('b').textContent=a.name;
+    tr.querySelector('button').onclick=async()=>{if(a.built)open_(a.id);else{await j(`/api/avf/${a.id}/build`,{method:'POST'});list()}};
+    tb.appendChild(tr)}
+  $('#st').textContent=META.avatars.filter(a=>a.built).length+' of '+META.avatars.length+' built';
+  clearTimeout(TIMER);if(run||(CUR&&CUR.running))TIMER=setTimeout(()=>{list();if(CUR)open_(CUR.id,true)},8000);
+}
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+async function open_(id,quiet){
+  const d=await j('/api/avf/'+id);CUR=d;$('#ed').classList.remove('hidden');
+  $('#edt').textContent=(META.avatars.find(a=>a.id===id)||{}).name||id;
+  $('#eds').textContent=d.running?'Rebuilding…':d.built?'Built '+ago(d.built)+(d.model?' · '+d.model:''):'';
+  if(quiet&&document.activeElement&&document.activeElement.tagName==='TEXTAREA')return;
+  const box=$('#secs');box.innerHTML='';
+  for(const s of META.sections){const v=(d.edited&&d.edited[s.k])||(d.sections||{})[s.k]||'';
+    const w=document.createElement('div');w.className='sec';
+    w.innerHTML=`<div class="lbl"></div><div class="mute"></div><textarea class="tx"></textarea>`;
+    w.querySelector('.lbl').textContent=s.t+((d.edited&&d.edited[s.k])?' · edited':'');w.querySelector('.mute').textContent=s.w;
+    const t=w.querySelector('textarea');t.value=v;t.dataset.k=s.k;t.oninput=()=>grow(t);box.appendChild(w);grow(t)}
+  if(!quiet)$('#ed').scrollIntoView({behavior:'smooth'});
+}
+$('#save').onclick=async()=>{if(!CUR)return;const ed={};
+  document.querySelectorAll('#secs textarea').forEach(t=>{const gen=(CUR.sections||{})[t.dataset.k]||'';if(t.value.trim()!==gen.trim())ed[t.dataset.k]=t.value;else ed[t.dataset.k]=''});
+  await j(`/api/avf/${CUR.id}/save`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({edited:ed})});
+  $('#eds').textContent='Saved';list()};
+$('#rebuild').onclick=async()=>{if(!CUR)return;if(!confirm('Rebuild this file from the research? Your edits are kept and still win.'))return;
+  await j(`/api/avf/${CUR.id}/build`,{method:'POST'});CUR.running=true;$('#eds').textContent='Rebuilding…';list()};
+$('#all').onclick=async()=>{const r=await j('/api/avf/build-all',{method:'POST'});$('#st').textContent='Started '+r.started;list()};
+list();
+</script>
+<script src="/static/ui.js?v=6"></script>
+</body></html>

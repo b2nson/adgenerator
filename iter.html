@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iterations</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00}
+html[data-theme=dark]{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:0 16px 80px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font-size:19px;margin:0 0 4px}.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+label{display:block;font-size:15px;color:var(--mute);margin:12px 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;line-height:1.55}#copy{min-height:340px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;background:var(--acc);color:#fff;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}button.small{padding:6px 11px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mute{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border-radius:0;background:transparent;color:var(--ink);font-weight:500}
+.seg button.on{background:var(--acc);color:#fff}
+.seg button,html[data-theme=dark] .seg button{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border:0!important;opacity:1}
+.seg button.on,html[data-theme=dark] .seg button.on{background:#7b93f5!important;color:#fff!important}
+.seg button:not(.on):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}.drop.over{border-color:var(--acc);color:var(--ink)}
+.wins{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.wins .w{position:relative;cursor:pointer}.wins img{height:150px;border-radius:10px;border:3px solid transparent;display:block}
+.wins .w.on img{border-color:var(--acc)}.wins .w .x{position:absolute;top:4px;right:4px;padding:2px 8px;font-size:13px;background:#000a}
+.ver{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:var(--bg)}.ver textarea{min-height:300px;background:var(--card)}
+.ver .flags{font-size:14px;color:var(--warn);margin:8px 0 0;padding-left:18px}
+.why{background:var(--bg);border-left:3px solid var(--acc);padding:10px 14px;border-radius:8px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips label{margin:0;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--ink);cursor:pointer}
+.chips input{width:auto;margin:0}.chips label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.tile img{width:100%;display:block;background:#0002}
+.tile .ph-box{aspect-ratio:4/5;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:12px}
+.tile .bd{padding:10px 12px;display:grid;gap:8px}.tile b{font-size:15px}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 8px}@keyframes s{to{transform:rotate(360deg)}}
+.err{color:var(--bad);font-size:15px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head><body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+
+<section class="hero"><p class="eyebrow">Native · Iterations</p><h1>Take a winner. <span class="grad">Make it new again.</span></h1>
+<p class="sub">Drop in a winning ad, ours or a competitor's: the copy and the winning image. Get the copy reworded so it reads as a new ad with the same message, plus new photo variations of the winning image.</p></section>
+<main>
+<div class="card bar"><select id="pick" style="max-width:520px" onchange="openIt(this.value)"><option value="">Past iterations…</option></select>
+<button class="ghost" onclick="fresh()"><i class="ph ph-plus"></i> New iteration</button><button class="ghost" id="bdel" onclick="delIt()" title="Delete this iteration"><i class="ph ph-trash"></i></button><span class="mute" id="saved"></span></div>
+<div class="two">
+<section class="card"><h2>1. The winner</h2><p class="hint">Paste the winning primary text and drop the winning image.</p>
+<div class="seg" id="src"><button data-v="ours" class="on" onclick="setSrc('ours')">Our winner</button><button data-v="competitor" onclick="setSrc('competitor')">Competitor's winner</button></div>
+<p class="mute" id="srcnote" style="margin:8px 0 0">The copy stays about Celani, just reworded.</p>
+<label>Name</label><input id="title" placeholder="e.g. Joanne Hill ghosting ad" oninput="dirty()">
+<label>Winning copy</label><textarea id="copy" placeholder="Paste the full primary text here" oninput="dirty()"></textarea>
+<label>Winning image <span class="mute">(up to 4; click one to make variations of it)</span></label>
+<div class="drop" id="drop" onclick="$('file').click()"><i class="ph ph-image" style="font-size:22px"></i><br>Drop the image here or click to upload</div>
+<input type="file" id="file" accept="image/*" multiple hidden onchange="upFiles(this.files)">
+<div class="wins" id="wins"></div></section>
+<section class="card"><h2>2. Reworded copy</h2><p class="hint">Step 1 analyzes why it wins (your Prompt #1), step 2 rewords it sentence by sentence (your Prompt #2), with the Celani claim rules applied.</p>
+<div class="bar"><div class="seg" id="str"><button data-v="light" class="on" onclick="setStr('light')">Light reword</button><button data-v="medium" onclick="setStr('medium')">Medium reword</button></div>
+<select id="n" style="width:auto"><option value="1">1 version</option><option value="2" selected>2 versions</option><option value="3">3 versions</option><option value="4">4 versions</option></select></div>
+<label>Notes for this round <span class="mute">(optional)</span></label><input id="rnotes" placeholder="e.g. make the hook about a cat instead of a dog">
+<div class="bar" style="margin-top:12px"><button id="bre" onclick="reword()"><i class="ph ph-magic-wand"></i> Reword</button><span class="mute" id="rstat"></span></div>
+<div id="why"></div><div id="vers"></div></section>
+</div>
+<section class="card"><h2>3. Image variations</h2><p class="hint">Each pick makes one new photo of the selected winner. The real Celani Odor Gun photo is used for any product, and a competitor's product is swapped for it.</p>
+<div class="chips" id="axes"></div>
+<div class="two" style="margin-top:6px"><div><label>The Celani Odor Gun in the image</label><select id="prod"><option value="auto">Auto: swap a competitor's product only if the photo shows one</option><option value="swap">Swap the product in the photo for the Odor Gun (only if there is one)</option><option value="add">Add the Odor Gun (someone using it)</option><option value="none">No product</option></select></div><div></div></div>
+<div class="two" style="margin-top:6px"><div><label>Anything else to change <span class="mute">(optional)</span></label><input id="extra" placeholder="e.g. she is in her 60s, golden retriever, beige couch"></div>
+<div><label>Text on the image</label><select id="tmode" onchange="$('tcwrap').style.display=this.value=='custom'?'':'none'"><option value="keep">Keep the same text as the winner</option><option value="remove">No text</option><option value="custom">Use my text</option></select>
+<div id="tcwrap" style="display:none"><input id="tcustom" style="margin-top:8px" placeholder="The words to put on the image"></div></div></div>
+<div class="bar" style="margin-top:12px"><label style="margin:0">Shape</label><select id="aspect" style="width:auto"><option value="">Match the winner</option><option>1:1</option><option>4:5</option><option>9:16</option><option>16:9</option></select>
+<button id="bimg" onclick="makeImgs()"><i class="ph ph-images"></i> Make variations</button><span class="mute" id="cost"></span></div>
+<div class="grid" id="imgs"></div></section>
+<section class="card" id="exp" style="display:none"><h2>4. Export</h2><p class="hint">Pick the images and the copy. Add to Launch puts this iteration in your waiting launch as one ad set; add as many iterations as you like, then open Launch once.</p>
+<label>Copy</label><select id="xver"></select>
+<label>Images <span class="mute">(click to include or leave out)</span></label><div class="wins" id="ximgs"></div>
+<div class="bar" style="margin-top:14px"><button onclick="toLaunch()" id="bxl"><i class="ph ph-rocket-launch"></i> Add to Launch</button><a class="ghost" id="xopen" style="display:none;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--ink)">Open Launch</a>
+<button class="ghost" onclick="zip()"><i class="ph ph-file-zip"></i> Download all (.zip)</button><button class="ghost" onclick="copyX(this)"><i class="ph ph-copy"></i> Copy text</button><span class="mute" id="xmsg"></span></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AX=[['person','New person'],['room','Different room'],['angle','New angle'],['pet','Different pet'],['light','Different light'],['reshoot','Fresh re-shoot']];
+let D=null,SRC='ours',STR='light',WIN=null,T=null,POLL=null;
+async function api(u,b,raw){const o=b===undefined?{}:{method:'POST',headers:raw?{}:{'content-type':'application/json'},body:raw?b:JSON.stringify(b)};
+  const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||r.status);return j}
+$('axes').innerHTML=AX.map(([k,l],i)=>`<label><input type="checkbox" value="${k}" ${i<3?'checked':''} onchange="costLine()"> ${l}</label>`).join('');
+function costLine(){const n=[...document.querySelectorAll('#axes input:checked')].length;$('cost').textContent=n?`${n} image${n>1?'s':''}, about $${(n*.09).toFixed(2)} on Kie`:''}
+costLine();
+function setSrc(v){SRC=v;document.querySelectorAll('#src button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+  $('srcnote').textContent=v=='competitor'?'Their product, brand, links and offer get swapped for Celani, and claims Celani cannot make are dropped or flagged.':'The copy stays about Celani, just reworded.';dirty()}
+function setStr(v){STR=v;document.querySelectorAll('#str button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+async function ensure(){if(D)return D;D=await api('/api/iter/new',{copy:$('copy').value,title:$('title').value,source:SRC});history.replaceState(null,'','#'+D.id);list();return D}
+function dirty(){$('saved').textContent='';clearTimeout(T);T=setTimeout(saveNow,700)}
+async function saveNow(){if(!$('copy').value.trim()&&!$('title').value.trim()&&!D)return;await ensure();D=await api(`/api/iter/${D.id}/save`,{copy:$('copy').value,title:$('title').value,source:SRC});$('saved').textContent='Saved';list(true)}
+async function list(keep){const L=await api('/api/iter/list');$('pick').innerHTML='<option value="">Past iterations…</option>'+L.map(x=>`<option value="${x.id}" ${D&&D.id==x.id?'selected':''}>${esc(x.title)} · ${x.source=='competitor'?'competitor':'ours'} · ${x.versions} copy, ${x.images} images</option>`).join('')}
+async function delIt(){if(!D||!confirm('Delete this iteration and its images?'))return;await api(`/api/iter/${D.id}/delete`,{});fresh();list()}
+function fresh(){D=null;WIN=null;history.replaceState(null,'','#');$('copy').value='';$('title').value='';setSrc('ours');$('saved').textContent='';draw()}
+async function openIt(id){if(!id)return fresh();D=await api('/api/iter/'+id);WIN=null;history.replaceState(null,'','#'+id);$('copy').value=D.copy||'';$('title').value=D.title||'';
+  SRC=D.source||'ours';document.querySelectorAll('#src button').forEach(b=>b.classList.toggle('on',b.dataset.v==SRC));draw()}
+async function upFiles(fs){await ensure();for(const f of fs){if(!f.type.startsWith('image/'))continue;$('drop').textContent='Uploading…';
+  try{D=await api(`/api/iter/${D.id}/winner?fname=${encodeURIComponent(f.name)}`,f,true)}catch(e){alert(e.message)}}
+  $('drop').innerHTML='<i class="ph ph-image" style="font-size:22px"></i><br>Drop the image here or click to upload';WIN=D.winners[D.winners.length-1];draw()}
+const dz=$('drop');['dragover','dragenter'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',ev=>upFiles(ev.dataTransfer.files));
+document.addEventListener('paste',ev=>{const fs=[...(ev.clipboardData||{}).files||[]].filter(f=>f.type.startsWith('image/'));if(fs.length){ev.preventDefault();upFiles(fs)}});
+async function rmWin(f,ev){ev.stopPropagation();D=await api(`/api/iter/${D.id}/winner/remove`,{file:f});if(WIN==f)WIN=null;draw()}
+async function reword(){if(!$('copy').value.trim())return alert('Paste the winning copy first');clearTimeout(T);await saveNow();
+  try{D=await api(`/api/iter/${D.id}/reword`,{n:+$('n').value,strength:STR,notes:$('rnotes').value})}catch(e){return alert(e.message)}draw()}
+async function makeImgs(){if(!D||!(D.winners||[]).length)return alert('Upload the winning image first');const axes=[...document.querySelectorAll('#axes input:checked')].map(i=>i.value);
+  if(!axes.length)return alert('Pick at least one variation');$('bimg').disabled=true;
+  try{D=await api(`/api/iter/${D.id}/images`,{winner:WIN||D.winners[0],axes,extra:$('extra').value,text:$('tmode').value,text_custom:$('tcustom').value,aspect:$('aspect').value,product:$('prod').value=='auto'?undefined:$('prod').value})}catch(e){alert(e.message)}
+  $('bimg').disabled=false;draw()}
+async function again(k){D=await api(`/api/iter/${D.id}/image/${k}/again`,{});draw()}
+async function delImg(k){D=await api(`/api/iter/${D.id}/image/${k}/delete`,{});draw()}
+async function delVer(v){if(!confirmDel(v))return;D=await api(`/api/iter/${D.id}/version/${v}/delete`,{});draw()}
+function confirmDel(){return true}
+async function editVer(id,el){clearTimeout(el._t);el._t=setTimeout(async()=>{D=await api(`/api/iter/${D.id}/save`,{version:{id,text:el.value}})},700)}
+function cp(id,btn){const t=$('vt-'+id).value;navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.innerHTML='<i class="ph ph-copy"></i> Copy',1200)})}
+let XOFF=new Set();
+function drawExp(){const im=Object.values((D&&D.images)||{}).filter(v=>v.state=='done').sort((a,b)=>a.t-b.t),vs=(D&&D.versions)||[];
+  $('exp').style.display=(im.length||vs.length)?'':'none';if(!im.length&&!vs.length)return;const cur=$('xver').value;
+  $('xver').innerHTML=vs.length?vs.slice().reverse().map(v=>`<option value="${v.id}">${esc(v.label||'Version')} · ${esc(v.headline||'')}</option>`).join(''):'<option value="">No reworded copy yet (Reword in section 2)</option>';
+  if(cur&&vs.some(v=>v.id==cur))$('xver').value=cur;
+  $('ximgs').innerHTML=im.map(v=>`<div class="w ${XOFF.has(v.k)?'':'on'}" onclick="XOFF.has('${v.k}')?XOFF.delete('${v.k}'):XOFF.add('${v.k}');drawExp()" title="${esc(v.label)}"><img src="/api/iter/file/${D.id}/${v.file}" style="${XOFF.has(v.k)?'opacity:.35':''}"></div>`).join('')||'<span class="mute">No finished images yet.</span>';
+  const n=im.filter(v=>!XOFF.has(v.k)).length;$('xmsg').textContent=`${n} image${n==1?'':'s'} selected`}
+async function launchLink(){const j=lj();if(!j)return;try{const r=await api('/api/launch/'+j);if((r.prefill||[]).length&&!(r.sets||[]).length){$('xopen').style.display='';$('xopen').href='/launch?job='+j;$('xopen').textContent=`Open Launch (${r.prefill.length} waiting)`}else $('xopen').style.display='none'}catch(e){}}
+function xsel(){return {images:Object.values(D.images||{}).filter(v=>v.state=='done'&&!XOFF.has(v.k)).map(v=>v.k),version:$('xver').value}}
+function zip(){const s=xsel();location.href=`/api/iter/${D.id}/zip?images=${s.images.join(',')}&version=${s.version}`}
+function copyX(btn){const v=(D.versions||[]).find(x=>x.id==$('xver').value);if(!v)return;navigator.clipboard.writeText((v.headline?`Headline: ${v.headline}\n\n`:'')+v.text).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.innerHTML='<i class="ph ph-copy"></i> Copy text',1200)})}
+function lj(v){try{if(v===undefined)return localStorage.getItem('celani-iter-launch')||'';localStorage.setItem('celani-iter-launch',v)}catch(e){return ''}}
+async function toLaunch(){$('bxl').disabled=true;try{const r=await api(`/api/iter/${D.id}/to_launch`,{...xsel(),job:lj()});lj(r.job);
+  $('xmsg').innerHTML=`Added. <b>${r.waiting.length} ad set${r.waiting.length>1?'s':''}</b> waiting in your launch (${r.waiting.map(esc).join(', ')}). Keep going with other iterations, then <a href="${r.launch}">open Launch</a>.`}
+  catch(e){alert(e.message)}$('bxl').disabled=false}
+function draw(){
+  const w=(D&&D.winners)||[];if(WIN&&!w.includes(WIN))WIN=null;if(!WIN&&w.length)WIN=w[0];
+  $('wins').innerHTML=w.map(f=>`<div class="w ${f==WIN?'on':''}" onclick="WIN='${f}';draw()"><img src="/api/iter/file/${D.id}/${f}"><button class="x small" onclick="rmWin('${f}',event)">✕</button></div>`).join('');
+  const busy=D&&D.job=='reword';$('bre').disabled=busy;$('rstat').innerHTML=busy?(D.analysis_of===D.copy?'Rewording, about a minute…':'Analyzing why it wins, then rewording, 1 to 2 minutes…'):(D&&D.error?`<span class="err">${esc(D.error)}</span>`:'');
+  $('why').innerHTML=D&&(D.why||D.analysis)?`<div class="why"><b>Why it wins</b>\n${esc(D.why)}${D.analysis?`<details style="margin-top:8px"><summary style="cursor:pointer">Full analysis</summary><div style="margin-top:8px">${esc(D.analysis)}</div></details>`:''}</div>`:'';
+  $('vers').innerHTML=((D&&D.versions)||[]).slice().reverse().map(v=>`<div class="ver"><div class="bar"><b>${esc(v.label||'Version')}</b><span class="mute" style="margin-right:auto">${v.strength} reword</span>
+    <button class="ghost small" onclick="cp('${v.id}',this)"><i class="ph ph-copy"></i> Copy</button><button class="ghost small" onclick="delVer('${v.id}')"><i class="ph ph-trash"></i></button></div>
+    ${v.headline?`<div style="margin-top:8px"><span class="mute">Headline:</span> <b>${esc(v.headline)}</b></div>`:''}<textarea id="vt-${v.id}" style="margin-top:10px" oninput="editVer('${v.id}',this)">${esc(v.text)}</textarea>${(v.flags||[]).length?`<ul class="flags">${v.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}</div>`).join('');
+  const im=Object.values((D&&D.images)||{}).sort((a,b)=>b.t-a.t);
+  $('imgs').innerHTML=im.map(v=>`<div class="tile">${v.state=='done'?`<a href="/api/iter/file/${D.id}/${v.file}" target="_blank"><img src="/api/iter/file/${D.id}/${v.file}"></a>`
+    :`<div class="ph-box">${v.state=='failed'?`<span class="err">${esc(v.error||'Failed')}</span>`:'<div><div class="spin"></div>Making it, about a minute</div>'}</div>`}
+    <div class="bd"><b>${esc(v.label)}</b>${v.extra?`<span class="mute">${esc(v.extra)}</span>`:''}<div class="bar">${v.state=='done'?`<a class="ghost small" style="text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;color:var(--ink);font-size:14px" href="/api/iter/file/${D.id}/${v.file}" download="variation-${v.k}.png"><i class="ph ph-download-simple"></i> Download</a>`:''}
+    ${v.state!='running'?`<button class="ghost small" onclick="again('${v.k}')"><i class="ph ph-arrow-clockwise"></i> Again</button><button class="ghost small" onclick="delImg('${v.k}')"><i class="ph ph-trash"></i></button>`:''}</div></div></div>`).join('');
+  drawExp();if(!window._ll){window._ll=1;launchLink()}
+  const live=D&&(D.job||im.some(v=>v.state=='running'));clearTimeout(POLL);if(live)POLL=setTimeout(async()=>{const x=await api('/api/iter/'+D.id);const ed=document.activeElement&&document.activeElement.id&&document.activeElement.id.startsWith('vt-');D=x;if(!ed)draw();else POLL=setTimeout(()=>draw(),4000)},4000)}
+(async()=>{await list();const h=location.hash.slice(1);if(h)openIt(h);else draw()})();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+</body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Ad Multiplier</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:56px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.av{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}
+.av img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--line)}
+.av textarea,.av input{font-size:15px;padding:6px}
+video{width:100%;border-radius:10px;background:#000}
+.src{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:16px}@media (max-width:700px){.src{grid-template-columns:1fr}}
+.sheet{width:100%;border-radius:8px;margin-top:8px}
+.pill{font-size:13px;padding:1px 7px;border-radius:99px;background:var(--line)}.pill.done,.pill.ready{background:var(--acc);color:#fff}.pill.failed{background:var(--bad);color:#fff}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+pre{white-space:pre-wrap;font-size:14px;background:var(--bg);padding:10px;border-radius:8px;max-height:320px;overflow:auto}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Ad multiplier</p><h1 id="h1">One winner. <span class="grad">Many new faces.</span></h1><p class="sub" id="hsub">Re-cast a proven ad with new people. Every cut, the dog, the real Odor Gun and the timing stay the same.</p></section>
+<main>
+<section class="card">
+  <h2>1. Winning ad to multiply</h2>
+  <p class="mute">Same video, new people. Every cut, camera move, the real Odor Gun and the timing stay; only the person (and optionally a pet or the captions) changes. Seedance 2.5 video edit on Kie. Ads over 30 seconds are split at natural pauses and rejoined.</p>
+  <div class="row">
+    <div><label>Upload an ad (mp4/mov)</label><input type="file" id="file" accept="video/*"></div>
+    <div><label>…or one made in this app</label><select id="srcsel"><option value="">Pick a finished render</option></select></div>
+  </div>
+  <div class="bar" style="margin-top:10px"><button id="b-up" onclick="upload()">Start</button><span id="umsg" class="mute"></span></div>
+  <div class="list" id="past"></div>
+</section>
+
+<section class="card hidden" id="c-src">
+  <h2>2. What's in it <span class="mute" id="srcinfo"></span></h2>
+  <div class="src"><div><video id="srcvid" controls playsinline preload="metadata"></video></div>
+  <div><div id="an" class="mute"></div><img class="sheet" id="sheet" alt="">
+    <label>Person to replace (as the model should recognise them)</label><textarea id="target"></textarea>
+    <div class="row">
+      <div><label>Captions burned into the video</label><select id="capmode"><option value="none">None in the video</option><option value="remove">Remove them (recommended: Seedance misspells kept captions)</option><option value="keep">Keep them (risky)</option></select></div>
+      <div><label>Add a clean caption after (optional)</label><input id="overlay"></div>
+    </div>
+    <label>Also swap a pet (optional)</label><input id="pet">
+    <label>Any other change (optional)</label><input id="extra">
+    <div class="bar" style="margin-top:10px"><button class="ghost" onclick="saveSettings()">Save</button><span id="smsg" class="mute"></span></div>
+  </div></div>
+</section>
+
+<section class="card hidden" id="c-av">
+  <h2>3. New people</h2>
+  <p class="mute">Each new person differs from the original on both ethnicity and hairstyle (the rule that stops the model returning a near-twin). Their photo sets the whole look, outfit included. Photos cost ~$0.09 each and are approved before any video is paid for.</p>
+  <div class="row"><div><label>Note for suggestions (optional)</label><input id="note"></div>
+    <div><label>How many</label><select id="nsug"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></div></div>
+  <div class="bar" style="margin-top:10px"><button class="ghost" id="b-sug" onclick="suggest()">Suggest people</button><button class="ghost" onclick="addManual()">Describe one myself</button>
+    <label class="ghost" style="margin:0"><input type="file" id="avfile" accept="image/*" style="display:none" onchange="uploadAv()"><span class="mute" style="cursor:pointer;text-decoration:underline">Upload a photo instead</span></label>
+    <span id="amsg" class="mute"></span></div>
+  <div class="grid" id="avs" style="margin-top:12px"></div>
+  <div class="bar" style="margin-top:10px"><button onclick="stillQuote()">Make photos for new ideas</button><span id="stq" class="mute"></span><button id="b-st" class="hidden" onclick="stillGo()">Approve</button></div>
+</section>
+
+<section class="card hidden" id="c-run">
+  <h2>4. Render</h2>
+  <div class="row"><div><label>Quality</label><select id="res"></select></div></div>
+  <p class="mute">Ticked people with a photo get rendered. Run the 480p preview first, check faces, the dog and the gun, then pay for 720p of the ones that held up.</p>
+  <div class="bar"><button onclick="runQuote()">Price it</button><span id="rq" class="mute"></span><button id="b-run" class="hidden" onclick="runGo()">Approve</button></div>
+  <div class="grid" id="outs" style="margin-top:12px"></div>
+</section>
+<dialog id="pdlg" style="max-width:720px;width:92vw;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"><pre id="ptext"></pre><button onclick="pdlg.close()">Close</button></dialog>
+</main>
+<script>
+let MID=null,M=null,META=null,timer=null,stq=null,rq=null;const SEL=new Set();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Give it a few seconds and try again.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b,raw){const o=raw?{method:'POST',body:raw.body,headers:raw.headers}:b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{};
+  const r=await fetch(u,o);if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+async function boot(){META=await api('/api/mult/meta');
+  for(const s of META.sources)$('srcsel').add(new Option(`${s.name} (${s.seconds||'?'}s)`,s.kind+':'+s.id));
+  for(const[k,v]of Object.entries(META.res))$('res').add(new Option(`${v.label} · ~$${v.usd_per_s}/s billed${v.learned?' (measured)':''}`,k));
+  $('past').innerHTML=META.projects.length?'<label>Earlier projects</label>'+META.projects.map(p=>`<a href="#${p.id}" onclick="open_('${p.id}')">${esc(p.name)} <span class=mute>${p.id} · ${p.avatars} people · ${p.done} done</span></a>`).join(''):'';
+  if(location.hash.length>1)open_(location.hash.slice(1))}
+async function upload(){$('b-up').disabled=true;try{const f=$('file').files[0];
+  if(f){$('umsg').textContent=`Uploading ${(f.size/1e6).toFixed(1)} MB…`;M=await api('/api/mult/new',null,{body:f,headers:{'x-filename':f.name}})}
+  else if($('srcsel').value){const[k,id]=$('srcsel').value.split(':');M=await api('/api/mult/from',{kind:k,id})}
+  else{$('umsg').textContent='Pick a file or a render first';return}
+  $('umsg').textContent='';MID=M.id;location.hash=MID;open_(MID)}catch(e){$('umsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-up').disabled=false}}
+async function open_(id){MID=id;M=await api('/api/mult/'+id);draw()}
+function draw(){$('c-src').classList.remove('hidden');
+  if(M.state=='preparing'||M.state=='reading'){$('srcinfo').textContent='· '+(M.state=='preparing'?'preparing the video…':'reading who is on screen…')}
+  else if(M.state=='failed'){$('srcinfo').innerHTML='<span class=bad>'+esc(M.error)+'</span>'}
+  else{const s=M.src;$('srcinfo').textContent=`· ${s.dur.toFixed(1)}s · ${s.w}x${s.h} · ${s.parts.length} part${s.parts.length>1?'s':''}${s.parts.length>1?' (split at pauses: '+s.parts.map(p=>p[2].toFixed(1)+'s').join(' + ')+')':''}${s.audio?'':' · silent'}`}
+  if(M.src){$('srcvid').src=`/api/mult/${MID}/file/source.mp4`;$('sheet').src=`/api/mult/${MID}/file/sheet.jpg`}
+  const a=M.analysis||{};$('an').innerHTML=a.people?`<b>People:</b> ${a.people.map(p=>esc(p.label)+' ('+esc(p.screen_time)+')').join(', ')}<br><b>Animals:</b> ${esc((a.animals||[]).join('; ')||'none')}<br><b>Captions:</b> ${esc((a.captions||[]).join(' / ')||'none')}<br><b>Device:</b> ${esc(a.device||'—')} · <b>Format:</b> ${esc(a.format||'')}`:'';
+  if(document.activeElement.tagName!='TEXTAREA'&&document.activeElement.tagName!='INPUT'){$('target').value=M.target||'';$('capmode').value=M.caption_mode||'none';$('overlay').value=M.overlay||'';$('pet').value=M.pet||'';$('extra').value=M.extra||''}
+  const ready=M.state=='ready';['c-av','c-run'].forEach(i=>$(i).classList.toggle('hidden',!ready));
+  const avs=Object.entries(M.avatars||{});
+  $('avs').innerHTML=avs.map(([id,v])=>`<div class=av>${v.image?`<img src="/api/mult/${MID}/file/${v.image}">`:`<div style="aspect-ratio:3/4;border-radius:8px;background:var(--line);display:grid;place-items:center" class=mute>${v.state=='generating'?'making photo…':'no photo yet'}</div>`}
+    <div class=bar><input type=checkbox style="width:auto" ${SEL.has(id)?'checked':''} onchange="tog('${id}',this.checked)" ${v.state=='ready'?'':'disabled'}> <span class="pill ${v.state}">${v.state}</span>
+      <button class="ghost small" onclick="showPrompt('${id}')">Prompt</button><button class="ghost small" onclick="delAv('${id}')">Delete</button></div>
+    <input value="${esc(v.alias)}" onchange="editAv('${id}','alias',this.value)">${v.uploaded?'':`<textarea onchange="editAv('${id}','description',this.value)" rows=3>${esc(v.description)}</textarea>`}
+    <textarea onchange="editAv('${id}','garments',this.value)" rows=2 placeholder="outfit">${esc(v.garments)}</textarea>
+    ${v.error?'<div class=bad>'+esc(v.error)+'</div>':''}${!v.uploaded&&(v.state=='ready'||v.state=='failed')?`<button class="ghost small" onclick="redoStill('${id}')">New photo (~$0.09)</button>`:''}</div>`).join('')||'<div class=mute>No people yet.</div>';
+  const outs=Object.entries(M.outputs||{});
+  $('outs').innerHTML=outs.map(([k,o])=>{const v=M.avatars[o.aid]||{};const ps=Object.values(o.parts||{});return `<div class=av>
+    ${o.state=='done'?`<video src="/api/mult/${MID}/file/${o.video}" controls playsinline preload=metadata></video>`:''}
+    <div><b>${esc(v.alias||o.aid)}</b> · ${o.res} <span class="pill ${o.state}">${o.state}</span></div>
+    <div class=mute>${ps.length>1||o.state!='done'?'parts: '+(M.src.parts.map((_,i)=>(o.parts||{})[i]?.state||'queued').join(', ')):''}</div>
+    ${(o.qc||[]).length?'<div class=warn>'+o.qc.map(esc).join('<br>')+'</div>':''}${o.error?'<div class=bad>'+esc(o.error)+'</div>':''}
+    ${ps.map(p=>p.error?'<div class=bad>'+esc(p.error)+'</div>':'').join('')}
+    <div class=bar>${o.state=='done'?`<a href="/api/mult/${MID}/file/${o.video}?dl=1"><button class=small>Download</button></a>`:''}
+    ${o.state=='failed'?`<button class="ghost small" onclick="retry('${o.aid}','${o.res}')">Retry failed part</button>`:''}</div></div>`}).join('');
+  const busy=['preparing','reading'].includes(M.state)||Object.values(M.avatars||{}).some(v=>v.state=='generating')||Object.values(M.outputs||{}).some(o=>['generating','finishing'].includes(o.state));
+  clearTimeout(timer);if(busy)timer=setTimeout(()=>open_(MID),7000)}
+function tog(id,on){on?SEL.add(id):SEL.delete(id)}
+async function saveSettings(){M=await api(`/api/mult/${MID}/settings`,{target:$('target').value,caption_mode:$('capmode').value,overlay:$('overlay').value,pet:$('pet').value,extra:$('extra').value});$('smsg').textContent='Saved.';draw()}
+async function suggest(){$('b-sug').disabled=true;$('amsg').textContent='Thinking up people…';try{await saveSettings();M=await api(`/api/mult/${MID}/suggest`,{n:+$('nsug').value,note:$('note').value});$('amsg').textContent='';draw()}catch(e){$('amsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-sug').disabled=false}}
+async function addManual(){M=await api(`/api/mult/${MID}/avatar`,{alias:'Woman 60, describe her',description:'age, ethnicity, build, face, hair, age markers',garments:'each garment with color'});draw()}
+async function uploadAv(){const f=$('avfile').files[0];if(!f)return;const alias=prompt('Short name for this person (e.g. "Woman 63, Latina")','Uploaded person')||'Uploaded person';
+  M=await api(`/api/mult/${MID}/avatar_upload?alias=${encodeURIComponent(alias)}`,null,{body:f,headers:{}});draw()}
+async function editAv(id,k,v){M=await api(`/api/mult/${MID}/avatar`,{aid:id,[k]:v})}
+async function delAv(id){if(!confirm('Delete this person?'))return;SEL.delete(id);M=await api(`/api/mult/${MID}/avatar`,{aid:id,delete:true});draw()}
+function stillQuote(){const ids=Object.entries(M.avatars).filter(([_,v])=>v.state=='idea'||v.state=='failed').map(([k])=>k);stq={ids,usd:+(ids.length*0.09).toFixed(2)};
+  $('stq').textContent=ids.length?`${ids.length} photos ≈ $${stq.usd} on Kie (Nano Banana Pro).`:'Every person already has a photo.';$('b-st').textContent=`Approve ≈ $${stq.usd}`;$('b-st').classList.toggle('hidden',!ids.length)}
+async function stillGo(){await api(`/api/mult/${MID}/stills`,{aids:stq.ids,approved_usd:stq.usd});$('b-st').classList.add('hidden');$('stq').textContent='';open_(MID)}
+async function redoStill(id){if(!confirm('Make a new photo for this person (~$0.09)?'))return;await api(`/api/mult/${MID}/stills`,{aids:[id],approved_usd:0.09});open_(MID)}
+async function showPrompt(id){await saveSettings();const p=await api(`/api/mult/${MID}/prompt/${id}`);$('ptext').textContent=p.prompt+(p.problems.length?'\n\nPROBLEMS: '+p.problems.join('; '):'');pdlg.showModal()}
+async function runQuote(aids){await saveSettings();const ids=aids||[...SEL];if(!ids.length){$('rq').textContent='Tick at least one person with a photo.';return}
+  rq=await api(`/api/mult/${MID}/quote`,{aids:ids,res:$('res').value});rq.ids=ids;rq.res=$('res').value;
+  $('rq').textContent=`${ids.length} version${ids.length>1?'s':''}, ${rq.jobs} job${rq.jobs>1?'s':''}, ${rq.billed_secs}s billed ≈ $${rq.usd}.`+(rq.note?' '+rq.note:'');
+  $('b-run').textContent=`Approve ≈ $${rq.usd}`;$('b-run').classList.toggle('hidden',!rq.jobs);return rq}
+async function runGo(){try{await api(`/api/mult/${MID}/run`,{aids:rq.ids,res:rq.res,approved_usd:rq.usd});$('b-run').classList.add('hidden');$('rq').textContent='Rendering. About 4-8 minutes per part.';open_(MID)}catch(e){$('rq').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function retry(aid,res){$('res').value=res;const q=await runQuote([aid]);if(!confirm(`Retry the failed part (≈ $${q.usd})?`))return;runGo()}
+boot();
+</script>
+<footer class="foot">Celani Studio · every paid step shows its price first</footer>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/concept.js?v=3"></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body>
+</html>

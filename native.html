@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celani Native Ads</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6862;--line:#e4e0da;--acc:#1f6f5c;--bad:#b3261e;--warn:#9a4b00;--ai:#6b4fd8}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#efece6;--mute:#a19d95;--line:#33312c;--acc:#4fb39a;--bad:#ff8a80;--warn:#f0a35e;--ai:#a993ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px;margin-right:auto}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}button.small{padding:4px 9px;font-size:15px}
+button:disabled{opacity:.5}.mute{color:var(--mute);font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.r-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}.r-a{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:400;display:grid;gap:6px;cursor:pointer;font:inherit;font-size:15px}.r-a,.r-a:hover,.r-a:focus,.r-a.on{background:var(--card)!important;color:var(--ink)!important;transform:none}.r-a.on{border-color:#5b8cff!important;box-shadow:0 0 0 2px #5b8cff!important}.r-a .q{font-style:italic;color:var(--mute)}.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+td textarea,td input,td select{min-height:0;padding:5px;font-size:15px}th{font-size:14px;color:var(--mute);font-weight:500}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cast img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0002}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000}
+.pill{font-size:13px;padding:1px 7px;border-radius:99px;background:var(--line)}.pill.done{background:var(--acc);color:#fff}.pill.failed{background:var(--bad);color:#fff}
+.list a{display:block;padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){td:nth-child(4),th:nth-child(4),td:nth-child(5),th:nth-child(5){display:none}}
+.beat{border-top:1px solid var(--line);padding:10px 0}.beat .lbl{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.beat .tx{white-space:pre-wrap}.beat textarea{min-height:60px;font-size:15px;line-height:1.55;overflow:hidden;resize:none}.dx td:first-child{width:170px;font-weight:600;font-size:15px}.dx textarea{min-height:44px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.imgs .ic{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+.imgs img{width:100%;border-radius:8px;background:var(--line);aspect-ratio:4/5;object-fit:cover}.ic textarea{min-height:110px;font-size:14px}
+.copy{white-space:pre-wrap;min-height:420px;font-size:15px;line-height:1.55}
+#fixbox{position:fixed;z-index:50;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 40px #0003;display:grid;gap:8px}
+#fixbox.hidden,#fixpin.hidden{display:none}#fixdrag{cursor:move;user-select:none}.own{display:grid;gap:6px;margin-top:12px}.own textarea{min-height:70px}.idea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;font-size:15px}.idea textarea{min-height:90px;font-size:14px}.fixopt{text-align:left;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:400;font-size:15px;line-height:1.45;white-space:pre-wrap;cursor:pointer}.fixopt:hover{border-color:#5b8cff}.fixopt .n{display:block;color:var(--mute);font-size:13px;margin-top:4px}#fixpin{position:fixed;z-index:51;width:34px;height:34px;padding:0;border-radius:99px;background:#5b8cff;color:#fff;box-shadow:0 4px 14px #0003;display:grid;place-items:center;font-size:17px}#fixbox textarea{min-height:64px;font-size:14px}#fixbox .sel{font-size:14px;color:var(--mute);max-height:64px;overflow:auto;border-left:3px solid #5b8cff;padding-left:8px}
+.ic.sel-on{outline:3px solid var(--acc);outline-offset:-1px}
+.xims{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.xim{position:relative}.xim img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+.xim .xn{position:absolute;left:6px;top:6px;background:#0f1012;color:#fff;border-radius:99px;font-size:13px;padding:0 7px}.xim button{position:absolute;right:4px;top:4px;padding:0 6px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Native ads</p><h1>Her story. <span class="grad">Your must-have.</span></h1><p class="sub">Long form native ads written like a 50+ woman's blog post, built from the research, plus phone-photo native images. Celani as the thing she needs, not a nice-to-have, aimed at the smell you pick.</p></section>
+<main>
+<section id="c-start">
+  <div class="row" style="display:none">
+    <div><label>Research avatar</label><select id="avatar"><option value="">Loading the research map…</option></select></div>
+    <div style="grid-column:span 2"><label>Brief / focus (filled from the concept; the copy stays inside it)</label><textarea id="focus" rows="3"></textarea></div>
+  </div>
+  <div style="margin-top:10px"><label>Framework (from Grokbot's native swipefile)</label><select id="fw" onchange="fwInfo()"><option value="auto">Auto: pair this concept with the best-fit framework</option></select><div class="mute" id="fwinfo" style="font-size:15px;margin-top:4px"></div></div>
+  <div class="bar" style="margin-top:10px"><button id="b-gen" onclick="genCopy()"><i class="ph ph-pen-nib"></i> Generate copy</button><button class="ghost" onclick="resetAll()" title="Clear the page and start a new native ad. Saved ads stay under Earlier native ads."><i class="ph ph-arrow-counter-clockwise"></i> Start over</button><span class="mute" id="dxmsg"></span>
+    <span style="margin-left:auto"></span><select id="past" style="width:auto;max-width:340px" onchange="if(this.value)openS(this.value)"><option value="">Earlier native ads</option></select></div>
+  <div id="dx" class="hidden" style="display:none!important;margin-top:12px"><table class="dx"><tbody id="dxb"></tbody></table>
+    <div class="bar" style="margin-top:10px"><button class="ghost small" onclick="saveDx()">Save diagnosis</button><span class="mute" id="dxs"></span></div></div>
+</section>
+
+<section class="card hidden" id="c-ang" style="display:none!important">
+  <h2>2. Pick an aggressive angle</h2>
+  <p class="mute">Built to your bar: mandatory not nice-to-have, exhaustion with no one to help, lonely because no one comes over, ammonia and her lungs. Click one, or write your own.</p>
+  <div class="bar"><button id="b-ang" onclick="genAngles()"><i class="ph ph-lightning"></i> Write 8 angles</button><span class="mute">or type your own concept below and</span><button class="ghost" id="b-mine" onclick="writeMine()"><i class="ph ph-pen-nib"></i> Write the ad from my concept</button><span class="mute" id="amsg"></span></div>
+  <div id="angs" class="r-angles"></div>
+  <label>Angle to write (editable)</label><textarea id="a-idea"></textarea>
+  <label>Gut-punch hook (editable; leave blank and the writer makes one)</label><textarea id="a-hook"></textarea>
+</section>
+
+<section class="card hidden" id="c-write">
+  <h2>2. Write the native ad</h2>
+  <p class="mute" id="structure"></p>
+  <div class="row">
+    <div><label>Narrator name (optional)</label><input id="p-name"></div>
+    <div><label>Age (optional)</label><input id="p-age"></div>
+    <div><label>Pet (optional)</label><input id="p-pet"></div>
+    <div><label>Length</label><select id="words"><option value="0" selected>The framework's own length</option><option value="600">~600 words (short)</option><option value="1200">~1,200 words</option><option value="1600">~1,600 words</option><option value="2200">~2,200 words (Uvola length)</option></select></div>
+    <div><label>Awareness architecture</label><select id="aware" title="Zakaria's rule: the awareness level sets the hook and where the mechanism goes"><option value="auto">Auto (from the research)</option><option value="unaware">Unaware of the cause · pure story hook, longest build</option><option value="problem">Problem-aware · shared-moment hook, why fixes failed</option><option value="solution">Solution-aware · failed-fixes hook, mechanism early</option></select></div>
+  </div>
+  <label>Her situation (optional)</label><input id="p-sit">
+  <div class="bar" style="margin-top:10px"><button id="b-write" onclick="writeAd()"><i class="ph ph-pen-nib"></i> Generate copy</button>
+    <label style="margin:0 0 0 6px">Drafts</label><select id="model" style="width:auto" onchange="savePrefs()"><option value="gemini">Gemini Flash</option><option value="opus">Claude Opus 5.5</option></select>
+    <label style="margin:0 0 0 6px">Edits</label><select id="emodel" style="width:auto" onchange="savePrefs()"><option value="opus">Claude Opus 5.5</option><option value="gemini">Gemini Flash</option></select><span class="mute" id="psave"></span>
+    <span class="mute" id="wmsg"></span></div><p class="mute" id="fixnote" style="margin:6px 0 0">Drafts = angles and full posts. Edits = highlight-and-fix. Saved as your setting on every device. If Claude is down, Gemini steps in.</p><p class="mute hidden" id="nokey" style="margin:6px 0 0">Claude needs your Anthropic API key: Voiceover tab → Settings. Until then edits also run on Gemini.</p>
+  <div id="out" class="hidden" style="margin-top:14px">
+    <div style="margin-bottom:8px"><b id="o-title"></b> <span class="mute" id="o-words" style="white-space:nowrap"></span><div class="mute" id="o-fw" style="font-size:15px"></div></div>
+    <div class="bar" style="flex-wrap:nowrap;min-height:34px"><button class="ghost small" disabled style="visibility:hidden" onclick="fixUndo()" id="b-undo2" title="Put back the text from before your last AI rewrite"><i class="ph ph-arrow-u-up-left"></i> Undo rewrite</button><button class="ghost small" onclick="toggleBeats()" id="b-beats">Show the structure</button><button class="small" onclick="copyAd()"><i class="ph ph-copy"></i> Copy</button></div>
+    <div id="beats" class="hidden"></div>
+    <div id="flat"><label>Primary text (edit freely, saves automatically)</label><textarea id="copy" class="copy"></textarea></div>
+    <div class="bar" style="margin-top:8px"><button class="ghost small" id="b-csave" onclick="saveCopy()"><i class="ph ph-floppy-disk"></i> Save now</button><span class="mute" id="csave"></span></div>
+    <div class="row" style="margin-top:8px"><div><label>Headline options</label><div id="heads"></div></div><div><label>Description options</label><div id="descs"></div></div></div>
+    <details style="margin-top:12px"><summary class="mute" style="cursor:pointer">Claims that need substantiation (for your legal review) and the buyer quotes used</summary><div id="subst" style="margin-top:8px"></div></details>
+  </div>
+</section>
+
+<section class="card hidden" id="c-img">
+  <h2>4. Native images</h2>
+  <p class="mute">Reverse-engineered from your competitor native ads: real phone photos, no text, no product. Five archetypes: pain scene, dream scene, curiosity/evidence, the narrator, quiet mood. Each image ≈ $0.09.</p>
+  <div class="bar"><button id="b-con" onclick="concepts()"><i class="ph ph-image"></i> Write 20 image ideas + generate them (≈$1.80)</button><span class="mute" id="imsg"></span>
+    <label style="margin:0 0 0 auto">Shape</label><select id="aspect" style="width:auto"><option value="4:5">4:5 feed</option><option value="1:1">1:1</option><option value="9:16">9:16</option></select></div>
+  <div class="own"><label style="margin:0">Your own image idea</label>
+    <textarea id="ownidea" placeholder=""></textarea>
+    <div class="bar"><button class="small" id="b-own" onclick="ownIdea(1)"><i class="ph ph-magic-wand"></i> Turn into a prompt</button>
+      <button class="ghost small" onclick="ownIdea(0)">Use my words as the prompt</button><span class="mute" id="ownmsg"></span></div></div>
+  <div class="imgs" id="gens" style="margin-top:14px"><span class="mute">Nothing yet.</span></div>
+  <details style="margin-top:14px"><summary class="mute">Image prompts (only if you want to tweak one and re-generate it)</summary><div class="imgs" id="cons" style="margin-top:12px"></div></details>
+</section>
+<section class="card hidden" id="c-exp">
+  <h2>5. Export this native ad</h2>
+  <p class="mute">The copy exactly as written (every line break and blank line kept) as a .txt, plus the images you selected, in one zip.</p>
+  <label>Selected images (in this order)</label><div class="xims" id="xims"></div>
+  <div class="row" style="margin-top:8px">
+    <div><label>Copy to export</label><select id="xver" onchange="packSave({version:this.value});drawExport()"></select></div>
+    <div><label>Headline (optional) · type your own or pick a suggestion</label><input id="xhead" list="xheadl" placeholder="Write a headline" oninput="xField('headline',this.value)"><datalist id="xheadl"></datalist></div>
+    <div><label>Description (optional) · type your own or pick a suggestion</label><input id="xdesc" list="xdescl" placeholder="Write a description" oninput="xField('description',this.value)"><datalist id="xdescl"></datalist></div>
+  </div>
+  <label>Save my copy</label>
+  <div class="bar"><input id="xlabel" placeholder="Name this version (optional), e.g. Hospital hook v2" style="flex:1;min-width:220px"><button class="ghost" onclick="saveVersion()"><i class="ph ph-floppy-disk"></i> Save copy as a version</button></div>
+  <div id="xvers" style="display:grid;gap:4px;margin-top:8px"></div>
+  <div class="bar" style="margin-top:14px"><a id="xgo" class="btn" href="#"><button><i class="ph ph-download-simple"></i> Export copy + images (.zip)</button></a><span class="mute" id="xsum"></span><span class="mute" id="xmsg"></span></div>
+</section>
+<section class="card hidden" id="c-aut">
+  <h2>6. Autopsy</h2>
+  <p class="mute" style="margin-top:0">Zakaria's Native Ad Autopsy (winner + loser editions): hard metrics, awareness check, the midnight gut check with the line where it dies, the 10-point breakdown, the 8 long-format killers, ONE fatal flaw, and ONE variable to test in V2. Run it on this draft before launch, on a live ad with its Ads Manager numbers, or on a competitor's winner to steal the architecture.</p>
+  <div class="bar"><label style="margin:0"><input type="radio" name="asrc" value="draft" checked onchange="autSrc()" style="width:auto"> This draft</label>
+    <label style="margin:0 0 0 10px"><input type="radio" name="asrc" value="pasted" onchange="autSrc()" style="width:auto"> Paste an ad</label></div>
+  <div id="a-paste" class="hidden"><label>The full ad text (primary text, exactly as it runs)</label><textarea id="a-text" style="min-height:160px"></textarea>
+    <div class="row"><div><label>Whose ad</label><select id="a-kind"><option value="competitor">A competitor's</option><option value="ours">One of ours (live or old)</option></select></div>
+      <div style="grid-column:span 2"><label>Name it (optional)</label><input id="a-label" placeholder="e.g. Uvola gut ad, 48 days running"></div></div></div>
+  <details style="margin-top:8px"><summary class="mute" style="cursor:pointer">Ads Manager numbers (optional, for live ads: leave blank for a pre-launch or competitor read)</summary>
+    <div class="row"><div><label>Spend $</label><input id="m-spend"></div><div><label>Days running</label><input id="m-days"></div><div><label>CPA $</label><input id="m-cpa"></div><div><label>Target CPA $</label><input id="m-tcpa"></div>
+      <div><label>Unique outbound CTR %</label><input id="m-ctr"></div><div><label>On-page CVR %</label><input id="m-cvr"></div><div><label>% of the CBO's spend</label><input id="m-share"></div></div>
+    <div class="row"><div style="grid-column:span 2"><label>Who Meta delivered it to (age / gender breakdown)</label><input id="m-demo" placeholder="e.g. 78% women, mostly 55-64"></div>
+      <div style="grid-column:span 2"><label>The image that runs with it (describe it)</label><input id="m-img" placeholder="e.g. a cut-open couch cushion with a dark stain in the foam"></div></div></details>
+  <div class="bar" style="margin-top:10px"><button id="b-aut" onclick="runAut()"><i class="ph ph-stethoscope"></i> Run the autopsy</button><span class="mute" id="autmsg"></span></div>
+  <div id="auts" style="display:grid;gap:12px;margin-top:12px"></div>
+</section>
+<button id="fixpin" class="hidden" title="Rewrite this with AI" onmousedown="event.preventDefault()" onclick="fixOpen()"><i class="ph ph-magic-wand"></i></button>
+<div id="fixbox" class="hidden"><div class="bar" id="fixdrag" title="Drag to move"><i class="ph ph-dots-six-vertical mute"></i><b style="font-size:14px">Fix this part</b><span style="margin-left:auto"></span><button class="ghost small" onclick="fixClose()">✕</button></div>
+  <div class="sel" id="fixsel"></div>
+  <label style="margin:0">What should change? (Cmd+Enter to rewrite) · or a direction for image ideas (optional)</label><textarea id="fixfb"></textarea>
+  <div class="bar"><button class="small" id="b-fix" onclick="fixGo()"><i class="ph ph-magic-wand"></i> Write 3 versions</button><button class="ghost small" id="b-imgidea" onclick="imgIdeas()"><i class="ph ph-image"></i> Image ideas</button><span class="mute" id="fixmsg"></span>
+    <button class="ghost small hidden" id="b-undo" onclick="fixUndo()">Undo</button></div>
+  <div id="fixopts" style="display:grid;gap:8px;max-height:46vh;overflow:auto"></div></div>
+</main>
+<footer class="foot">Celani Studio · every paid step shows its price first</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function httpErr(r){return [502,503,504].includes(r.status)?'The server was restarting or busy ('+r.status+'). Give it a few seconds and try again.':(r.status+' '+(r.statusText||'server error'))}
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});
+  if(r.status==401){location='/login';throw 'login'}const j=await r.json().catch(()=>({}));if(!r.ok)throw(j.detail||httpErr(r));return j}
+let S=null,META=null,ANG=null;
+const DXF=[['who','Who exactly'],['tried','Already tried'],['tired_of','Emotionally tired of'],['believe_cause','Believes is the cause'],['not_cause','Believes is NOT the cause'],
+  ['afraid_next','Afraid to try next'],['lens','Psychology lens'],['awareness','Awareness level'],['quadrant','Believability quadrant'],['surface_pain','Surface pain'],
+  ['real_pain','Real pain (2am)'],['emotion_level','Dominant emotion'],['spike_moments','When it spikes'],['phrases','Their exact words']];
+const asText=v=>Array.isArray(v)?v.join('\n'):String(v??'');
+async function boot(){try{const m=await api('/api/sg/meta');$('avatar').innerHTML=m.avatars.map(a=>`<option value="${a.id}">${esc(a.name)} · ${a.lines} research lines</option>`).join('')}
+  catch(e){$('avatar').innerHTML='<option value="">Research map unavailable</option>';$('dxmsg').textContent=String(e)}
+  META=await api('/api/native/meta');if(!META.claude){$('nokey').classList.remove('hidden')}$('fw').innerHTML='<option value="auto">Auto: pair this concept with the best-fit framework</option>'+(META.frameworks||[]).map(f=>`<option value="${f.id}">${esc(f.name)}${f.builtin?'':' (new from swipefile)'}</option>`).join('');fwInfo();
+  $('structure').innerHTML='Structure: '+META.structure.map((b,i)=>`<span title="${esc(b.how)}">${i+1}. ${esc(b.title)}</span>`).join(' · ');
+  listPast();if(location.hash.length>1)openS(location.hash.slice(1))}
+async function listPast(){const l=await api('/api/native');$('past').innerHTML='<option value="">Earlier native ads</option>'+l.map(x=>`<option value="${x.id}">${esc(x.title)} · ${esc(x.avatar)}${x.words?' · '+x.words+' words':''}</option>`).join('')}
+async function openS(id){UNDOS=[];S=await api('/api/native/'+id);location.hash=id;draw();if(S.writing&&S.writing.state=='writing'){$('b-write').disabled=true;pollWrite()}
+  if(S.job&&S.job.state=='running')pollJob()}
+// slow steps run on the server; the page polls so a refresh or a slow model never loses the result
+const JOBUI={diagnose:['b-gen','dxmsg','Reading the research for this avatar'],angles:['b-ang','amsg','Writing 8 angles'],concepts:['b-con','imsg','Writing 20 image ideas, then all 20 images start generating'],autopsy:['b-aut','autmsg','Running the autopsy (usually 1-3 minutes)'],v2:['b-aut','autmsg','Writing V2 (only the one variable changes)']};
+let POLLING=false;
+async function pollJob(){if(POLLING||!S)return;POLLING=true;const sid=S.id;
+  try{for(;;){const j=S.job;if(!j)break;const [btn,msg,label]=JOBUI[j.kind]||[];if(!btn)break;
+      if(j.state=='failed'){$(msg).innerHTML='<span class=bad>Failed: '+esc(j.error)+'</span> Try again.';$(btn).disabled=false;break}
+      $(btn).disabled=true;$(msg).textContent=label+'… '+Math.round(Date.now()/1000-j.t)+'s (usually under a minute; safe to refresh)';
+      await new Promise(r=>setTimeout(r,4000));let d;try{d=await api('/api/native/'+sid)}catch(e){continue}
+      if(!S||S.id!==sid)break;S=d;
+      if(!S.job){$(btn).disabled=false;$(msg).textContent=j.kind=='angles'?'Click one to use it.':'';draw();if(j.kind=='diagnose'){listPast();if(AUTOW){AUTOW=false;writeAd()}}break}}}
+  finally{POLLING=false}}
+async function diag(){if(!$('avatar').value)return;$('b-dx').disabled=true;$('dxmsg').textContent='Reading the research, then writing 8 angles (about 1-2 minutes)…';
+  try{S=await api('/api/native/diagnose',{avatar:$('avatar').value,focus:$('focus').value});location.hash=S.id;draw();listPast();pollJob()}
+  catch(e){$('dxmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-dx').disabled=false}}
+function draw(){if(!S)return;const d=S.diagnosis||{};$('dx').classList.toggle('hidden',!Object.keys(d).length);$('avatar').value=S.avatar;$('focus').value=S.focus||'';
+  $('dxb').innerHTML=DXF.map(([k,t])=>`<tr><td>${t}</td><td><textarea data-k="${k}" rows="${Math.min(8,Math.max(2,asText(d[k]).split('\n').length))}">${esc(asText(d[k]))}</textarea></td></tr>`).join('');
+  if(Object.keys(d).length)$('c-ang').classList.remove('hidden');drawAngles();
+  if(S.angle){$('a-idea').value=S.angle.big_idea||'';$('a-hook').value=S.angle.hook||''}
+  const p=S.persona||{};$('p-name').value=p.name||'';$('p-age').value=p.age||'';$('p-pet').value=p.pet||'';$('p-sit').value=p.situation||'';
+  if(S)$('c-write').classList.remove('hidden');$('aware').value=S.awareness||'auto';
+  $('c-aut').classList.remove('hidden');drawAut();
+  if(S.ad){const a=S.ad;$('out').classList.remove('hidden');$('o-title').textContent=a.title||'';$('o-words').textContent=a.words+' words'+(a._model?' · written by '+a._model:'')+(a.framework?' · framework: '+a.framework.name:'');$('copy').value=a.copy;
+    $('o-fw').textContent=a.framework?('Framework: '+a.framework.name+(a.framework.why?'. Why: '+a.framework.why:'')+' (from '+a.framework.source+')'):'';
+    const keys=Object.fromEntries((META?.structure||[]).map(b=>[b.key,b.title]));
+    drawBeats();
+    $('beats').classList.toggle('hidden',!BEATS);$('flat').classList.toggle('hidden',BEATS);
+    $('heads').innerHTML=(a.headlines||[]).map(h=>`<div>${esc(h)}</div>`).join('');$('descs').innerHTML=(a.descriptions||[]).map(h=>`<div>${esc(h)}</div>`).join('');
+    $('subst').innerHTML='<b>Needs substantiation</b>'+(a.substantiation||[]).map(s=>`<div style="margin:4px 0"><b>${esc(s.claim)}</b><div class=mute>${esc(s.proof)}</div></div>`).join('')+
+      '<b style="display:block;margin-top:10px">Real buyer quotes available (Celani survey)</b>'+((a.buyer_quotes||[]).map(q=>`<div class=mute>"${esc(q)}"</div>`).join('')||'<div class=mute>none for this avatar</div>');
+    $('c-img').classList.remove('hidden');drawImgs()}}
+function readDx(){const d={};document.querySelectorAll('#dxb textarea').forEach(t=>{const k=t.dataset.k;const v=t.value.trim();d[k]=['tried','believe_cause','not_cause','spike_moments','phrases'].includes(k)?v.split('\n').map(s=>s.trim()).filter(Boolean):v});return d}
+async function saveDx(){S=await api(`/api/native/${S.id}/save`,{diagnosis:readDx()});$('dxs').textContent='Saved.'}
+async function genAngles(){$('b-ang').disabled=true;$('amsg').textContent='Writing 8 angles…';
+  try{S=await api(`/api/native/${S.id}/angles`,{diagnosis:readDx(),model:$('model').value});pollJob()}catch(e){$('amsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-ang').disabled=false}}
+function drawAngles(){$('angs').innerHTML=(S.angles||[]).map((a,i)=>`<button class="r-a" id="an${i}" onclick="useAngle(${i})"><b>${esc(a.name)}</b><div>${'🔥'.repeat(Math.max(1,Math.min(5,+a.aggression||3)))}</div>
+  <div>${esc(a.big_idea)}</div><div class=mute>Hook: "${esc(a.hook)}"</div><div class=mute>Shift: ${esc(a.belief_shift)}</div><div class=mute>Must-have: ${esc(a.why_mandatory)}</div>${a.proof_needed?`<div class=mute>Needs proof: ${esc(a.proof_needed)}</div>`:''}</button>`).join('')}
+function useAngle(i){ANG=S.angles[i];$('a-idea').value=ANG.big_idea;$('a-hook').value=ANG.hook;document.querySelectorAll('.r-a').forEach(x=>x.classList.remove('on'));$('an'+i).classList.add('on');$('c-write').classList.remove('hidden')}
+let AUTOW=false;
+function conceptAngle(){const f=$('focus').value.trim();const m=f.match(/^Angle:\s*(.+)$/m);const n=(f.split('\n')[0]||'').trim();
+  return {name:'My concept',concept:n,big_idea:(m?m[1]:f).trim(),brief:f,hook:''}}
+async function genCopy(){if(!$('avatar').value||!$('focus').value.trim()){$('dxmsg').textContent='Pick a concept above first (or ✍️ Manual Brief).';return}
+  if(!S||S.focus!=$('focus').value||S.avatar!=$('avatar').value){$('b-gen').disabled=true;
+    try{S=await api('/api/native/diagnose',{avatar:$('avatar').value,focus:$('focus').value,concept_id:($('cc-pick')||{}).value||'',skip:true});location.hash=S.id;listPast()}
+    catch(e){$('dxmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-gen').disabled=false;return}}
+  $('b-gen').disabled=false;draw();writeAd()}
+async function fwImport(){try{const r=await api('/api/native/frameworks/import',{text:$('fwpaste').value});$('fwmsg').textContent=r.added.length?'Added: '+r.added.join(', ')+'. '+r.total+' frameworks now.':'Nothing new in that block.';
+  META=await api('/api/native/meta');const v=$('fw').value;$('fw').innerHTML='<option value="auto">Auto: pair this concept with the best-fit framework</option>'+META.frameworks.map(f=>`<option value="${f.id}">${esc(f.name)}${f.builtin?'':' (new from swipefile)'}</option>`).join('');$('fw').value=v;$('fwpaste').value=''}catch(e){$('fwmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+function fwInfo(){const f=(META?.frameworks||[]).find(x=>x.id==$('fw').value);
+  $('fwinfo').textContent=f?(f.best_for+' From: '+f.source+'. '+f.words[0]+'-'+f.words[1]+' words. Beats: '+f.beats.map(b=>b[1]).join(' → ')):'Picks the framework that fits the concept, and a different one each time you write another ad for the same concept.'}
+async function writeAd(){if(!S){return genCopy()}
+  const own=!$('a-idea').value.trim()||!ANG;
+  const angle=own?conceptAngle():Object.assign({},ANG||S.angle||{},{big_idea:$('a-idea').value,hook:$('a-hook').value});
+  $('c-write').classList.remove('hidden');
+  $('b-write').disabled=true;$('wmsg').textContent='Writing the full post (usually 1-4 minutes)…';
+  try{S=await api(`/api/native/${S.id}/write`,{angle,framework:$('fw').value,model:$('model').value,words:+$('words').value,awareness:$('aware').value,persona:{name:$('p-name').value,age:$('p-age').value,pet:$('p-pet').value,situation:$('p-sit').value}});
+    pollWrite()}catch(e){$('wmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-write').disabled=false}}
+async function pollWrite(){const t0=Date.now();
+  for(;;){await new Promise(r=>setTimeout(r,5000));let d;try{d=await api('/api/native/'+S.id)}catch(e){continue}
+    const w=d.writing;if(w&&w.state=='writing'){$('wmsg').textContent=(w.framework?'Framework: '+w.framework+'. ':'Picking the framework… ')+'Writing the full post… '+Math.round((Date.now()-t0)/1000)+'s (usually 1-4 minutes; you can leave this page and come back)';continue}
+    S=d;$('b-write').disabled=false;
+    if(w&&w.state=='failed'){$('wmsg').innerHTML='<span class=bad>Writing failed: '+esc(w.error)+'</span>';return}
+    $('wmsg').textContent='';draw();listPast();$('out').scrollIntoView({behavior:'smooth'});return}}
+// structure view: every beat is its own editable box; the full primary text is rebuilt from them as you type
+let BEATS=false;
+function drawBeats(){const a=S.ad,keys=a.structure?Object.fromEntries(a.structure):Object.fromEntries((META?.structure||[]).map(b=>[b.key,b.title]));
+  $('beats').innerHTML=(a.beats_stale?'<p class="warn" style="font-size:15px">You edited the full text since this structure was made. Editing a section here rebuilds the full text from these sections and replaces those edits.</p>':'')+
+    (a.beats||[]).map((b,i)=>`<div class="beat"><div class="lbl">${esc(keys[b.key]||b.key)} <span class="mute" id="bw${i}"></span></div><textarea class="btx" data-i="${i}" data-k="${esc(b.key)}" oninput="beatEdit(this)">${esc(b.text)}</textarea></div>`).join('');
+  document.querySelectorAll('.btx').forEach(fit)}
+function fit(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+function readBeats(){return [...document.querySelectorAll('.btx')].map(t=>({key:t.dataset.k,text:t.value}))}
+function beatEdit(t){fit(t);const bs=readBeats();$('copy').value=bs.map(b=>b.text.trim()).filter(Boolean).join('\n\n');
+  $('o-words').textContent=$('copy').value.split(/\s+/).filter(Boolean).length+' words';BEATS_DIRTY=true;autosave()}
+let BEATS_DIRTY=false;
+async function toggleBeats(){if(S&&S.ad&&($('csave').textContent.startsWith('Saving')||AS_BUSY)){clearTimeout(AS_T);await doAutosave();while(AS_BUSY)await new Promise(r=>setTimeout(r,100))}
+  if(!BEATS&&S&&S.ad)drawBeats();BEATS=!BEATS;$('beats').classList.toggle('hidden',!BEATS);$('flat').classList.toggle('hidden',BEATS);
+  $('b-beats').textContent=BEATS?'Hide the structure':'Show the structure';if(BEATS)document.querySelectorAll('.btx').forEach(fit)}
+// ---------- autosave: every edit saves ~1s after you stop typing (post box, structure boxes, AI fixes, undo, diagnosis) ----------
+let AS_T=null,AS_BUSY=false,AS_AGAIN=false,EDITV=0;
+function autosave(){if(!S||!S.ad)return;EDITV++;$('csave').textContent='Saving…';clearTimeout(AS_T);AS_T=setTimeout(doAutosave,1000)}
+async function doAutosave(){if(!S||!S.ad)return;if(AS_BUSY){AS_AGAIN=true;return}
+  AS_BUSY=true;clearTimeout(AS_T);const sid=S.id,v=EDITV,viaBeats=BEATS_DIRTY,body=BEATS_DIRTY?{beats:readBeats()}:{copy:$('copy').value};
+  try{const d=await api(`/api/native/${sid}/save`,body);
+    if(S&&S.id===sid){S.ad=d.ad;if(!viaBeats&&!BEATS)drawBeats();if(EDITV===v){BEATS_DIRTY=false;$('csave').textContent='Saved '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · '+d.ad.words+' words';$('o-words').textContent=d.ad.words+' words'+(d.ad._model?' · written by '+d.ad._model:'')}}}
+  catch(e){$('csave').innerHTML='<span class=bad>Not saved ('+esc(e)+'). Retrying…</span>';setTimeout(doAutosave,4000)}
+  finally{AS_BUSY=false;if(AS_AGAIN){AS_AGAIN=false;doAutosave()}}}
+async function saveCopy(){await doAutosave()}
+document.addEventListener('input',e=>{if(e.target.id=='copy')autosave()});
+window.addEventListener('beforeunload',()=>{if(!S||!S.ad||!$('csave').textContent.startsWith('Saving'))return;
+  try{fetch(`/api/native/${S.id}/save`,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(BEATS_DIRTY?{beats:readBeats()}:{copy:$('copy').value})})}catch(e){}});
+// diagnosis table saves itself too
+let DX_T=null;
+document.addEventListener('input',e=>{if(!S||!e.target.closest?.('#dxb'))return;$('dxs').textContent='Saving…';clearTimeout(DX_T);
+  DX_T=setTimeout(async()=>{try{await api(`/api/native/${S.id}/save`,{diagnosis:readDx()});$('dxs').textContent='Saved.'}catch(err){$('dxs').textContent='Not saved: '+err}},1000)});
+function copyAd(){navigator.clipboard.writeText($('copy').value);$('csave').textContent='Copied.'}
+async function concepts(){$('b-con').disabled=true;$('imsg').textContent='Writing image concepts…';
+  try{S=await api(`/api/native/${S.id}/concepts`,{generate:true,aspect:$('aspect').value});pollJob()}catch(e){$('imsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-con').disabled=false}}
+function drawImgs(){$('cons').innerHTML=(S.concepts||[]).map((c,i)=>`<div class="ic"><div class="bar"><b>${esc(c.archetype)}</b><span style="margin-left:auto"></span><button class="ghost small" title="Remove" onclick="delCon(${i})">✕</button></div><div class=mute>${esc(c.why)}</div><textarea id="cp${i}" oninput="conEdit(${i})">${esc(c.prompt)}</textarea>
+  <button class="small" onclick="genImg(${i})"><i class="ph ph-camera"></i> Generate (≈$${META?.img_est||0.09})</button></div>`).join('');
+  const im=Object.entries(S.images||{}).sort((a,b)=>b[0]-a[0]);let pending=false;
+  $('gens').innerHTML=im.length?im.map(([k,v])=>{if(v.state=='generating')pending=true;
+    const on=PSEL().includes(k);
+    return `<div class="ic ${on?'sel-on':''}">${v.state=='done'?`<a href="/api/native/${S.id}/file/${v.file}" target="_blank"><img src="/api/native/${S.id}/file/${v.file}"></a><div class="bar"><a href="/api/native/${S.id}/file/${v.file}?dl=1">Download</a><span style="margin-left:auto"></span><button class="${on?'':'ghost '}small" onclick="pickImg('${k}')"><i class="ph ph-${on?'check-circle':'circle'}"></i> ${on?'Selected':'Select'}</button></div>`:v.state=='failed'?`<div class=bad>Failed: ${esc(v.error)}</div>`:'<div style="aspect-ratio:4/5;border-radius:8px;background:var(--line);display:grid;place-items:center" class=mute>Generating…</div>'}
+    <div class="bar"><span class=mute>${esc(v.archetype||'')} · ${esc(v.aspect||'')}</span><span style="margin-left:auto"></span><button class="ghost small" title="Delete image" onclick="delImg('${k}')"><i class="ph ph-trash"></i></button></div></div>`}).join(''):'<span class="mute">Nothing yet.</span>';
+  drawExport();
+  if(pending)setTimeout(async()=>{S=await api('/api/native/'+S.id);drawImgs()},6000)}
+// ---------- export pack: selected images + the copy as a .txt ----------
+function PSEL(){return ((S&&S.pack)||{}).images||[]}
+async function packSave(p){S.pack=Object.assign(S.pack||{},p);try{const d=await api(`/api/native/${S.id}/save`,{pack:p});S.pack=d.pack||S.pack}catch(e){$('xmsg').innerHTML='<span class=bad>Not saved: '+esc(e)+'</span>'}}
+async function pickImg(k){const a=PSEL().slice(),i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);await packSave({images:a});drawImgs()}
+async function unpick(k){await pickImg(k)}
+let XT={};function xField(k,v){S.pack=Object.assign(S.pack||{},{[k]:v});clearTimeout(XT[k]);$('xmsg').textContent='Saving…';
+  XT[k]=setTimeout(async()=>{await packSave({[k]:v});$('xmsg').textContent='Saved.';xSum()},600);xSum()}
+function xSum(){const p=S.pack||{},n=PSEL().filter(k=>(S.images[k]||{}).state=='done').length;$('xsum').textContent='copy.txt'+((p.headline||'').trim()||(p.description||'').trim()?' + headline_and_description.txt':'')+` + ${n} image${n==1?'':'s'}`}
+async function saveVersion(){if(!S.ad)return;await doAutosave();try{S=await api(`/api/native/${S.id}/copy_version`,{label:$('xlabel').value,copy:$('copy').value});$('xlabel').value='';$('xmsg').textContent='Copy saved as a version.';drawExport()}catch(e){$('xmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function delVersion(id){S=await api(`/api/native/${S.id}/copy_version/${id}/delete`,{});drawExport()}
+function drawExport(){if(!S||!S.ad){$('c-exp').classList.add('hidden');return}$('c-exp').classList.remove('hidden');const p=S.pack||{},vs=S.copy_versions||[];
+  const ims=PSEL().filter(k=>(S.images[k]||{}).state=='done');
+  $('xims').innerHTML=ims.length?ims.map((k,i)=>`<div class="xim"><img src="/api/native/${S.id}/file/${S.images[k].file}"><span class="xn">${i+1}</span><button class="ghost small" title="Remove" onclick="unpick('${k}')">✕</button><div class="mute" style="font-size:13px">${esc((S.images[k].archetype||'').slice(0,40))}</div></div>`).join(''):'<span class="mute">No images selected yet. Press Select on the images you want above.</span>';
+  $('xver').innerHTML='<option value="">Current copy ('+(S.ad.words||0)+' words)</option>'+vs.slice().reverse().map(v=>`<option value="${v.id}" ${p.version==v.id?'selected':''}>${esc(v.label)} · ${v.words} words</option>`).join('');
+  $('xvers').innerHTML=vs.length?vs.slice().reverse().map(v=>`<div class="bar" style="font-size:15px"><b>${esc(v.label)}</b><span class=mute>${v.words} words · ${new Date(v.t*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span><span style="margin-left:auto"></span><button class="ghost small" onclick="useVersion('${v.id}')">Load into editor</button><button class="ghost small" title="Delete version" onclick="delVersion('${v.id}')"><i class="ph ph-trash"></i></button></div>`).join(''):'<span class=mute>No saved versions yet.</span>';
+  const hs=S.ad.headlines||[],ds=S.ad.descriptions||[];
+  $('xheadl').innerHTML=hs.map(h=>`<option value="${esc(h)}">`).join('');$('xdescl').innerHTML=ds.map(h=>`<option value="${esc(h)}">`).join('');
+  if(document.activeElement!==$('xhead'))$('xhead').value=p.headline||'';if(document.activeElement!==$('xdesc'))$('xdesc').value=p.description||'';
+  $('xgo').href=`/api/native/${S.id}/export?version=${encodeURIComponent($('xver').value)}`;
+  xSum()}
+async function useVersion(id){const v=(S.copy_versions||[]).find(x=>x.id==id);if(!v)return;if(!confirm('Replace the copy in the editor with "'+v.label+'"? (The current copy stays as it is unless you save it as a version first.)'))return;$('copy').value=v.copy;EDITV++;await doAutosave();draw()}
+async function genImg(i){const c=S.concepts[i];try{S=await api(`/api/native/${S.id}/image`,{prompt:$('cp'+i).value,archetype:c.archetype,aspect:$('aspect').value,approved_usd:META?.img_est||0.09});drawImgs()}
+  catch(e){$('imsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+
+// ---------- highlight text in the post, say what's wrong, AI rewrites just that part ----------
+let FIX=null,UNDO=null,UNDOS=[];   // 11-11: a stack, so every AI rewrite you picked can be undone, newest first
+function edRef(t){return t.id=='copy'?'#copy':'.btx[data-i="'+t.dataset.i+'"]'}
+function undoUI(){const n=UNDOS.length;$('b-undo').classList.toggle('hidden',!n);$('b-undo2').style.visibility=n?'visible':'hidden';$('b-undo2').disabled=!n;
+  $('b-undo2').innerHTML='<i class="ph ph-arrow-u-up-left"></i> Undo rewrite'+(n>1?' ('+n+')':'')}
+function isEd(t){return t&&(t.id=='copy'||t.classList?.contains('btx'))}
+function fixWatch(e){const t=isEd(e.target)?e.target:document.activeElement;if(!isEd(t))return;   // 11-11: a drag that ends outside the box still counts
+  setTimeout(()=>{const a=t.selectionStart,b=t.selectionEnd,sel=t.value.slice(a,b);
+    if(b-a<3||!sel.trim()){pinHide();return}
+    FIX={t,a,b,sel};const r=t.getBoundingClientRect(),pin=$('fixpin');
+    const x=Math.min(Math.max(e.clientX||r.left+20,r.left+4),r.right-40),y=Math.max((e.clientY||r.top+20)-40,8);
+    pin.style.left=x+'px';pin.style.top=y+'px';pin.classList.remove('hidden')},10)}
+// the small icon by a highlight: only clicking it opens the rewrite box, so normal select-and-type editing is untouched
+function pinHide(){$('fixpin').classList.add('hidden')}
+function fixOpen(){if(!FIX)return;pinHide();const f=FIX,pin=$('fixpin');
+  $('fixsel').textContent=f.sel.length>300?f.sel.slice(0,300)+'…':f.sel;$('fixmsg').textContent='';$('fixopts').innerHTML='';undoUI();
+  const box=$('fixbox');box.classList.remove('hidden');
+  const x=Math.min(parseFloat(pin.style.left)||40,innerWidth-box.offsetWidth-12),y=(parseFloat(pin.style.top)||40)+40;
+  box.style.left=Math.max(8,x)+'px';box.style.top=Math.min(y,innerHeight-box.offsetHeight-12)+'px';$('fixfb').focus()}
+document.addEventListener('mousedown',e=>{if(!e.target.closest?.('#fixpin'))pinHide()});
+document.addEventListener('input',e=>{if(e.target.id=='copy'||e.target.classList?.contains('btx'))pinHide()});
+window.addEventListener('scroll',pinHide,{passive:true});
+document.addEventListener('mouseup',fixWatch);
+document.addEventListener('keyup',e=>{if((e.shiftKey&&e.key.startsWith('Arrow'))||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='a')||e.key=='Meta'||e.key=='Control'||e.key=='Shift')fixWatch(e)});
+document.addEventListener('dblclick',fixWatch);
+document.addEventListener('keydown',e=>{if(e.key=='Escape')fixClose();if(e.key=='Enter'&&(e.metaKey||e.ctrlKey)&&document.activeElement.id=='fixfb')fixGo()});
+function fixClose(){$('fixbox').classList.add('hidden');FIX=null}
+let FIXOPTS=[];
+async function fixGo(){if(!FIX||!$('fixfb').value.trim())return;$('b-fix').disabled=true;$('fixopts').innerHTML='';
+  $('fixmsg').textContent=($('emodel').value=='opus'?(META&&META.claude?'Claude Opus 5.5':'Gemini (add the Anthropic key for Opus)'):'Gemini Flash')+' is writing 3 versions…';
+  try{const r=await api(`/api/native/${S.id}/revise`,{selection:FIX.sel,feedback:$('fixfb').value,context:$('copy').value,model:$('emodel').value});
+    FIXOPTS=r.options||[];if(!FIXOPTS.length){$('fixmsg').textContent='No versions came back. Try again.';return}
+    $('fixmsg').textContent='Pick one'+(r.model?' (by '+r.model+')':'')+':';
+    $('fixopts').innerHTML=FIXOPTS.map((o,i)=>`<button class="fixopt" onclick="fixPick(${i})">${esc(o.text)}<span class="n">${i+1}. ${esc(o.note||'')}</span></button>`).join('')}
+  catch(e){$('fixmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-fix').disabled=false}}
+function fixPick(i){const f=FIX,o=FIXOPTS[i];if(!f||!o)return;const cur=f.t.value;
+  if(cur.slice(f.a,f.b)!==f.sel){$('fixmsg').textContent='The text changed while rewriting; highlight it again.';return}
+  UNDOS.push({ref:edRef(f.t),val:cur});if(UNDOS.length>30)UNDOS.shift();f.t.value=cur.slice(0,f.a)+o.text+cur.slice(f.b);f.t.setSelectionRange(f.a,f.a+o.text.length);
+  if(f.t.classList.contains('btx'))beatEdit(f.t);else autosave();
+  FIX={t:f.t,a:f.a,b:f.a+o.text.length,sel:o.text};$('fixsel').textContent=o.text.slice(0,300);$('fixopts').innerHTML='';
+  $('fixmsg').textContent='Applied and saved. Want it different? Say what to change and write 3 more, or Undo to put the old text back.';undoUI();$('fixfb').value=''}
+function fixUndo(){const u=UNDOS.pop();if(!u)return;let t=document.querySelector(u.ref);
+  if(!t||t.offsetParent===null){if(u.ref!='#copy'&&!BEATS){toggleBeats();t=document.querySelector(u.ref)}else if(u.ref=='#copy'&&BEATS){toggleBeats();t=document.querySelector(u.ref)}}
+  if(!t){UNDOS.push(u);$('csave').textContent='Could not find that text to undo.';return}
+  t.value=u.val;if(t.classList.contains('btx'))beatEdit(t);else autosave();fixClose();undoUI();$('csave').textContent='Undone.';t.focus()}
+
+// ---------- autopsy (Zakaria's Native Ad Autopsy): this draft or a pasted ad, optional live numbers, ONE fatal flaw, ONE V2 variable ----------
+function autSrc(){const p=document.querySelector('input[name=asrc]:checked').value=='pasted';$('a-paste').classList.toggle('hidden',!p)}
+async function runAut(){if(!S)return;const src=document.querySelector('input[name=asrc]:checked').value;
+  if(src=='draft'&&!S.ad){$('autmsg').textContent='Write the ad first, or pick "Paste an ad".';return}
+  const metrics={spend:$('m-spend').value,days:$('m-days').value,cpa:$('m-cpa').value,target_cpa:$('m-tcpa').value,ctr:$('m-ctr').value,cvr:$('m-cvr').value,spend_share:$('m-share').value};
+  Object.keys(metrics).forEach(k=>{if(!String(metrics[k]).trim())delete metrics[k]});
+  if(src=='draft'&&S.ad)await doAutosave();
+  $('b-aut').disabled=true;$('autmsg').textContent='Starting the autopsy…';
+  try{S=await api(`/api/native/${S.id}/autopsy`,{source:src,text:$('a-text').value,kind:$('a-kind').value,label:$('a-label').value,metrics,demo:$('m-demo').value,image:$('m-img').value,model:$('emodel').value});pollJob()}
+  catch(e){$('autmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-aut').disabled=false}}
+async function autV2(id){if(!confirm('Rewrite this draft changing ONLY the autopsy\'s V2 variable? The current copy is saved as a version first ("Before V2"), so nothing is lost.'))return;
+  $('b-aut').disabled=true;try{S=await api(`/api/native/${S.id}/autopsy/${id}/v2`,{});pollJob()}catch(e){$('autmsg').innerHTML='<span class=bad>'+esc(e)+'</span>';$('b-aut').disabled=false}}
+const VCLS={PASS:'',WEAK:'warn',FAIL:'bad'};
+function drawAut(){const L=(S&&S.autopsies)||[];if(!L.length){$('auts').innerHTML='';return}
+  $('auts').innerHTML=L.slice().reverse().map((a,n)=>{const c=a.classification||{},v=a.v2||{},d=a.dies_at||{},g=a.gut||{},aw=a.awareness||{};
+    const arch=(a.architecture||[]).map(x=>`<tr><td><b>${esc(x.section)}</b></td><td class="${VCLS[x.verdict]||''}">${esc(x.verdict)}</td><td>${esc(x.evidence)}${x.fix?`<div class=mute>Fix: ${esc(x.fix)}</div>`:''}</td></tr>`).join('');
+    const kil=(a.killers||[]).map(k=>`<tr><td>${esc(k.n)}. ${esc(k.name)}</td><td class="${k.guilty?'bad':''}">${k.guilty?'Guilty':'Clear'}</td><td>${esc(k.evidence)}</td></tr>`).join('');
+    const sc=(a.self_check||[]).filter(x=>x.line).map(x=>`<div>Line ${esc(x.line)} · <b>${esc(x.moment)}</b>: ${esc(x.what)}</div>`).join('');
+    const st=(a.steal||[]).map(x=>`<tr><td><b>${esc(x.element)}</b></td><td>${esc(x.they_did)}</td><td>${esc(x.adapt)}</td></tr>`).join('');
+    const em=(a.emotion_map||[]).map(x=>`<tr><td>${esc(x.section)}</td><td>${esc(x.expected)}</td><td>${esc(x.actual)}</td></tr>`).join('');
+    return `<details class="idea" ${n==0?'open':''}><summary style="cursor:pointer"><b>${esc(a.label||'Autopsy')}</b> <span class=mute>· ${a.words||''} words · ${new Date((a.t||0)*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${a._model?' · '+esc(a._model):''}</span></summary>
+      <div style="display:grid;gap:8px;margin-top:8px">
+      <div><span class="pill">${esc(c.class||'')}</span>${(c.read||[]).map(r=>`<div class=mute>${esc(r)}</div>`).join('')}</div>
+      <div><b>Fatal flaw:</b> ${esc(a.fatal_flaw)}</div>
+      ${d.line?`<div><b>Where it dies:</b> line ${esc(d.line)}. ${esc(d.why)}</div>`:''}
+      <div><b>Awareness:</b> written for ${esc(aw.written_for)}, should be ${esc(aw.should_be)}. <span class=mute>${esc(aw.note)}</span></div>
+      <div><b>Gut check:</b> ${esc(g.verdict)}. ${esc(g.felt)} ${g.gut_line?`<div class=mute>Gut line: ${esc(g.gut_line)}</div>`:''}</div>
+      <div style="border-left:3px solid #5b8cff;padding-left:10px"><b>V2, one variable:</b> ${esc(v.variable)}<div>${esc(v.hypothesis)}</div><div class=mute>${esc(v.how)}</div>
+        ${a.source=='draft'&&S.ad?`<button class="small" style="margin-top:6px" onclick="autV2('${a.id}')"><i class="ph ph-arrows-clockwise"></i> Write V2 into this draft</button>`:''}</div>
+      ${(a.worked||[]).length?`<div><b>Keep (what worked):</b><ul style="margin:4px 0">${a.worked.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+      ${sc?`<div><b>Self-check read</b>${sc}</div>`:''}
+      <div><b>10-point architecture</b> <span class=mute>· product first appears on line ${esc(a.product_first_line)} of ${esc(a.total_lines)} · mechanism: ${esc(a.mechanism_sentence)} · analogy: ${esc(a.analogy)}</span><table>${arch}</table></div>
+      <div><b>The 8 long-format killers</b><table>${kil}</table></div>
+      <div><b>Open loops:</b> ${esc((a.loops||{}).macro)} <span class=mute>· micro loops in the first 100 lines: ${esc((a.loops||{}).micro_first_100)} · ${esc((a.loops||{}).note)}</span></div>
+      ${em?`<details><summary class=mute style="cursor:pointer">Emotional beat map · peak: ${esc(a.emotion_peak)} · ${a.escalates?'escalates':'flat'}</summary><table><tr><th>Section</th><th>Expected</th><th>Actual</th></tr>${em}</table></details>`:''}
+      <div><b>Avatar relevance:</b> ${esc((a.relevance||{}).score)}/60 <span class=mute>${esc((a.relevance||{}).notes)}</span></div>
+      ${st?`<details><summary class=mute style="cursor:pointer">Steal this: what they did and how to adapt it for Celani</summary><table><tr><th>Element</th><th>What they did</th><th>Adapt for Celani</th></tr>${st}</table></details>`:''}
+      ${(a.learnings||[]).length?`<div class=mute><b>Learnings:</b> ${a.learnings.map(esc).join(' · ')}</div>`:''}
+      </div></details>`}).join('');
+  if(S.ad&&S.ad.v2&&Date.now()/1000-S.ad.v2.t<900){$('autmsg').innerHTML='V2 written ('+esc(S.ad.v2.variable)+'). '+esc((S.ad.v2.changed||[]).join(' · '))+' The old copy is under Export → saved versions.'}}
+
+// ---------- start over: clear the page for a new ad (saved ads stay in "Earlier native ads") ----------
+function resetAll(){S=null;ANG=null;BEATS=false;BEATS_DIRTY=false;UNDO=null;UNDOS=[];FIX=null;
+  history.replaceState(null,'',location.pathname);
+  for(const id of['focus','a-idea','a-hook','p-name','p-age','p-pet','p-sit','copy','fixfb'])if($(id))$(id).value='';
+  for(const id of['dxb','angs','beats','heads','descs','subst','cons','auts'])if($(id))$(id).innerHTML='';
+  $('gens').innerHTML='<span class="mute">Nothing yet.</span>';
+  for(const id of['dxmsg','dxs','amsg','wmsg','csave','imsg','o-title','o-words'])if($(id))$(id).textContent='';
+  for(const id of['dx','c-ang','c-write','out','c-img','fixbox','beats','c-aut'])$(id)?.classList.add('hidden');
+  $('flat').classList.remove('hidden');$('b-beats').textContent='Show the structure';$('words').value='0';$('aware').value='auto';$('past').value='';
+  for(const id of['b-dx','b-ang','b-write','b-con','b-aut'])if($(id))$(id).disabled=false;
+  window.scrollTo({top:0,behavior:'smooth'})}
+
+// skip the 8 angles: write straight from the concept typed in the angle box
+function writeMine(){if(!$('a-idea').value.trim()){$('amsg').textContent='Type your concept in "Angle to write" first.';$('a-idea').focus();return}
+  ANG={name:'My concept',big_idea:$('a-idea').value,hook:$('a-hook').value};document.querySelectorAll('.r-a').forEach(x=>x.classList.remove('on'));
+  $('c-write').classList.remove('hidden');$('c-write').scrollIntoView({behavior:'smooth',block:'start'});writeAd()}
+
+// model settings (server-side, same on every device)
+async function loadPrefs(){try{const p=await api('/api/prefs');$('model').value=p.native_draft;$('emodel').value=p.native_edit}catch(e){}}
+async function savePrefs(){try{await api('/api/prefs',{native_draft:$('model').value,native_edit:$('emodel').value});$('psave').textContent='Saved';setTimeout(()=>$('psave').textContent='',1500)}catch(e){$('psave').textContent='Not saved'}}
+loadPrefs();
+
+// ---------- drag the fix box by its title bar ----------
+(function(){let d=null;
+  document.addEventListener('mousedown',e=>{const bar=e.target.closest?.('#fixdrag');if(!bar||e.target.closest('button'))return;
+    const box=$('fixbox'),r=box.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};e.preventDefault()});
+  document.addEventListener('mousemove',e=>{if(!d)return;const box=$('fixbox');
+    box.style.left=Math.max(4,Math.min(innerWidth-box.offsetWidth-4,e.clientX-d.dx))+'px';box.style.top=Math.max(4,Math.min(innerHeight-60,e.clientY-d.dy))+'px'});
+  document.addEventListener('mouseup',()=>{d=null})})();
+
+// ---------- image ideas for the highlighted passage ----------
+let IDEAS=[];
+async function imgIdeas(){if(!FIX)return;const b=$('b-imgidea');b.disabled=true;$('fixopts').innerHTML='';
+  $('fixmsg').textContent='Coming up with 3 image ideas for this part…';
+  try{const r=await api(`/api/native/${S.id}/image_ideas`,{selection:FIX.sel,feedback:$('fixfb').value,context:$('copy').value,model:$('emodel').value});
+    IDEAS=r.images||[];if(!IDEAS.length){$('fixmsg').textContent='No ideas came back. Try again.';return}
+    $('fixmsg').textContent='Image ideas'+(r.model?' (by '+r.model+')':'')+'. Edit the prompt if you like:';
+    $('fixopts').innerHTML=IDEAS.map((o,i)=>`<div class="idea"><b>${esc(o.archetype||'idea')}</b><span class="mute">${esc(o.why||'')}</span>
+      <textarea id="ip${i}">${esc(o.prompt)}</textarea><div class="bar"><button class="small" onclick="ideaGen(${i})"><i class="ph ph-camera"></i> Generate (≈$${META?.img_est||0.09})</button>
+      <button class="ghost small" onclick="ideaAdd(${i})">Add to image concepts</button><span class="mute" id="im${i}"></span></div></div>`).join('')}
+  catch(e){$('fixmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{b.disabled=false}}
+async function ideaGen(i){const o=IDEAS[i];$('im'+i).textContent='Generating… it shows up in 4. Native images';
+  try{S=await api(`/api/native/${S.id}/image`,{prompt:$('ip'+i).value,archetype:o.archetype,aspect:$('aspect').value,approved_usd:META?.img_est||0.09});
+    $('c-img').classList.remove('hidden');drawImgs()}catch(e){$('im'+i).innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+async function ideaAdd(i){const o=IDEAS[i];const c=(S.concepts||[]).concat([{archetype:o.archetype,why:o.why,prompt:$('ip'+i).value}]);
+  try{S=await api(`/api/native/${S.id}/save`,{concepts:c});$('c-img').classList.remove('hidden');drawImgs();$('im'+i).textContent='Added to 4. Native images'}
+  catch(e){$('im'+i).innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+
+// ---------- Benson's own image concepts ----------
+async function ownIdea(ai){const t=$('ownidea').value.trim();if(!t){$('ownmsg').textContent='Describe the image first.';return}
+  if(!ai){const c=(S.concepts||[]).concat([{archetype:'YOUR IDEA',why:'',prompt:t}]);
+    try{S=await api(`/api/native/${S.id}/save`,{concepts:c});$('ownidea').value='';$('ownmsg').textContent='Added below.';drawImgs()}catch(e){$('ownmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}return}
+  $('b-own').disabled=true;$('ownmsg').textContent='Writing the prompt…';
+  try{const r=await api(`/api/native/${S.id}/own_concept`,{idea:t,model:$('emodel').value});S=r;$('ownidea').value='';
+    $('ownmsg').textContent='Added below'+(r._model?' (by '+r._model+')':'')+'. Edit it if you like, then Generate.';drawImgs()}
+  catch(e){$('ownmsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}finally{$('b-own').disabled=false}}
+async function delCon(i){const c=(S.concepts||[]).filter((_,j)=>j!=i);try{S=await api(`/api/native/${S.id}/save`,{concepts:c});drawImgs()}catch(e){$('imsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+let CON_T=null;
+function conEdit(i){S.concepts[i].prompt=$('cp'+i).value;$('imsg').textContent='Saving…';clearTimeout(CON_T);
+  CON_T=setTimeout(async()=>{try{await api(`/api/native/${S.id}/save`,{concepts:S.concepts});$('imsg').textContent='Saved.'}catch(e){$('imsg').textContent='Not saved: '+e}},1000)}
+
+async function delImg(k){try{S=await api(`/api/native/${S.id}/image/${k}/delete`,{});drawImgs()}catch(e){$('imsg').innerHTML='<span class=bad>'+esc(e)+'</span>'}}
+boot();
+</script>
+<script src="/static/ui.js?v=6" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/concept.js?v=3"></script>
+<script>(function mv(n){const c=document.getElementById('concept-card'),b=(document.getElementById('b-gen')||{}).parentElement,f=(document.getElementById('fw')||{}).parentElement;  // 11-11 Benson: one card, the concept drives it (11-12: framework picker goes in it too)
+  if(c&&b&&f){f.style.marginTop='16px';c.appendChild(f);b.style.marginTop='16px';c.appendChild(b);return}if((n||0)<40)setTimeout(()=>mv((n||0)+1),100)})()</script>
+<script src="/static/agent.js?v=2" defer></script>
+</body></html>

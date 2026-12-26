@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept Roadmap</title>
+<style>
+*{box-sizing:border-box}body{margin:0}
+main.wide{max-width:none!important;padding:16px 24px 96px}
+.hide{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:rgba(255,255,255,.86);border:1px solid rgba(15,16,18,.06);border-radius:18px;padding:16px 18px}
+.kpi .v{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:14px;color:var(--mute);font-weight:500;margin-top:4px}
+.kpi.hit .v{color:#b07b00}.kpi.due .v{color:#d92d20}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
+.tools select,.tools input{width:auto;min-width:150px}
+.sheet{overflow:auto;border-radius:16px;border:1px solid #d7d9de;background:#fff;max-height:calc(100vh - 300px);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+table.rm{border-collapse:separate;border-spacing:0;font-size:15px;line-height:18px;min-width:2600px;width:max-content}
+table.rm th{position:sticky;top:0;z-index:3;background:#434343;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:10px 12px;height:46px;border-right:1px solid #5a5a5a;border-top:0;white-space:normal;vertical-align:middle}
+table.rm th.lrn{background:#69bec7}
+table.rm td{border-top:0;border-bottom:1px solid #e3e5e9;border-right:1px solid #eceef1;padding:6px 8px;vertical-align:middle;background:inherit}
+table.rm tr{background:#fff}
+table.rm tr.st-Working{background:#fff2cc}
+table.rm tr.st-Learning{background:#d9d2e9}
+table.rm tr.st-Done{background:#e3e3e3;color:#555}
+table.rm tr.due td.rev{box-shadow:inset 0 0 0 2px #d92d20;color:#b42318;font-weight:600}
+table.rm td.stk,table.rm th.stk{position:sticky;left:0;z-index:2}
+table.rm th.stk{z-index:4}
+table.rm td.stk{background:inherit}
+table.rm tr td.stk{background-color:inherit}
+.c{width:100%;min-height:34px;border:0;background:transparent;padding:6px 4px;border-radius:8px;font:inherit;color:inherit;resize:none;overflow:hidden;display:block}
+.c:focus{outline:2px solid #2f7bf6;background:#fff}
+textarea.c{line-height:18px}
+.pillsel{appearance:none;-webkit-appearance:none;width:100%;border:0;border-radius:99px;padding:6px 26px 6px 12px;font:inherit;font-size:14px;font-weight:500;text-align:center;cursor:pointer;
+  background:#e8e9ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b6f76' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;color:#2b2f36}
+.pillsel:focus{outline:2px solid #2f7bf6}
+.pillsel.angle{background-color:#5b2c83;color:#fff}
+.pillsel.win{background-color:#d1f0d9;color:#0b6b2c}.pillsel.lose{background-color:#fde2e0;color:#b42318}.pillsel.nospend{background-color:#ececec;color:#6b6f76}
+.date{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+.rev{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;color:#3d4450}
+.concept .c{font-weight:700}
+.persona .c{background:#e8e9ec;border-radius:12px;text-align:center}
+.angle .c{background:#5b2c83;color:#fff;border-radius:12px;text-align:center}
+.angle .c:focus{background:#4a2370}
+td.need{box-shadow:inset 0 0 0 2px #f04438;background:#fff5f4}td.need::after{content:'required';display:block;font-size:12px;color:#d92d20;font-weight:600;padding:0 8px 4px}.ctxok{font-size:13px;color:#127a3a;padding:2px 8px}html[data-theme=dark] td.need{background:rgba(240,68,56,.12)}
+a.brief{color:#1a56db;word-break:break-all;font-size:14px}
+.del{border:0;background:transparent;color:#9aa0a8;cursor:pointer;font-size:16px;padding:4px}.del:hover{color:#d92d20}
+.saved{font-size:14px;color:var(--mute)}
+td.mc{font-size:13px;line-height:18px;vertical-align:middle}td.mc .m1{font-weight:600;font-variant-numeric:tabular-nums}td.mc .m2{color:var(--mute);font-variant-numeric:tabular-nums}
+td.mc .m3{display:block;margin-top:2px;font-size:12px}td.mc .sale{color:#1a7f37}html[data-theme=dark] td.mc .sale{color:#4ade80}td.mc .mute0{color:var(--mute);font-weight:400}
+html[data-theme=dark] .kpi{background:rgba(22,26,33,.86);border-color:rgba(255,255,255,.08)}
+html[data-theme=dark] .sheet{background:#12161c;border-color:#2a303a}
+html[data-theme=dark] table.rm tr{background:#12161c;color:#e5e8ee}
+html[data-theme=dark] table.rm td{border-color:#262c35}
+html[data-theme=dark] table.rm tr.st-Working{background:#3a3218}
+html[data-theme=dark] table.rm tr.st-Learning{background:#2e2840}
+html[data-theme=dark] table.rm tr.st-Done{background:#22262d;color:#9aa3af}
+html[data-theme=dark] .pillsel{background-color:#2a303a;color:#e5e8ee}
+html[data-theme=dark] .persona .c{background:#2a303a}
+html[data-theme=dark] .c:focus{background:#0f141c}
+html[data-theme=dark] .rev{color:#b8c0cc}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}main.wide{padding:16px}}
+.dlc{text-align:center;vertical-align:middle}.dlb{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px auto;padding:7px 12px;border-radius:999px;background:var(--pill,#2a303a);color:inherit;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;max-width:170px}.dlb:hover{filter:brightness(1.15)}.dlb.ghost{background:transparent;border:1px solid var(--line,#3a404a);font-weight:500}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>try{var t=localStorage.getItem('celani-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="/static/ui.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23f39a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+</head><body>
+<header class="nav"><a class="brand" href="/"><span class="logo">C</span><span class="brand-t">Celani Studio</span></a>
+<nav><a href="/roadmap"><i class="ph ph-kanban"></i>Concept Roadmap</a><a href="/"><i class="ph ph-microphone"></i>Voiceover</a><a href="/drama"><i class="ph ph-film-slate"></i>Drama</a><a href="/animation"><i class="ph ph-sparkle"></i>Animation</a><a href="/native"><i class="ph ph-newspaper"></i>Native</a><a href="/song"><i class="ph ph-music-notes"></i>Song</a><a href="/yapper"><i class="ph ph-user-focus"></i>Yapper</a><a href="/podcast"><i class="ph ph-microphone-stage"></i>Podcast</a><a href="/multiplier"><i class="ph ph-users-three"></i>Multiplier</a><a href="/research"><i class="ph ph-chart-polar"></i>Research</a><a href="/launch"><i class="ph ph-rocket-launch"></i>Launch</a></nav>
+<div class="nav-r"></div></header>
+<section class="hero"><p class="eyebrow">Concept Roadmap</p><h1>Every concept. <span class="grad">Every result.</span></h1>
+<p class="sub">One row per ad concept, from brief to verdict. Review date is always 5 days after launch.</p></section>
+<main class="wide">
+<div class="kpis">
+  <div class="kpi"><div class="v" id="k-total">0</div><div class="l">Concepts on the roadmap</div></div>
+  <div class="kpi"><div class="v" id="k-tested">0</div><div class="l">Total ads tested (Done)</div></div>
+  <div class="kpi"><div class="v" id="k-win">0</div><div class="l">Winning ads</div></div>
+  <div class="kpi hit"><div class="v" id="k-hit">0%</div><div class="l">Winning ad hit rate</div></div>
+  <div class="kpi due"><div class="v" id="k-due">0</div><div class="l">Due for review, no result yet</div></div>
+</div>
+<div class="tools">
+  <button onclick="addRow()"><i class="ph ph-plus"></i> Add concept</button>
+  <select id="fst" onchange="render()"><option value="">All statuses</option><option>Working</option><option>Testing</option><option>Learning</option><option>Done</option></select>
+  <select id="fwk" onchange="render()"><option value="">All weeks</option></select>
+  <select id="fres" onchange="render()"><option value="">All results</option><option value="none">No result yet</option><option>Winning Ad</option><option>Losing Ad</option><option>No Spend</option></select>
+  <input id="fq" placeholder="Search concepts" oninput="render()">
+  <span class="saved" id="saved"></span><span style="flex:1"></span>
+  <span class="saved" id="synct"></span><button class="ghost" id="syncb" onclick="syncNow()"><i class="ph ph-arrows-clockwise"></i> Sync with Ads Manager</button>
+</div>
+<div class="sheet"><table class="rm"><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div>
+</main>
+<script>
+const COLS=[
+ {k:'status',t:'Status',w:120,sel:['Working','Testing','Learning','Done'],stk:1},
+ {k:'batch',t:'BATCH #',w:96},
+ {k:'week',t:'WEEK #',w:90,wk:1},
+ {k:'launch',t:'LAUNCH DATE',w:140,date:1},
+ {k:'review',t:'REVIEW DATE',w:120,ro:1},
+ {k:'creator',t:'Creator',w:140},
+ {k:'concept',t:'Ad Concept',w:220,ta:1,cls:'concept'},
+ {k:'meta',t:'Ads Manager',w:230,meta:1},
+ {k:'avatar',t:'Avatar',w:200,av:1},
+ {k:'angle',t:'Angle (1 sentence)',w:280,ta:1,cls:'angle'},
+ {k:'awareness',t:'Awareness Level',w:160,sel:['Unaware','Problem Aware','Solution Aware','Product Aware','Most Aware']},
+ {k:'brief',t:'Link To Brief',w:200,link:1},
+ {k:'why',t:'Why are you confident this will work? (2-3 sentences)',w:340,ta:1},
+ {k:'format',t:'Ad Format',w:150,sel:['Drama','Song','Podcast','Ted Talk','Talking Head','Claymation','Pixar','Native','Catalyst','Voiceover','Yapper','UGC','Static','Multiplier']},
+ {k:'type',t:'Ad Type',w:170,typ:1,sel:['🔄 Iteration','🎭 Imitation','💡 Ideation']},
+ {k:'result',t:'Test Result',w:140,sel:['Winning Ad','Losing Ad','No Spend']},
+ {k:'learnings',t:'Learnings',w:320,ta:1,cls:'lrn'},
+ {k:'assets',t:'Download Assets',w:190,dl:1},
+];
+let ROWS=[],timers={},AV=[];const REQ=['avatar','angle','awareness'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function revOf(l){if(!/^\d{4}-\d{2}-\d{2}/.test(l||''))return '';const d=new Date(l.slice(0,10)+'T12:00:00');d.setDate(d.getDate()+5);return d.toISOString().slice(0,10)}
+function fmt(d){if(!d)return '';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function isDue(r){return r.review&&r.review<=today()&&!r.result&&r.status!=='Done'}
+function resCls(v){return v==='Winning Ad'?'win':v==='Losing Ad'?'lose':v==='No Spend'?'nospend':''}
+function head(){$('#hd').innerHTML=COLS.map(c=>`<th class="${c.stk?'stk':''} ${c.cls==='lrn'?'lrn':''}" style="min-width:${c.w}px;width:${c.w}px">${esc(c.t)}</th>`).join('')+'<th style="width:44px"></th>'}
+function cell(r,c){
+  const v=r[c.k]||'';const need=REQ.includes(c.k)&&!String(v).trim()?' need':'';
+  if(c.av){const known=AV.some(a=>a.id===v);return `<td class="${need}"><select class="pillsel" data-k="avatar"><option value="">— pick avatar</option>${AV.map(a=>`<option value="${esc(a.id)}" ${a.id===v?'selected':''}>${esc(a.name)}</option>`).join('')}${v&&!known?`<option selected value="${esc(v)}">${esc(v)}</option>`:''}</select>${r.context?'<div class="ctxok" title="Research context stored with this concept">✓ research attached</div>':''}</td>`}
+  if(c.meta)return metaCell(r);
+  if(c.dl)return dlCell(r);
+  if(c.wk)return `<td class="rev wkc" title="Test week: Week 1 = week of Mon Nov 16, 2026. Set from the launch date.">${v?'Week '+esc(v):'<span class="saved">set launch date</span>'}</td>`;
+  if(c.typ){const t=typesOf(r);if(t.length)return `<td title="From the ad sets in Ads Manager" style="text-align:center">${t.map(x=>`<span style="display:inline-block;margin:2px;padding:6px 14px;border-radius:999px;background:var(--pill,#2a303a)">${esc(x)}</span>`).join('')}</td>`}
+  if(c.ro)return `<td class="rev" title="Launch date + 5 days">${v?fmt(v):'<span class="saved">set launch date</span>'}</td>`;
+  if(c.sel){const opts=['',...c.sel];if(v&&!c.sel.includes(v))opts.push(v);
+    return `<td class="${c.stk?'stk':''}${need}"><select class="pillsel ${c.k==='result'?resCls(v):''}" data-k="${c.k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'—')}</option>`).join('')}</select></td>`}
+  if(c.date)return `<td class="date"><input type="date" class="c" data-k="${c.k}" value="${esc(v.slice(0,10))}"></td>`;
+  if(c.link){return `<td>${v?`<a class="brief" href="${esc(v)}" target="_blank" rel="noopener">Open brief</a>`:''}<input class="c" data-k="${c.k}" value="${esc(v)}" placeholder="Paste link" style="font-size:13px;color:var(--mute)"></td>`}
+  if(c.ta)return `<td class="${c.cls||''}${need}"><textarea class="c" rows="1" data-k="${c.k}">${esc(v)}</textarea>${c.k==='concept'&&r.parent?`<div class="ctxok" style="color:var(--mute)">${esc((r.type||'').replace(/^\S+ /,''))||'Iteration'} of ${esc(r.parent)}</div>`:''}</td>`;
+  return `<td class="${c.cls||''}"><input class="c" data-k="${c.k}" value="${esc(v)}"></td>`;
+}
+function filtered(){
+  const st=$('#fst').value,wk=$('#fwk').value,rs=$('#fres').value,q=$('#fq').value.toLowerCase();
+  return ROWS.filter(r=>(!st||r.status===st)&&(!wk||String(r.week)===wk)&&(!rs||(rs==='none'?!r.result:r.result===rs))&&(!q||(r.concept+' '+r.persona+' '+r.angle+' '+r.batch).toLowerCase().includes(q)));
+}
+function render(){
+  const wks=[...new Set(ROWS.map(r=>String(r.week||'')).filter(Boolean))].sort((a,b)=>a-b);
+  const cur=$('#fwk').value;$('#fwk').innerHTML='<option value="">All weeks</option>'+wks.map(w=>`<option value="${w}" ${w===cur?'selected':''}>Week ${w}</option>`).join('');
+  $('#bd').innerHTML=filtered().map(r=>`<tr data-id="${r.id}" class="st-${esc(r.status||'none')} ${isDue(r)?'due':''}">${COLS.map(c=>cell(r,c)).join('')}<td><button class="del" title="Delete row" onclick="delRow('${r.id}')"><i class="ph ph-trash"></i></button></td></tr>`).join('')||`<tr><td colspan="${COLS.length+1}" class="saved" style="padding:24px">No concepts yet.</td></tr>`;
+  document.querySelectorAll('#bd textarea.c').forEach(fit);
+  kpis();
+}
+const ACCT='2857193217946754';
+const TYPE_LBL={IDEA:'💡 Ideation',ITER:'🔄 Iteration',IMIT:'🎭 Imitation'};
+function partsOf(n){const t=String(n||'').split('|').map(x=>x.trim());return t.length>=6&&/^C\d{3}$/.test(t[0])?{fmt:t[2],type:t[3],src:t[4],day:t[5]}:null}
+function typesOf(r){const m=r.meta;if(!m||!m.adsets)return [];const s=new Set();
+  m.adsets.forEach(a=>{const p=partsOf(a.name);if(p)p.type.split('+').forEach(x=>{if(TYPE_LBL[x])s.add(TYPE_LBL[x])})});
+  return ['💡 Ideation','🔄 Iteration','🎭 Imitation'].filter(x=>s.has(x))}
+function setLbl(a){const p=partsOf(a.name);const mmdd=p&&/^\d{4}$/.test(p.day)?p.day.slice(0,2)+'/'+p.day.slice(2):'';
+  return (p?`${p.fmt} ${(TYPE_LBL[p.type]||p.type).replace(/^\S+ /,'')}${mmdd?' '+mmdd:''}`:a.name.split('_')[0])+(a.where==='zombie'?' (Zombie)':'')}
+const money=v=>v==null?'—':'$'+(v>=1000?Math.round(v).toLocaleString():v.toFixed(2));
+function metaCell(r){const m=r.meta;if(!m||!m.adsets||!m.adsets.length)return `<td class="mc"><span class="saved">Not launched yet</span></td>`;
+  const L=m.life||{},T=m.today||{},ids=m.adsets.map(a=>a.id).join(',');
+  const sales=L.purchases?`<b class="sale">${L.purchases} sale${L.purchases>1?'s':''}</b>`:'<span class="mute0">0 sales</span>';
+  const url=`https://adsmanager.facebook.com/adsmanager/manage/ads?act=${ACCT}&selected_adset_ids=${ids}`;
+  const names=m.adsets.map(setLbl).join(', ');
+  return `<td class="mc"><div class="m1">${money(L.spend)} spent · ${sales}</div>
+    <div class="m2">ROAS ${L.roas??'—'} · CTR ${L.ctr_link==null?'—':L.ctr_link+'%'} · CPC ${money(L.cpc_link)}${L.cpa?` · CPA ${money(L.cpa)}`:''}</div>
+    ${T.spend?`<div class="m2">Today: ${money(T.spend)}${T.purchases?` · <b class="sale">${T.purchases} sale${T.purchases>1?'s':''}</b>`:''}</div>`:''}
+    <a class="m3" href="${esc(url)}" target="_blank" rel="noopener">${esc(names)} · ${m.ads} ads${m.live?'':' · paused'}</a></td>`}
+// 11-18 Benson: download a concept's ads (images/videos + copy .txt) to drop into the Advertorial / Listicle maker
+function dlCell(r){const m=r.meta;if(!m||!m.adsets||!m.adsets.length)return `<td class="dlc"><span class="saved">Not launched yet</span></td>`;
+  const u='/api/roadmap/assets/'+encodeURIComponent(r.id);
+  return `<td class="dlc"><a class="dlb" href="${u}" download onclick="dlBusy(this)"><i class="ph ph-download-simple"></i> Ads + copy (.zip)</a>
+    <a class="dlb ghost" href="${u}?only=txt" download><i class="ph ph-file-text"></i> Copy only (.txt)</a></td>`}
+function dlBusy(a){const t=a.innerHTML;a.innerHTML='<i class="ph ph-spinner"></i> Building zip…';a.style.pointerEvents='none';setTimeout(()=>{a.innerHTML=t;a.style.pointerEvents=''},20000)}
+let SYNC=null;
+function byCode(a,b){const k=r=>/^C\d+$/.test(r.batch||'')?+r.batch.slice(1):1e9;return k(a)-k(b)}
+function syncLbl(){const s=SYNC;if(!s||!s.t){$('#synct').textContent='Not synced yet';return}const mn=Math.round((Date.now()/1000-s.t)/60);
+  $('#synct').innerHTML=(s.error?`<span style="color:#d92d20">Last sync failed: ${esc(s.error.slice(0,80))}</span> · `:'')+`Synced ${mn<1?'just now':mn<60?mn+' min ago':Math.round(mn/60)+' h ago'}`+(s.unlinked&&s.unlinked.length?` · <span title="${esc(s.unlinked.map(u=>u.name).join('\n'))}">${s.unlinked.length} spending ad sets not on the roadmap</span>`:'')}
+async function syncNow(){const b=$('#syncb');b.disabled=true;b.innerHTML='<i class="ph ph-arrows-clockwise"></i> Syncing…';
+  try{SYNC=await api('POST','/api/roadmap/sync');const d=await api('GET','/api/roadmap');ROWS=d.rows;render()}catch(e){SYNC={t:Date.now()/1000,error:String(e.message||e)}}
+  b.disabled=false;b.innerHTML='<i class="ph ph-arrows-clockwise"></i> Sync with Ads Manager';syncLbl()}
+function fit(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function kpis(){
+  const done=ROWS.filter(r=>r.status==='Done').length,win=ROWS.filter(r=>r.result==='Winning Ad').length;
+  $('#k-total').textContent=ROWS.length;$('#k-tested').textContent=done;$('#k-win').textContent=win;
+  $('#k-hit').textContent=done?Math.round(win/done*1000)/10+'%':'0%';$('#k-due').textContent=ROWS.filter(isDue).length;
+}
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});if(r.status===401){location='/login';throw 0}if(!r.ok)throw new Error(await r.text());return r.json()}
+async function load(){try{const m=await api('GET','/api/sg/meta');AV=m.avatars||[]}catch(e){}const d=await api('GET','/api/roadmap');ROWS=d.rows;render();try{SYNC=await api('GET','/api/roadmap/sync');syncLbl()}catch(e){}}
+function rowOf(el){const tr=el.closest('tr');return ROWS.find(r=>r.id===tr.dataset.id)}
+async function save(r){$('#saved').textContent='Saving…';try{const s=await api('PUT','/api/roadmap/row',r);Object.assign(r,s);$('#saved').textContent='Saved';
+  const tr=document.querySelector(`tr[data-id="${r.id}"]`);if(tr){tr.className=`st-${r.status||'none'} ${isDue(r)?'due':''}`;const rc=tr.querySelector('td.rev');if(rc)rc.innerHTML=r.review?fmt(r.review):'<span class="saved">set launch date</span>';
+    const wk=tr.querySelector('td.wkc');if(wk)wk.innerHTML=r.week?'Week '+esc(r.week):'<span class="saved">set launch date</span>'}kpis()}catch(e){$('#saved').textContent='Not saved: '+(e.message||'error')}}
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.k||!el.closest('#bd'))return;const r=rowOf(el);if(!r)return;
+  r[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')fit(el);
+  if(el.dataset.k==='launch'){r.review=revOf(el.value);r.week=''}
+  if(el.classList.contains('pillsel')&&el.dataset.k==='result')el.className='pillsel '+resCls(el.value);
+  if(REQ.includes(el.dataset.k)){const td=el.closest('td');if(td)td.classList.toggle('need',!el.value.trim())}
+  clearTimeout(timers[r.id]);timers[r.id]=setTimeout(()=>save(r),el.tagName==='SELECT'||el.type==='date'?0:600)});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.k==='brief')render()});
+async function addRow(){const r=await api('PUT','/api/roadmap/row',{status:'Working',_top:true});ROWS.push(r);ROWS.sort(byCode);render();const f=document.querySelector(`tr[data-id="${r.id}"] [data-k=concept]`);if(f)f.focus()}
+async function delRow(id){const r=ROWS.find(x=>x.id===id);if(!confirm('Delete "'+(r&&r.concept||'this row')+'"? This cannot be undone.'))return;await api('DELETE','/api/roadmap/row/'+id);ROWS=ROWS.filter(x=>x.id!==id);render()}
+head();load();
+</script>
+<script src="/static/ui.js?v=7" defer></script>
+<script src="/static/fx.js?v=6" defer></script>
+<script src="/static/hist.js?v=2" defer></script>
+<script src="/static/agent.js?v=2" defer></script>
+</body></html>
